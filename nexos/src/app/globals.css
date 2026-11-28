@@ -1799,3 +1799,12 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
    each with its own rounded edge, instead of touching borders. */
 .landing-page #comparacao { border-radius: 0 0 var(--dark-section-radius) var(--dark-section-radius); }
 .landing-page .comparison-frame + .chapter-surface-frame { padding-top: clamp(14px, 2vw, 24px); }
+
+/* Edge spring: the space revealed above the hero matches its black frame,
+   never the light canvas. */
+.landing-page[data-edge-spring='top'] { background-color: #000; }
+
+/* The landing owns its edges: the top has its own spring, the bottom ends
+   still. Native elastic overscroll (macOS/iOS rubber-band) is off on the root
+   and body from the first paint, not only after the spring script mounts. */
+html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: none; }

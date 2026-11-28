@@ -26,9 +26,10 @@ export function getEdgeSpringTransition(reducedMotion: boolean): Transition {
 /** Independent physical solver, with velocity in units/second.
  * Call once per edge/movement; nothing runs until the consumer samples it.
  */
-export function createEdgeSpring(from: number, to: number, velocity = 0) {
+export function createEdgeSpring(from: number, to: number, velocity = 0, physics: { mass?: number; stiffness?: number; damping?: number } = {}) {
   return spring({
     ...edgeSpringPhysics,
+    ...physics,
     keyframes: [from, to],
     velocity,
   });

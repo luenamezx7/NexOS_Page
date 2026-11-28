@@ -87,7 +87,8 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
       <div>
          <a href="#main-content" className="skip-link">{t('Pular para o conteúdo')}</a>
         <Header />
-        <div className="relative">
+        {/* The edge spring stretches this stage; the header stays outside it. */}
+        <div className="relative" data-edge-stage>
           <div id="main-content" tabIndex={-1} className="relative">
                <Hero ref={heroRef} />
                <HeroToolsMarquee />

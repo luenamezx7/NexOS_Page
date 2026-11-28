@@ -1,104 +1,78 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { createEdgeSpring } from '@/lib/edge-spring';
 import { useScrollContext } from './SmoothScrollProvider';
 
-/** Reveal real scroll space beyond an edge, then scroll it closed with a spring. */
+/** Furthest stretch in px (approached asymptotically) and how readily the page
+ *  gives (rubber-band coefficient). */
+const LIMIT = 150;
+const GIVE = .55;
+
+/**
+ * Rubber-band at the top of the page, drawn as a transform on the content stage.
+ *
+ * The real scroll position never changes, so nothing scroll-linked reacts to a
+ * pull: the header keeps its state, hero choreography and progress stay put,
+ * and there is no layout or Lenis resize per gesture. Fixed UI (header, edge
+ * blur) lives outside the stage and stays still.
+ *
+ * The bottom edge has no spring: the page simply ends on the brand closing.
+ * Only trackpad and touch gestures stretch the page; a stepped mouse wheel
+ * pressing against the top does nothing, as on a native page.
+ */
 export function EdgeSpring() {
-  const spacerRef = useRef<HTMLDivElement>(null);
   const { lenis } = useScrollContext();
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>('.landing-page');
-    const spacer = spacerRef.current;
-    if (!root || !spacer) return;
+    const stage = root?.querySelector<HTMLElement>('[data-edge-stage]');
+    if (!root || !stage) return;
     const html = document.documentElement;
     const previousOverscroll = html.style.overscrollBehaviorY;
-    const previousAnchoring = html.style.overflowAnchor;
     html.style.overscrollBehaviorY = 'none';
-    html.style.overflowAnchor = 'none';
     root.dataset.edgeSpring = 'ready';
-    type Edge = 'top' | 'bottom';
-    const states = {
-      top: { position: 0, velocity: 0, time: 0 },
-      bottom: { position: 0, velocity: 0, time: 0 },
-    };
-    let active: Edge | null = null;
-    let reserve = 0;
-    let normalEnd = 0;
+    const state = { position: 0, velocity: 0, time: 0 };
+    let active = false;
     let raf = 0;
     let inputFrame = 0;
-    let displayedOffset = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let touch: { x: number; y: number } | null = null;
-    let closing: HTMLElement | null = null;
-    let surface: HTMLElement | null = null;
-    let closingHeight = '';
-    let surfaceHeight = '';
 
-    const scroll = (y: number) => window.scrollTo({ top: y, behavior: 'instant' });
+    const paint = (position: number) => {
+      const value = Math.max(0, Math.min(LIMIT, position));
+      state.position = value;
+      const offset = Math.round(value * 10) / 10;
+      root.style.setProperty('--edge-top', `${Math.round(offset)}px`);
+      stage.style.transform = `translate3d(0, ${offset}px, 0)`;
+    };
     const finish = () => {
       clearTimeout(timer);
       cancelAnimationFrame(raf);
       cancelAnimationFrame(inputFrame);
       inputFrame = 0;
       if (!active) return;
-      const edge = active;
-      active = null;
-      spacer.style.height = '0px';
-      if (closing && surface) {
-        closing.style.height = closingHeight;
-        surface.style.height = surfaceHeight;
-      }
-      closing = surface = null;
-      states[edge].position = states[edge].velocity = 0;
-      root.style.setProperty(`--edge-${edge}`, '0px');
-      scroll(edge === 'top' ? 0 : normalEnd);
-      lenis?.resize();
+      active = false;
+      state.position = state.velocity = 0;
+      root.style.setProperty('--edge-top', '0px');
+      stage.style.transform = '';
+      stage.style.willChange = '';
+      stage.style.pointerEvents = '';
       root.dataset.edgeSpring = 'ready';
     };
     const blocked = () => document.hidden || lenis?.isStopped || Boolean(document.querySelector('dialog[open]')) || document.body.style.overflow === 'hidden';
-    const begin = (edge: Edge) => {
-      normalEnd = Math.max(0, html.scrollHeight - innerHeight);
-      displayedOffset = 0;
-      reserve = innerHeight / 2;
-      if (edge === 'bottom') {
-        closing = document.getElementById('brand-closing');
-        surface = closing?.querySelector<HTMLElement>('[data-edge-surface]') ?? null;
-        if (!closing || !surface) return false;
-        closingHeight = closing.style.height;
-        surfaceHeight = surface.style.height;
-        const height = closing.getBoundingClientRect().height;
-        surface.style.height = `${height}px`;
-        closing.style.height = `${height + reserve}px`;
-      } else {
-        spacer.style.height = `${reserve}px`;
-      }
-      active = edge;
-      root.dataset.edgeSpring = edge;
-      return true;
-    };
-    const paint = (edge: Edge, position: number, firstPull = false) => {
-      const value = Math.max(0, Math.min(reserve, position));
-      states[edge].position = value;
-      const offset = Math.min(reserve, Math.round(value));
-      if (!firstPull && offset === displayedOffset) return;
-      displayedOffset = offset;
-      // Diagnostics only. Motion uses the native scroll offset.
-      root.style.setProperty(`--edge-${edge}`, `${offset}px`);
-      const target = edge === 'top' ? reserve - offset : normalEnd + offset;
-      if (firstPull && lenis) {
-        lenis.resize();
-        lenis.scrollTo(target, { immediate: true, force: true });
-      } else scroll(target);
+    const begin = () => {
+      active = true;
+      root.dataset.edgeSpring = 'top';
+      stage.style.willChange = 'transform';
+      // Content sliding under a still cursor would re-run hover every frame;
+      // the stage ignores the pointer until it settles.
+      stage.style.pointerEvents = 'none';
     };
     const release = () => {
       clearTimeout(timer);
       cancelAnimationFrame(raf);
       if (!active) return;
-      const edge = active;
-      const state = states[edge];
       if (!state.position || blocked()) { finish(); return; }
       const velocity = performance.now() - state.time < 100 ? state.velocity : 0;
       const solver = createEdgeSpring(state.position, 0, velocity);
@@ -107,7 +81,7 @@ export function EdgeSpring() {
         if (blocked()) { finish(); return; }
         const sample = solver.next(now - start);
         if (sample.done || sample.value < .5) { finish(); return; }
-        paint(edge, sample.value);
+        paint(sample.value);
         raf = requestAnimationFrame(frame);
       };
       raf = requestAnimationFrame(frame);
@@ -124,36 +98,39 @@ export function EdgeSpring() {
     };
     const pull = (delta: number, target: EventTarget | null) => {
       if (!delta) return false;
-      const edge = active ?? (delta < 0
-        ? (scrollY <= 1 ? 'top' : null)
-        : (scrollY >= html.scrollHeight - innerHeight - 1 ? 'bottom' : null));
-      if (!edge || blocked() || !ownsGesture(target)) return false;
-      const firstPull = active === null;
-      if (firstPull && !begin(edge)) return false;
+      if (!active && !(delta < 0 && scrollY <= 1)) return false;
+      if (blocked() || !ownsGesture(target)) return false;
+      const firstPull = !active;
+      if (firstPull) begin();
       cancelAnimationFrame(raf);
       clearTimeout(timer);
-      const state = states[edge];
       const now = performance.now();
       // Rubber-band resistance, independent of wheel/touch packet sizes.
-      const distance = state.position * reserve / (.55 * Math.max(1, reserve - state.position));
-      const drag = Math.max(0, distance + (edge === 'top' ? -delta : delta));
-      const next = .55 * drag * reserve / (reserve + .55 * drag);
+      const distance = state.position * LIMIT / (GIVE * Math.max(1, LIMIT - state.position));
+      const drag = Math.max(0, distance - delta);
+      const next = GIVE * drag * LIMIT / (LIMIT + GIVE * drag);
       const velocity = Math.max(-650, Math.min(650, (next - state.position) / Math.max(16, now - state.time) * 1000));
       state.velocity = state.velocity * .65 + velocity * .35;
       state.time = now;
       state.position = next;
       if (!next) finish();
-      else if (firstPull) paint(edge, next, true);
+      // The first contact paints immediately; the rest coalesce per frame.
+      else if (firstPull) paint(next);
       else if (!inputFrame) inputFrame = requestAnimationFrame(() => {
         inputFrame = 0;
-        if (active === edge) paint(edge, state.position);
+        if (active) paint(state.position);
       });
       return true;
     };
+    /** A stepped mouse wheel arrives in line mode (Firefox) or as large
+     *  notches (~100 px in Chrome/Edge); trackpads send small pixel deltas.
+     *  Browsers fill the legacy wheelDelta inconsistently, so it is not used. */
+    const isSteppedWheel = (event: WheelEvent) => event.deltaMode !== 0 || Math.abs(event.deltaY) >= 60;
     const wheel = (event: WheelEvent) => {
       if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
-      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1);
-      if (!event.cancelable || !pull(delta, event.target)) return;
+      // Once a pull is under way, keep following it (momentum included).
+      if (!active && isSteppedWheel(event)) return;
+      if (!event.cancelable || !pull(event.deltaY, event.target)) return;
       event.preventDefault();
       event.stopPropagation();
       timer = setTimeout(release, 90);
@@ -172,6 +149,8 @@ export function EdgeSpring() {
       event.preventDefault();
     };
     const touchEnd = () => { touch = null; release(); };
+    // A click or key mid-pull closes the stretch with the spring, never a jump.
+    const settle = () => { if (active) release(); };
     window.addEventListener('wheel', wheel, { passive: false, capture: true });
     window.addEventListener('touchstart', touchStart, { passive: true });
     window.addEventListener('touchmove', touchMove, { passive: false });
@@ -179,17 +158,15 @@ export function EdgeSpring() {
     window.addEventListener('touchcancel', touchEnd);
     window.addEventListener('blur', finish);
     window.addEventListener('resize', finish);
-    window.addEventListener('keydown', finish, true);
-    document.addEventListener('click', finish, true);
+    window.addEventListener('keydown', settle, true);
+    document.addEventListener('click', settle, true);
     document.addEventListener('visibilitychange', finish);
     document.addEventListener('nexos-entry-change', finish);
     return () => {
       finish();
       html.style.overscrollBehaviorY = previousOverscroll;
-      html.style.overflowAnchor = previousAnchoring;
       delete root.dataset.edgeSpring;
       root.style.removeProperty('--edge-top');
-      root.style.removeProperty('--edge-bottom');
       window.removeEventListener('wheel', wheel, true);
       window.removeEventListener('touchstart', touchStart);
       window.removeEventListener('touchmove', touchMove);
@@ -197,12 +174,12 @@ export function EdgeSpring() {
       window.removeEventListener('touchcancel', touchEnd);
       window.removeEventListener('blur', finish);
       window.removeEventListener('resize', finish);
-      window.removeEventListener('keydown', finish, true);
-      document.removeEventListener('click', finish, true);
+      window.removeEventListener('keydown', settle, true);
+      document.removeEventListener('click', settle, true);
       document.removeEventListener('visibilitychange', finish);
       document.removeEventListener('nexos-entry-change', finish);
     };
   }, [lenis]);
 
-  return <div ref={spacerRef} aria-hidden="true" data-edge-reserve="top" style={{ height: 0, overflowAnchor: 'none' }} />;
+  return null;
 }
