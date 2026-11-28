@@ -7,7 +7,8 @@ import { usePresentationActive } from '@/lib/use-presentation-active';
 export function LandingPageBlur() {
   const entryOpen = usePresentationActive();
   if (entryOpen) return null;
-  return <GradualBlur target="page" position="bottom" height="clamp(44px, 7svh, 72px)"
-    strength={1.5} layers={3} curve="bezier" exponential
+  return <GradualBlur target="page" position="bottom" height="clamp(80px, 13svh, 128px)"
+    // Eight bands ramping to ~26px over a taller edge: strong, but still gradual.
+    strength={2.2} layers={8} curve="ease-in" exponential={false}
     zIndex={35} className="landing-edge-blur" />;
 }
