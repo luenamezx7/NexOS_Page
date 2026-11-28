@@ -19,10 +19,10 @@
 .closingSurface { position: absolute; inset: 0; background: #000; }
 .closingCaption { position: absolute; top: clamp(64px, 8vw, 104px); left: 0; width: 100%; margin: 0; color: #bac4b7; font: 14px/1.7 var(--font-sans); text-align: center; }
 /* Optical half of the glyphs: the logo font includes space above its ink. */
-.wordmarkCrop { position: absolute; bottom: 0; left: 50%; width: min(88%, 1200px); transform: translate(-50%, 32%); }
+.wordmarkCrop { position: absolute; bottom: clamp(20px, 3.2vw, 48px); left: 50%; width: min(88%, 1200px); transform: translateX(-50%); }
 .wordmarkLink { display: block; width: 72%; margin-left: 20%; border-radius: 8px; text-decoration: none; cursor: pointer; }
 /* Align visible artwork, accounting for the PNG's transparent margins and the logo's font metrics. */
-.closingAvatar { position: absolute; left: 0; bottom: -13%; width: 20%; height: 92%; object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
+.closingAvatar { position: absolute; left: 0; bottom: 4%; width: 20%; height: 92%; object-fit: contain; object-position: right bottom; pointer-events: none; user-select: none; }
 .wordmarkLink:focus-visible { outline: 2px solid var(--highlight-soft); outline-offset: 6px; }
 .wordmarkFrame { width: 100%; container-type: inline-size; }
 :global(.landing-page) :global(#brand-closing) h2.gradientWordmark { background: none; -webkit-background-clip: text; background-clip: text; color: #fff; -webkit-text-fill-color: #fff; font-size: 30cqi; transition: filter 200ms ease; }
@@ -42,3 +42,12 @@
 }
 @media (prefers-reduced-motion: reduce) { .socialButton, .socialButton svg, .gradientWordmark { transition: none; } .socialButton:hover svg { transform: none; } }
 @media (forced-colors: active) { :global(.landing-page) :global(#brand-closing) h2.gradientWordmark { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; } }
+
+/* The wordmark and the seated character sit whole inside the closing. A shade
+   darkens their lower part (a mask on the artwork itself, so glyph tops stay
+   pure white at every size), grounding them in the black floor. */
+.wordmarkCrop {
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgb(0 0 0 / 62%) 72%, rgb(0 0 0 / 22%) 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, rgb(0 0 0 / 62%) 72%, rgb(0 0 0 / 22%) 100%);
+}
+@media (forced-colors: active) { .wordmarkCrop { -webkit-mask-image: none; mask-image: none; } }
