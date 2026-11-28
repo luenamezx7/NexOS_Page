@@ -11,13 +11,31 @@
 .image {
   object-fit: cover;
   object-position: 50% 50%;
-  filter: saturate(1.4);
+  /* Night grade: cool, desaturated green so the brand pink leads. The scale
+     (anchored at the top) lowers the horizon glow behind the character and
+     leaves dark sky behind the headline. */
+  filter: saturate(.55) hue-rotate(24deg) contrast(1.15) brightness(.82);
+  transform: scale(1.22);
+  transform-origin: 50% 0%;
 }
 
 .shade {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgb(0 0 0 / 20%) 0%, rgb(0 0 0 / 42%) 48%, rgb(0 0 0 / 56%) 78%, #000 100%);
+  background:
+    radial-gradient(42% 30% at 50% 84%, rgb(255 63 159 / 14%), transparent 70%),
+    linear-gradient(180deg, rgb(3 6 12 / 70%) 0%, rgb(3 6 12 / 40%) 42%, rgb(0 0 0 / 30%) 62%, rgb(0 0 0 / 62%) 82%, #000 100%);
+}
+
+/* The brand's grain, kept faint so it reads as film, not noise. */
+.background::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url('/media/hero-grain.png');
+  opacity: .05;
+  mix-blend-mode: overlay;
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {

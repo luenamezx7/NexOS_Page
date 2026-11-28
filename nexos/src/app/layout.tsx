@@ -62,7 +62,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="pt-BR" className={`${googleSans.variable} font-sans dark`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${googleSans.variable} font-sans dark`}>
       <head>
         <meta name="color-scheme" content="dark" />
       </head>

@@ -46,3 +46,10 @@
   .bannerPanel { gap: 12px; padding: 14px 14px 12px; }
   .bannerPanel p { font-size: 12.5px; line-height: 1.5; }
 }
+
+/* Phones: title, policy link and actions only, so the hero stays visible. */
+.policyLink { display: inline-block; padding-block: 12px; margin-block: -12px; }
+@media (max-width: 639px) {
+  .detail { display: none; }
+  .bannerPanel p + p { margin-top: 0; }
+}

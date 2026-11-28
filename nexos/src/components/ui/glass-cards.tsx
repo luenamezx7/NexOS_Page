@@ -2,7 +2,7 @@
 
 import { scheduleScrollRefresh } from '@/lib/schedule-scroll-refresh';
 
-import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject, Fragment } from 'react';
 import { usePresentationGate } from '@/lib/use-presentation-active';
 import { motionError, recordMotion } from '@/lib/motion-diagnostics';
 import { useScrollContext } from '../SmoothScrollProvider';
@@ -66,7 +66,7 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
             // Async effects and breakpoint changes can create upstream pins later.
             refreshPriority: 1,
             start: () => `top ${clearance()}px`,
-            end: () => `+=${Math.round(Math.max((viewportSize().height - clearance()) * 1.8, viewport.clientHeight * Math.max(1, cards.length - 1) * .9))}`,
+            end: () => `+=${Math.round(Math.max((viewportSize().height - clearance()) * 1.2, viewport.clientHeight * Math.max(1, cards.length - 1) * .55))}`,
             scrub: .65, invalidateOnRefresh: true, anticipatePin: 1, onRefreshInit: fit,
             onRefresh(trigger) {
               stage.dataset.stackStart = String(trigger.start);
@@ -146,7 +146,7 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
             <div className={styles.intro} data-card-intro>
               <span className={styles.eyebrow} data-card-reveal><span className={styles.eyebrowDot} aria-hidden="true" />{item.category}<span className={styles.eyebrowIndex} aria-hidden="true">{String(index + 1).padStart(2, '0')} / {String(items.length).padStart(2, '0')}</span></span>
               {item.badge && <span className={styles.badge} data-card-reveal>{item.badge}</span>}
-              <h3 data-heading-static aria-label={item.title}>{item.title.split(' ').map((word, wordIndex) => <span key={wordIndex} className={styles.titleWord} aria-hidden="true"><span data-card-reveal>{word}</span>{' '}</span>)}</h3>
+              <h3 data-heading-static aria-label={item.title}>{item.title.split(' ').map((word, wordIndex) => <Fragment key={wordIndex}>{wordIndex > 0 && ' '}<span className={styles.titleWord} aria-hidden="true"><span data-card-reveal>{word}</span></span></Fragment>)}</h3>
               <p data-card-reveal>{item.description}</p>
             </div>
             {item.children && <div className={styles.details} data-card-visual>{item.children}</div>}

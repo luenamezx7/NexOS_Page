@@ -48,7 +48,7 @@ export const en: Record<string, string> = {
   'Nesta semana': 'This week', 'Neste mês': 'This month', 'Estou planejando': 'I’m planning ahead', 'Quero entender as opções': 'I want to explore my options',
   'Placas': 'Plates', 'Destinos digitais': 'Digital destinations',
   'Seu cardápio': 'Your menu', 'já está na mesa.': 'is already at the table.',
-  'O que seu cliente vai abrir': 'What will your customers open', 'na placa?': 'from the plate?',
+  'O que seu cliente vai abrir': 'What will your customers open', 'na placa?': 'from the plate?', 'Aproximou,': 'Tap it,', 'abriu.': 'it opens.', 'Sem aplicativo': 'No app needed',
   'O que seu cliente encontra': 'What will your customers find', 'depois da placa?': 'after the plate?',
   'Não tem destino digital?': "Don't have a digital destination?", 'A ezway resolve': 'ezway can help',
   'Seu administrativo': 'Your admin workflow', 'pelo WhatsApp': 'on WhatsApp',
@@ -757,13 +757,13 @@ export const en: Record<string, string> = {
   "Funcionalidades previstas · em desenvolvimento": "Planned features · in development",
 
   // Global refinement: public demonstrations and comparison.
-  "Cada informação em um lugar.": "Information in separate places.",
+  "Informação espalhada em vários lugares.": "Information scattered across many places.",
   "Uma visão da sua rotina.": "One view of your daily operations.",
   "Clientes, acompanhamento de vendas e financeiro em uma plataforma.": "Customers, sales tracking and finances in one platform.",
   "Na operação": "In daily operations",
   "Na presença digital": "In your digital presence",
   "No contato presencial": "In face-to-face contact",
-  "O cliente precisa procurar.": "Customers have to search.",
+  "O cliente precisa procurar por você.": "Customers have to search for you.",
   "Seu negócio tem um endereço.": "Your business has a home online.",
   "Site, cardápio ou catálogo digital com caminhos claros para o contato.": "A website, menu or digital catalogue with clear ways to get in touch.",
   "Do interesse ao contato, mais etapas.": "More steps from interest to contact.",
@@ -817,4 +817,7 @@ export const en: Record<string, string> = {
   "Você confere. Você decide quando compartilhar.": "You review. You decide when to share.",
   "Suporte anterior": "Previous support card",
   "Próximo suporte": "Next support card",
+  "Dúvidas": "FAQ",
+  "Veja o processo para": "See the process for",
+  "Pular introdução": "Skip intro",
 };

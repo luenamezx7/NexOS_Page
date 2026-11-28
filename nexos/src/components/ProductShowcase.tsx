@@ -7,7 +7,6 @@ import { config } from '@/config';
 import { MetallicSurface } from './ui/metallic-button';
 import { plateCommercialHref } from '@/lib/commercial';
 import { PlateCarousel } from './commerce/PlateCarousel';
-import { BenefitNote, Scribble } from './ui/scribble';
 import { Nfc, QrCode, RefreshCw, Smartphone } from 'lucide-react';
 import { HighlightedText } from './highlighted-text';
 import styles from './commerce/Commerce.module.css';
@@ -25,13 +24,12 @@ export function ProductShowcase({ className = '', onSelectUse }: { className?: s
         <div className={styles.container}>
            <div className={styles.productGrid}>
               <div className={styles.productIntro}>
-                  <ScrollReveal as="h2" preset="title" id="showcase-title" className={styles.heading}>{t('O que seu cliente vai abrir')} <HighlightedText inView from="bottom" delay={.1}>{t('na placa?')}</HighlightedText></ScrollReveal>
+                  <ScrollReveal as="h2" preset="title" id="showcase-title" className={styles.heading}>{t('Aproximou,')} <HighlightedText inView from="bottom" delay={.1}>{t('abriu.')}</HighlightedText></ScrollReveal>
               </div>
               <div className={styles.productVisual}><PlateCarousel onChange={handleChange} /></div>
               <ul className={styles.advantages}>
-                {[[Nfc, 'Aproximou, abriu', 'NFC funciona na maioria dos celulares, sem app.'], [QrCode, 'QR Code junto', 'Quem não tem NFC escaneia com a câmera.'], [RefreshCw, 'Destino que acompanha', 'Mudou o link? Fale com a gente para atualizar.'], [Smartphone, 'Sem bateria, sem pareamento', 'É só colar no balcão, na mesa ou na parede.']].map(([Icon, title, text]) => { const I = Icon as typeof Nfc; return <li key={String(title)}><I size={20} aria-hidden="true" /><strong>{t(String(title))}</strong><span>{t(String(text))}</span></li>; })}
+                {[[Nfc, 'Sem aplicativo', 'NFC funciona na maioria dos celulares, sem app.'], [QrCode, 'QR Code junto', 'Quem não tem NFC escaneia com a câmera.'], [RefreshCw, 'Destino que acompanha', 'Mudou o link? Fale com a gente para atualizar.'], [Smartphone, 'Sem bateria, sem pareamento', 'É só colar no balcão, na mesa ou na parede.']].map(([Icon, title, text]) => { const I = Icon as typeof Nfc; return <li key={String(title)}><I size={20} aria-hidden="true" /><strong>{t(String(title))}</strong><span>{t(String(text))}</span></li>; })}
               </ul>
-              <BenefitNote>{t('Um toque e seu cliente já está no seu Instagram, no Google ou no WhatsApp,')} <Scribble>{t('sem digitar nada')}</Scribble>.</BenefitNote>
               <p className={styles.plateDisclaimer}>{t('Modelos ilustrativos. QR Codes de exemplo; na sua placa, o destino e a personalização são definidos com você.')}</p>
 
           </div>

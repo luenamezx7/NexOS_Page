@@ -272,7 +272,7 @@ export function MiniSites() {
     <div className={styles.inner}>
       <div className={styles.copy}>
         <h2 id="mini-sites-title" data-heading-static data-scroll-fill-heading className={styles.title}><Scribble><ScrollFillText lines={[t('Mini-Sites')]} /></Scribble></h2>
-        <p className={styles.lead}>{t('Seu catálogo e seus links. No mesmo endereço.')}</p>
+        <p className={styles.lead}>{t('Um link na bio.')} {t('Seu negócio por inteiro.')}</p>
         <p className={styles.description}>{t('Sites simples, bonitos e objetivos para apresentar seus produtos e organizar seus links. Coloque na bio do Instagram e facilite o próximo passo de quem chega até você.')}</p>
         <ul className={styles.uses}>
           <li>{t('Links da bio: WhatsApp, agenda, redes e rotas')}</li>

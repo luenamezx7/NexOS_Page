@@ -35,7 +35,7 @@
 .tabs button:hover { background: #ffffff0b; color: #fff; }
 .tabs button[aria-pressed='true'] { background: var(--pink) !important; color: #22050f !important; font-weight: 600; box-shadow: 0 8px 24px -10px #ff3f9fa0; }
 .tabs button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.demoTag { margin-top: auto; padding: 10px 12px 0; color: #6f7671; font-size: 11px; line-height: 1.45; }
+.demoTag { margin-top: auto; padding: 10px 12px 0; color: #9aa19c; font-size: 12px; line-height: 1.45; }
 
 /* ---------- Panel ---------- */
 .panel { min-width: 0; padding: 22px 24px 24px; }
@@ -71,7 +71,7 @@
 .point { fill: #0e100f; stroke: var(--pink); stroke-width: 2.4; vector-effect: non-scaling-stroke; transition: r 160ms; }
 .bar { transform-box: fill-box; transform-origin: bottom; cursor: default; transition: opacity 160ms; }
 .chart:hover .bar:not([data-active]) { opacity: .55; }
-.axis { display: flex; justify-content: space-between; margin-top: 8px; padding-inline: 4px; color: #6f7671; font-size: 10px; }
+.axis { display: flex; justify-content: space-between; margin-top: 8px; padding-inline: 4px; color: #9aa19c; font-size: 11px; }
 
 .listTitle { margin-bottom: 10px; font-size: 12px; font-weight: 600; }
 .clientList, .ledger { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
@@ -88,7 +88,7 @@
 
 .pipeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .pipeline h4 { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; color: #c6ccc8; font-size: 11px; font-weight: 550; }
-.pipeline h4 b { margin-left: auto; color: #6f7671; font-weight: 500; }
+.pipeline h4 b { margin-left: auto; color: #9aa19c; font-weight: 500; }
 .opportunity { display: flex; justify-content: space-between; gap: 6px; margin-bottom: 6px; padding: 8px 9px; border: 1px solid var(--line); border-radius: 9px; background: #1d211e; font-size: 11px; }
 .opportunity strong { overflow: hidden; font-weight: 550; white-space: nowrap; text-overflow: ellipsis; }
 .opportunity span { flex-shrink: 0; color: var(--lime); font-variant-numeric: tabular-nums; }

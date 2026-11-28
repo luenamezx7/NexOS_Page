@@ -27,7 +27,7 @@
 }
 /* Edge-to-edge state: a single hairline under the bar. */
 .surface::after { content: ''; position: absolute; inset: auto 0 var(--float-gap); height: 1px; background: rgb(220 236 216 / 12%); transition: opacity 200ms; }
-.header[data-scrolled='true'] { --glass-tint: rgb(8 11 9 / 80%); }
+.header[data-scrolled='true'] { --glass-tint: rgb(6 8 8 / 86%); }
 .header[data-scrolled='true'] .surface { clip-path: inset(calc(env(safe-area-inset-top) + var(--float-gap)) var(--gutter) 0 var(--gutter) round var(--capsule-radius)); }
 .header[data-scrolled='true'] .surface::after { opacity: 0; }
 /* Capsule rim and elevation: static geometry, fades in as the clip lands. */
@@ -157,3 +157,10 @@
 .navLink[aria-current='location']::after { transform: scaleX(1); }
 @media (hover: hover) { .navLink:hover::after { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .navLink::after { transition: none; } }
+
+/* Compact WhatsApp shortcut: the full contact action is hidden below desktop. */
+.quickContact { display: none; position: relative; width: 44px; height: 44px; place-items: center; border-radius: 14px; background: var(--palette-cta); color: var(--palette-cta-ink); transition: transform 160ms cubic-bezier(.22, 1, .36, 1); -webkit-tap-highlight-color: transparent; }
+.quickContact:active { transform: scale(.94); }
+.quickContact:focus-visible { outline: 2px solid var(--ring, #fff); outline-offset: 3px; }
+@media (max-width: 1279px) { .quickContact { display: grid; } }
+@media (forced-colors: active) { .quickContact { background: ButtonFace; color: ButtonText; border: 1px solid ButtonText; } }

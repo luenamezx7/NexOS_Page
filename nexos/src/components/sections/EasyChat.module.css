@@ -74,7 +74,7 @@
 .capabilities li { text-align: start; }
 
 /* The conversation is the centre; adjacent steps explain its actual sequence. */
-.mockup { position: relative; width: min(100%, 900px); }
+.mockup { position: relative; width: min(100%, 900px); margin-inline: auto; }
 .workflow { position: absolute; left: calc(50% - 370px); top: 90px; display: grid; gap: 28px; width: 190px; padding: 0; margin: 0; list-style: none; text-align: left; }
 .workflow li { display: flex; gap: 12px; align-items: start; color: var(--text-secondary); }
 .workflow li:nth-child(2) { margin-top: 48px; }

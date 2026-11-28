@@ -207,7 +207,6 @@ export function Services({ className = '', selectedUse }: { className?: string; 
       </div>
 
       <div id="services-carousel" className={styles.stage} role="region" aria-roledescription={t('carrossel')} aria-label={t('Exemplos de sites, cardápios e páginas')} tabIndex={0} onKeyDown={onKeyDown}
-        onPointerEnter={event => { if (event.pointerType === 'mouse') setHolding(true); }} onPointerLeave={() => setHolding(false)}
         onFocus={event => { if (event.currentTarget.matches(':focus-visible') || event.currentTarget.querySelector(':focus-visible')) setHolding(true); }}
         onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setHolding(false); }}>
         <div className={styles.device}>

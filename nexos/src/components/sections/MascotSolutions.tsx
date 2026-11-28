@@ -1,6 +1,7 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ScrollFillText } from '../ui/scroll-fill-headline';
 import { TiltedGridHero } from '../ui/tilted-grid-hero';
@@ -41,22 +42,88 @@ function supportImage(card: (typeof SUPPORT_CARDS)[number], title: string, descr
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
+/** The same card drawn on a canvas, so it can use the page's own Google Sans
+ *  (an SVG inside <img> cannot reach web fonts and falls back to Arial). */
+function drawSupportCard(card: (typeof SUPPORT_CARDS)[number], title: string, description: string, family: string) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200; canvas.height = 828;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  ctx.fillStyle = card.bg; ctx.fillRect(0, 0, 1200, 828);
+  const sheen = ctx.createLinearGradient(0, 0, 1200, 828);
+  sheen.addColorStop(0, 'rgb(255 255 255 / 34%)'); sheen.addColorStop(.38, 'rgb(255 255 255 / 6%)'); sheen.addColorStop(.55, 'rgb(255 255 255 / 0%)'); sheen.addColorStop(1, 'rgb(0 0 0 / 14%)');
+  ctx.fillStyle = sheen; ctx.fillRect(0, 0, 1200, 828);
+  const streak = ctx.createLinearGradient(-80, 0, 700, 0);
+  streak.addColorStop(0, 'rgb(255 255 255 / 0%)'); streak.addColorStop(.5, 'rgb(255 255 255 / 15%)'); streak.addColorStop(1, 'rgb(255 255 255 / 0%)');
+  ctx.fillStyle = streak; ctx.beginPath(); ctx.moveTo(-80, 828); ctx.lineTo(520, -40); ctx.lineTo(700, -40); ctx.lineTo(100, 828); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgb(255 255 255 / 45%)'; ctx.fillRect(0, 0, 1200, 5);
+  ctx.fillStyle = card.ink; ctx.textBaseline = 'alphabetic';
+  // Wrap by measured width (not character count) and shrink until the copy
+  // fits the card, so long titles or translations never run off the edge.
+  const padX = 88, padTop = 92, padBottom = 72, maxWidth = 1200 - padX * 2;
+  const spacing = (value: string) => { if ('letterSpacing' in ctx) (ctx as CanvasRenderingContext2D & { letterSpacing: string }).letterSpacing = value; };
+  const lines = (text: string) => text.split(/\s+/).reduce<string[]>((rows, word) => {
+    const last = rows.length - 1;
+    if (last >= 0 && ctx.measureText(`${rows[last]} ${word}`).width <= maxWidth) rows[last] += ` ${word}`;
+    else rows.push(word);
+    return rows;
+  }, []);
+  let titleSize = 100, bodySize = 64, titleRows: string[] = [], bodyRows: string[] = [];
+  for (let attempt = 0; attempt < 8; attempt++) {
+    ctx.font = `700 ${titleSize}px ${family}`; spacing(`${-titleSize * .03}px`); titleRows = lines(title);
+    ctx.font = `400 ${bodySize}px ${family}`; spacing('0px'); bodyRows = lines(description);
+    const height = titleRows.length * titleSize * 1.06 + bodySize * .9 + bodyRows.length * bodySize * 1.34;
+    if (height <= 828 - padTop - padBottom) break;
+    titleSize *= .92; bodySize *= .92;
+  }
+  ctx.font = `700 ${titleSize}px ${family}`; spacing(`${-titleSize * .03}px`);
+  let y = padTop + titleSize * .86;
+  titleRows.forEach(row => { ctx.fillText(row, padX, y); y += titleSize * 1.06; });
+  ctx.font = `400 ${bodySize}px ${family}`; spacing('0px');
+  ctx.globalAlpha = .82;
+  // Title holds the top, description sits on the bottom edge: the card reads as one composition.
+  y = Math.max(y - titleSize * 1.06 + bodySize * 2, 828 - padBottom - (bodyRows.length - 1) * bodySize * 1.34);
+  bodyRows.forEach(row => { ctx.fillText(row, padX, y); y += bodySize * 1.34; });
+  ctx.globalAlpha = 1;
+  return canvas.toDataURL('image/png');
+}
+
 export function MascotSolutions() {
   const { t } = useLocale();
   const [manualStep, setManualStep] = useState(0);
+  const [drawn, setDrawn] = useState<Record<string, string>>({});
   const items = useMemo(() => SUPPORT_CARDS.map(card => {
     const title = t(card.title), description = t(card.description);
-    return { id: card.id, title, description, src: supportImage(card, title, description) };
-  }), [t]);
+    return { id: card.id, title, description, src: drawn[`${card.id}:${title}`] ?? supportImage(card, title, description) };
+  }), [t, drawn]);
+
+  useEffect(() => {
+    let cancelled = false;
+    const family = getComputedStyle(document.body).getPropertyValue('--font-display').trim() || 'sans-serif';
+    const fonts = document.fonts;
+    Promise.all([fonts.load(`700 100px ${family}`), fonts.load(`400 72px ${family}`)]).catch(() => undefined).then(() => {
+      if (cancelled) return;
+      const next: Record<string, string> = {};
+      SUPPORT_CARDS.forEach(card => {
+        const title = t(card.title), src = drawSupportCard(card, title, t(card.description), family);
+        if (src) next[`${card.id}:${title}`] = src;
+      });
+      setDrawn(next);
+    });
+    return () => { cancelled = true; };
+  }, [t]);
 
   return <section id="mascot-solutions" aria-labelledby="mascot-solutions-title" className={styles.section}>
-    <div className={styles.container}>
+    <div className={`${styles.container} ${styles.head}`}>
+      <div className={styles.guide} aria-hidden="true"><Image src="/images/avatars/Avatar_making_inviting_gesture_ecaa89cd_2K.png" alt="" width={1084} height={1451} sizes="(max-width: 767px) 120px, 200px" className={styles.guideImage} /></div>
+      <div className={styles.headCopy}>
       <h2 id="mascot-solutions-title" data-heading-static data-scroll-fill-heading className={styles.title}><ScrollFillText lines={[t('Suporte para o próximo passo.')]} /></h2>
       <ScrollReveal><p className={styles.intro}>{t('Da escolha da placa às dúvidas sobre o projeto, fale com a equipe da ezway.')}</p></ScrollReveal>
+      </div>
     </div>
     <TiltedGridHero
       images={items.map(item => ({ src: item.src, alt: `${item.title} ${item.description}` }))}
-      manualStep={manualStep} className={styles.band} tileHeight={65} aspectRatio={1.45} gap={14} axis={50} curve={46} fade={12} speed={6}
+      manualStep={manualStep} className={styles.band} tileHeight={65} aspectRatio={1.45} gap={14} axis={50} curve={34} fade={12} speed={6}
       role="region" aria-label={t('Suporte da ezway')} aria-roledescription={t('Carrossel')}
     />
     <div className={styles.controls}>

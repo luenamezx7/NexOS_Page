@@ -8,7 +8,7 @@
 .socialCopy h2 { margin-top: 8px; font-size: clamp(24px, 2.8vw, 34px); font-weight: 650; letter-spacing: -.035em; line-height: 1.15; }
 :global(.landing-page) .socialCopy h2:not([data-blur-reveal]):not(.sr-only) { background-image: none; background-clip: border-box; -webkit-background-clip: border-box; color: #000000; -webkit-text-fill-color: #000000; }
 .socialCopy h2 + p { margin-top: 10px; font-size: 14px; line-height: 1.6; color: var(--text-secondary); }
-.socialButton { display: inline-flex; align-items: center; justify-content: center; gap: 28px; min-height: 48px; padding: 12px 20px; border-radius: var(--radius-control); background: #000000; color: #fff; font-size: 14px; font-weight: 600; transition: background-color 200ms ease, transform 200ms ease; }
+.socialButton { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 12px 20px; border-radius: var(--button-radius, 999px); background: #000000; color: #fff; font-size: 14px; font-weight: 600; transition: background-color 200ms ease, transform 200ms ease; }
 .socialButton svg { color: inherit; transition: transform 250ms var(--ease-fluid); }
 .socialButton:hover { background: #38383e; transform: translateY(-2px); }
 .socialButton:hover svg { transform: translate(2px, -2px); }

@@ -11,6 +11,7 @@ import { Ecosystem } from '@/components/sections/Ecosystem';
 import { HeroBrandStrip } from '@/components/HeroBrandStrip';
 import { SectionBackground } from '@/components/sections/SectionBackground';
 import { ProofStrip } from '@/components/sections/ProofStrip';
+import { landingEvidence } from '@/config/landing-evidence';
 import { PlateManagement } from '@/components/sections/PlateManagement';
 import { HomepageJourneyMotion } from '@/components/sections/HomepageJourneyMotion';
 import BrandEntrance from '@/components/BrandEntrance';
@@ -20,7 +21,6 @@ import { MotionDiagnosticsLoader } from '@/components/MotionDiagnosticsLoader';
 import { HeadingScrollMotion } from '@/components/HeadingScrollMotion';
 import { EdgeSpring } from '@/components/EdgeSpring';
 import { MiniSites } from '@/components/sections/MiniSites';
-import { MiniSitesIntro } from '@/components/sections/MiniSitesIntro';
 import { LandingPageBlur } from '@/components/sections/LandingPageBlur';
 
 const Services = dynamic(() => import('@/components/Services').then(m => m.Services));
@@ -49,6 +49,7 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
   const replayPresentation = useCallback(() => {
     cancelAnimationFrame(focusRaf.current);
     entranceGeneration.current += 1;
+    delete document.documentElement.dataset.introSeen;
     setEntrance({ visible: true, key: entranceGeneration.current });
   }, []);
 
@@ -92,11 +93,9 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
                <HeroToolsMarquee />
                <Management />
                <Ecosystem />
-               <SectionBackground index={3} experience="easychat"><EasyChat /></SectionBackground>
                <SectionBackground index={1} experience="solutions">
                   <Services selectedUse={selectedPlateUse} />
                </SectionBackground>
-               <MiniSitesIntro />
                <MiniSites />
                <div className="chapter-surface-frame">
                <SectionBackground index={0} scene="product" experience="nfc">
@@ -112,10 +111,11 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
                <DeliveryProcess />
              </SectionBackground>
              </div>
+             <SectionBackground index={3} experience="easychat"><EasyChat /></SectionBackground>
              <SectionBackground index={5} experience="applications">
                <MascotSolutions />
              </SectionBackground>
-             <ProofStrip />
+             {landingEvidence.proof.length > 0 && <ProofStrip />}
              <div className="about-surface-frame">
                <SectionBackground index={7} experience="about">
                  <AboutUs />

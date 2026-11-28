@@ -19,6 +19,10 @@ interface BrandEntranceProps {
 }
 
 /** Server-rendered cover prevents the hero flashing before the opening fade. */
+export const INTRO_SEEN_KEY = 'ezway-intro-seen';
+// Runs before the cover paints so a returning visitor never sees it flash.
+const introSeenBootstrap = `try{if(sessionStorage.getItem('${INTRO_SEEN_KEY}'))document.documentElement.dataset.introSeen='1'}catch(e){}`;
+
 export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps) {
   const { t } = useLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -33,7 +37,8 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    if (motionMedia('(prefers-reduced-motion: reduce)').matches) {
+    // The intro plays once per browser session; the footer can replay it.
+    if (motionMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.introSeen) {
       dialog.close();
       onComplete(true);
       return;
@@ -73,6 +78,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     const complete = () => {
       if (disposed || completed) return;
       completed = true;
+      try { sessionStorage.setItem(INTRO_SEEN_KEY, '1'); } catch { /* private mode */ }
       recordMotion('presentation', 'completed');
       dialog.close();
       notify();
@@ -174,6 +180,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
   }, [lenis]);
 
   return <>
+    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: introSeenBootstrap }} />
     <noscript><style>{'[data-presentation] { display: none !important; }'}</style></noscript>
     <dialog
       ref={dialogRef}
@@ -186,6 +193,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
        aria-label={t('Apresentação ezway')}
       className={styles.dialog}
       onCancel={event => { event.preventDefault(); exitRef.current?.(); }}
+      onClick={() => exitRef.current?.()}
       onTransitionEnd={event => {
         if (phase === 'leaving' && event.target === event.currentTarget && event.propertyName === 'opacity') completeRef.current?.();
       }}
@@ -197,6 +205,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
           <GlassIconReveal logo="/logo-ghost.svg" fallbackMarkup={mascotRevealArtwork} cutoutLightDetails label={t('Mascote ezway')} className={styles.reveal} />
         </div>
       </div>
+      <button type="button" className={styles.skip} onClick={event => { event.stopPropagation(); exitRef.current?.(); }}>{t('Pular introdução')}</button>
     </dialog>
     {/* Parser-time startup is intentional: the same engines are adopted by React. */}
     <script nonce={nonce} dangerouslySetInnerHTML={{ __html: presentationBootstrap }} />

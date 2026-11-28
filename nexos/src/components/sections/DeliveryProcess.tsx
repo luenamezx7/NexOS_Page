@@ -62,7 +62,7 @@ export function DeliveryProcess() {
       <div className={styles.processStage}>
        <header className={styles.splitHeader}><ScrollReveal as="h2" preset="title" id="delivery-title" className={styles.heading}>{t('De ponta a ponta.')}<br /><span>{t('Com você.')}</span></ScrollReveal>
          <ScrollReveal delay={.08}><p className={styles.lead}>{t('Você acompanha o caminho. Cada etapa tem um propósito e um ponto de conversa.')}</p>
-           <FieldSet className={styles.processSwitch}><FieldLegend className="sr-only">{t('Tipo de entrega')}</FieldLegend><FieldGroup className={styles.segmented}>
+           <FieldSet className={styles.processSwitch}><FieldLegend className={styles.processLegend}>{t('Veja o processo para')}</FieldLegend><FieldGroup className={styles.segmented}>
              <label data-selected={kind === 'product'}><input type="radio" name="delivery-kind" checked={kind === 'product'} onChange={() => setKind('product')} />{t('Produto físico')}</label>
              <label data-selected={kind === 'service'}><input type="radio" name="delivery-kind" checked={kind === 'service'} onChange={() => setKind('service')} />{t('Serviço digital')}</label>
           </FieldGroup></FieldSet>

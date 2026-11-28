@@ -7,4 +7,19 @@
 .controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--surface-line, rgb(0 0 0 / 14%)); border-radius: 50% !important; background: transparent; color: inherit; cursor: pointer; transition: transform 160ms; }
 .controls button:active { transform: scale(.92); }
 .controls button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-@media (max-width: 767px) { .band { height: 300px; } }
+@media (max-width: 767px) { .band { height: 240px; } }
+
+/* The character presents the support band: the one place it returns as a guide. */
+.head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(16px, 3vw, 40px); max-width: 980px; text-align: left; }
+.head .intro { margin: 0; }
+.guide { width: clamp(120px, 15vw, 200px); aspect-ratio: 1084 / 1451; margin-bottom: -12px; }
+.guideImage { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 18px 24px rgb(0 0 0 / 22%)); }
+@media (max-width: 767px) {
+  .head { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .head .intro { margin-inline: auto; }
+  .guide { width: 112px; margin-bottom: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .guide { animation: guideIn 700ms cubic-bezier(.22, 1, .36, 1) both; animation-timeline: view(); animation-range: entry 10% entry 60%; }
+  @keyframes guideIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+}

@@ -48,7 +48,7 @@ export const es: Record<string, string> = {
   'Nesta semana': 'Esta semana', 'Neste mês': 'Este mes', 'Estou planejando': 'Estoy planificando', 'Quero entender as opções': 'Quiero conocer las opciones',
   'Placas': 'Placas', 'Destinos digitais': 'Destinos digitales',
   'Seu cardápio': 'Tu menú', 'já está na mesa.': 'ya está en la mesa.',
-  'O que seu cliente vai abrir': '¿Qué abrirá tu cliente', 'na placa?': 'desde la placa?',
+  'O que seu cliente vai abrir': '¿Qué abrirá tu cliente', 'na placa?': 'desde la placa?', 'Aproximou,': 'Lo acercas,', 'abriu.': 'se abre.', 'Sem aplicativo': 'Sin aplicación',
   'O que seu cliente encontra': '¿Qué encuentra tu cliente', 'depois da placa?': 'después de la placa?',
   'Não tem destino digital?': '¿No tienes un destino digital?', 'A ezway resolve': 'ezway lo resuelve',
   'Seu administrativo': 'Tu gestión administrativa', 'pelo WhatsApp': 'por WhatsApp',
@@ -757,13 +757,13 @@ export const es: Record<string, string> = {
   "Funcionalidades previstas · em desenvolvimento": "Funciones previstas · en desarrollo",
 
   // Global refinement: public demonstrations and comparison.
-  "Cada informação em um lugar.": "Cada dato en un lugar distinto.",
+  "Informação espalhada em vários lugares.": "Información dispersa en varios lugares.",
   "Uma visão da sua rotina.": "Una vista de tu día a día.",
   "Clientes, acompanhamento de vendas e financeiro em uma plataforma.": "Clientes, seguimiento de ventas y finanzas en una plataforma.",
   "Na operação": "En la operación",
   "Na presença digital": "En la presencia digital",
   "No contato presencial": "En el contacto presencial",
-  "O cliente precisa procurar.": "El cliente tiene que buscar.",
+  "O cliente precisa procurar por você.": "El cliente tiene que buscarte.",
   "Seu negócio tem um endereço.": "Tu negocio tiene una dirección.",
   "Site, cardápio ou catálogo digital com caminhos claros para o contato.": "Un sitio, menú o catálogo digital con caminos claros para contactar.",
   "Do interesse ao contato, mais etapas.": "Más pasos entre el interés y el contacto.",
@@ -817,4 +817,7 @@ export const es: Record<string, string> = {
   "Você confere. Você decide quando compartilhar.": "Tú revisas. Tú decides cuándo compartir.",
   "Suporte anterior": "Tarjeta de soporte anterior",
   "Próximo suporte": "Siguiente tarjeta de soporte",
+  "Dúvidas": "Preguntas",
+  "Veja o processo para": "Mira el proceso para",
+  "Pular introdução": "Saltar introducción",
 };

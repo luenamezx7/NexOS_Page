@@ -30,7 +30,8 @@ import { cn } from "@/lib/utils";
 // facet; fewer starts to show corners along the top and bottom edges. A
 // tight curve wraps a tile round a wide arc, so it needs this many.
 // Twelve facets on desktop, six on narrow screens; preserve the supplied cylinder geometry.
-const DESKTOP_SLICES = 12;
+// Enough facets that a line of text crossing them reads straight, not stepped.
+const DESKTOP_SLICES = 24;
 
 // Camera distance from the screen, as a multiple of the cylinder's radius.
 // Just past the axis, so the ends come right up to the lens and swell; much
@@ -159,7 +160,7 @@ export function TiltedGridHero({
   const [compact, setCompact] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
   const running = !paused && !dragging && visible && documentVisible && !reduce;
-  const slices = compact ? 6 : DESKTOP_SLICES;
+  const slices = compact ? 12 : DESKTOP_SLICES;
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const orbit = `tgh-o-${id}`;
   const tile = `tgh-t-${id}`;

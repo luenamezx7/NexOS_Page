@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import { X, ArrowUpRight } from 'lucide-react';
+import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
 import { BrandMark } from './BrandMark';
 import { NavigationGlass } from './NavigationGlass';
 import { Button } from './ui/cnippet-button';
@@ -16,9 +16,10 @@ import styles from './Header.module.css';
 
 const NAV_ITEMS = [
   { label: 'Gestão', href: '#gestao' },
-  { label: 'Ecossistema', href: '#ecossistema' },
+  { label: 'Soluções', href: '#ecossistema' },
   { label: 'Placas', href: '#showcase' },
   { label: 'EasyChat', href: '#easychat' },
+  { label: 'Dúvidas', href: '#faq' },
 ];
 
 const subscribeScrolled = (notify: () => void) => {
@@ -128,6 +129,7 @@ export function Header() {
           <HeaderAccount open={dropdown === 'account'} onOpenChange={open => setDropdown(open ? 'account' : null)} />
           <LanguageSwitch open={dropdown === 'language'} onOpenChange={open => setDropdown(open ? 'language' : null)} />
            <Button className={styles.contactAction} data-navigation-glass="control" render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da ezway.'))} target="_blank" rel="noopener noreferrer" />}><NavigationGlass />{t('Conversar no WhatsApp')}</Button>
+           <a className={styles.quickContact} data-navigation-glass="control" href={commercialHref(t('Olá! Quero conversar sobre as soluções da ezway.'))} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><NavigationGlass /><MessageCircle size={20} aria-hidden="true" /></a>
            <button ref={triggerRef} type="button" className={styles.menuButton} data-navigation-glass="control" aria-label={t('Abrir menu')} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setDropdown(null); setMobileOpen(true); }}><span className={styles.menuGlyph} aria-hidden="true"><span /><span /></span></button>
         </div>
       </div>

@@ -19,7 +19,7 @@
 .eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #ff2994; box-shadow: 0 0 0 4px rgb(255 41 148 / 16%); }
 .section .title { margin: 0; max-width: 15ch; color: var(--ink); font: 650 clamp(34px, 3.7vw, 56px)/1.05 var(--font-display); letter-spacing: -.045em; text-align: left; text-wrap: balance; }
 .lead { max-width: 44ch; margin: 22px 0 0; color: var(--muted); font-size: 17px; line-height: 1.6; text-wrap: pretty; }
-.seo { max-width: 46ch; margin: 12px 0 0; padding-left: 14px; border-left: 2px solid #ff2994; color: rgb(18 13 16 / 62%); font-size: 14px; line-height: 1.55; }
+.seo { max-width: 46ch; margin: 12px 0 0; padding-left: 0; border-left: 0; color: rgb(18 13 16 / 68%); font-size: 14px; line-height: 1.55; }
 
 /* Picker: the four examples as a readable index, with the autoplay progress on the active rule. */
 .picker { display: grid; margin-top: 32px; }
@@ -95,7 +95,7 @@
 .dots { display: none; flex: 1; gap: 6px; }
 .dots > span { position: relative; flex: 1; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(18 13 16 / 16%); }
 
-.note { width: min(100%, 1240px); margin: clamp(40px, 5vw, 64px) auto 0; color: rgb(18 13 16 / 55%); font-size: 12px; line-height: 1.5; }
+.note { width: min(100%, 1240px); margin: clamp(40px, 5vw, 64px) auto 0; color: rgb(18 13 16 / 68%); font-size: 13px; line-height: 1.5; }
 
 /* ---------- Screens (container units keep proportions at every size) ---------- */
 .screen { position: absolute; inset: 0; overflow: hidden; font-family: var(--font-sans); }
@@ -213,7 +213,7 @@
 
 /* Local reset: shared site-shell rules style every button (pill radius, black
    pressed state) with ID-level specificity via :not(#hero *). */
-:global(#services) .picker button.pick.pick { border-radius: 0 !important; background: none; color: rgb(18 13 16 / 52%); box-shadow: none; }
+:global(#services) .picker button.pick.pick { border-radius: 0 !important; background: none; color: rgb(18 13 16 / 64%); box-shadow: none; }
 :global(#services) .picker button.pick.pick:is(:hover, [aria-pressed='true']) { color: var(--ink); background: none; }
 :global(#services) .controls button.control.control { border-radius: 50%; box-shadow: none; }
 :global(#services) .controls button.control.control[aria-pressed='true'] { background: rgb(255 255 255 / 60%); color: var(--ink); }

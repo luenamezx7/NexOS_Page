@@ -24,9 +24,11 @@ const subscribeReducedMotion = (onChange: () => void) => {
 };
 const getReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const avatarWord = { pt: ['Pres', 'ença'], en: ['Pres', 'ence'], es: ['Pres', 'encia'] } as const;
+// Wide value range inside the brand pink (deep magenta → hot pink → blush)
+// so the moving spots read clearly inside the letters.
 const presenceColors: [number, number, number][] = [
-  [1, 63 / 255, 159 / 255], [1, 116 / 255, 189 / 255],
-  [1, 170 / 255, 216 / 255], [1, 116 / 255, 189 / 255], [1, 63 / 255, 159 / 255],
+  [176 / 255, 10 / 255, 94 / 255], [1, 63 / 255, 159 / 255],
+  [1, 222 / 255, 238 / 255], [1, 63 / 255, 159 / 255], [176 / 255, 10 / 255, 94 / 255],
 ];
 const heroSentence = {
   pt: ['Conectamos ', 'IA', ' ao seu negócio', 'e ampliamos seus ', 'resultados'],

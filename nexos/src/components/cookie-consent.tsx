@@ -294,8 +294,8 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
                     {t("Usamos cookies — você escolhe")}
                   </p>
                   <p className={`mt-1 text-[13px] leading-relaxed ${isDark ? 'text-white/70' : 'text-ink/70'}`}>
-                    {t("Só o essencial roda por padrão. Analytics e marketing ficam desligados até você aceitar.")}{' '}
-                    <Link href="/cookies" className="underline underline-offset-2 hover:opacity-80">
+                    <span className={styles.detail}>{t("Só o essencial roda por padrão. Analytics e marketing ficam desligados até você aceitar.")}{' '}</span>
+                    <Link href="/cookies" className={`${styles.policyLink} underline underline-offset-2 hover:opacity-80`}>
                       {t("Política de Cookies")}
                     </Link>
                   </p>

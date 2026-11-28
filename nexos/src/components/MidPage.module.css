@@ -143,3 +143,12 @@
 .colLinkArrow { transition: translate 180ms cubic-bezier(.22, 1, .36, 1); }
 @media (hover: hover) and (pointer: fine) { .colLink:hover .colLinkArrow { translate: 2px -2px; } }
 @media (prefers-reduced-motion: reduce) { .colLinkArrow { transition: none; translate: none !important; } }
+
+/* Phones: brand block full width, link columns paired, so the footer stays short. */
+@media (max-width: 639px) {
+  .footerGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .footerGrid > :first-child { grid-column: 1 / -1; }
+  .colTitle { margin-bottom: 8px; }
+  .colList { gap: 0; }
+  .colLink { font-size: 14px; }
+}

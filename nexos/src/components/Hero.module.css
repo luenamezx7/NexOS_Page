@@ -23,16 +23,23 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid rgb(255 255 255 / 90%);
-  background: #fff;
-  color: #10140c;
+  /* Near-transparent glass over the landscape: the scene shows through. */
+  border: 1px solid rgb(255 255 255 / 22%);
+  background: linear-gradient(135deg, rgb(255 255 255 / 12%), rgb(255 255 255 / 4%));
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  color: #fff;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .02em;
   line-height: 1.4;
-  box-shadow: 0 0 0 4px rgb(255 255 255 / 10%), 0 8px 28px -10px rgb(255 63 159 / 55%);
+  text-shadow: 0 1px 8px rgb(0 0 0 / 35%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 28%), 0 8px 24px -12px rgb(0 0 0 / 45%);
 }
-/* A slow light sweep across the white pill: transform-only, so it stays on the
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .eyebrowBadge { background: rgb(12 16 12 / 55%); } }
+@media (prefers-reduced-transparency: reduce) { .eyebrowBadge { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(12 16 12 / 80%); } }
+@media (forced-colors: active) { .eyebrowBadge { background: Canvas; color: CanvasText; border-color: CanvasText; } }
+/* A slow light sweep across the glass pill: transform-only, so it stays on the
    compositor and costs nothing on the main thread. */
 .eyebrowBadge::after {
   content: '';
@@ -40,7 +47,7 @@
   z-index: -1;
   inset: 0 auto 0 0;
   width: 45%;
-  background: linear-gradient(100deg, transparent, rgb(255 63 159 / 22%) 45%, rgb(217 254 154 / 38%) 55%, transparent);
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 10%) 45%, rgb(255 255 255 / 18%) 55%, transparent);
   transform: translateX(-120%);
   animation: eyebrowSweep 4.2s cubic-bezier(.45, 0, .2, 1) 1.2s infinite;
   pointer-events: none;

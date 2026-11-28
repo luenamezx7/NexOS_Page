@@ -328,3 +328,6 @@
 .processSwitch .segmented label[data-selected='true'] { color: #000; box-shadow: none; }
 :global(.dark) .processSwitch .segmented label[data-selected='true'] { color: #000; box-shadow: none; }
 @media (forced-colors: active) { .processSwitch .segmented label[data-selected='true'], :global(.dark) .processSwitch .segmented label[data-selected='true'] { color: HighlightText; } }
+
+/* The delivery switch names what it changes. */
+.processLegend { display: block; margin: 0 auto 10px; color: var(--landing-muted); font: 500 13px/1.4 var(--font-sans); text-align: center; }
