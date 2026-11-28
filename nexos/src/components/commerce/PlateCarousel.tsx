@@ -18,7 +18,9 @@ export const PLATES = [
 ] as const;
 
 const AUTOPLAY_MS = 3800;
-const MAX_TILT = 16;
+const MAX_TILT = 10;
+/** Smoothing rate (1/s) for the focused plate: higher follows the pointer more tightly. */
+const FOLLOW = 9;
 
 /** Shortest signed distance on a ring: -2, -1, 0, 1, 2, 3 for six items. */
 function ringOffset(index: number, active: number, length: number) {
@@ -42,8 +44,6 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
   const [inView, setInView] = useState(false);
   const [hold, setHold] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
-  const tiltRef = useRef<HTMLDivElement>(null);
-  const frame = useRef(0);
   const drag = useRef<{ x: number; y: number; id: number } | null>(null);
 
   const go = useCallback((next: number) => setActive(value => {
@@ -67,30 +67,59 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
     return () => clearTimeout(id);
   }, [active, go, hold, inView, presenting, reduced]);
 
-  // Tilt is written straight to CSS variables in one rAF: no React render per move.
-  const setTilt = (rx: number, ry: number, gx: number, gy: number, live: boolean) => {
-    cancelAnimationFrame(frame.current);
-    frame.current = requestAnimationFrame(() => {
-      const el = tiltRef.current;
-      if (!el) return;
-      el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-      el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-      el.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-      el.style.setProperty('--gy', `${gy.toFixed(1)}%`);
-      el.dataset.live = live ? 'true' : 'false';
-    });
-  };
+  // One motion engine for the focused plate: idle sway, pointer tilt and the
+  // return to rest are the same smoothed value, so nothing ever jumps. It
+  // writes CSS variables directly (no React render per frame) and only runs
+  // while the carousel is on screen.
+  const tiltEls = useRef<(HTMLDivElement | null)[]>([]);
+  const pointer = useRef<{ x: number; y: number } | null>(null);
+  const dragTilt = useRef(0);
+  const activeRef = useRef(active);
+  useEffect(() => { activeRef.current = active; }, [active]);
+  useEffect(() => {
+    if (reduced || presenting || !inView) return;
+    let raf = 0, last = performance.now();
+    let rx = 0, ry = 0, scale = 1, focused: HTMLDivElement | null = null;
+    const tick = (now: number) => {
+      const dt = Math.min(.05, (now - last) / 1000);
+      last = now;
+      const el = tiltEls.current[activeRef.current];
+      // A newly focused plate starts from rest; the one leaving eases back via CSS.
+      if (el !== focused) { focused = el; rx = 0; ry = 0; scale = 1; }
+      if (el) {
+        let trx: number, try_: number, ts = 1;
+        if (pointer.current) {
+          trx = (.5 - pointer.current.y) * MAX_TILT * 2;
+          try_ = (pointer.current.x - .5) * MAX_TILT * 2;
+          ts = 1.03;
+        } else if (dragTilt.current) {
+          trx = 0; try_ = dragTilt.current;
+        } else {
+          const t = now / 1000;
+          trx = Math.sin(t * .9) * 3;
+          try_ = Math.sin(t * .62) * 6;
+        }
+        const k = 1 - Math.exp(-dt * (pointer.current || dragTilt.current ? FOLLOW : 2.4));
+        rx += (trx - rx) * k; ry += (try_ - ry) * k; scale += (ts - scale) * k;
+        el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+        el.style.setProperty('--s', scale.toFixed(4));
+        el.style.setProperty('--gx', `${(50 + ry * 3).toFixed(1)}%`);
+        el.style.setProperty('--gy', `${(32 - rx * 3).toFixed(1)}%`);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView, presenting, reduced]);
   const tiltFrom = (event: ReactPointerEvent<HTMLElement>) => {
-    const el = tiltRef.current;
+    const el = tiltEls.current[active];
     if (!el || reduced) return;
     const b = el.getBoundingClientRect();
-    const px = Math.min(1, Math.max(0, (event.clientX - b.left) / b.width));
-    const py = Math.min(1, Math.max(0, (event.clientY - b.top) / b.height));
-    setTilt((.5 - py) * MAX_TILT * 2, (px - .5) * MAX_TILT * 2, px * 100, py * 100, true);
+    const inside = event.clientX >= b.left && event.clientX <= b.right && event.clientY >= b.top && event.clientY <= b.bottom;
+    pointer.current = inside ? { x: (event.clientX - b.left) / b.width, y: (event.clientY - b.top) / b.height } : null;
   };
-  const resetTilt = () => setTilt(0, 0, 50, 30, false);
-  useEffect(() => () => cancelAnimationFrame(frame.current), []);
-  useEffect(() => { resetTilt(); }, [active]); // eslint-disable-line react-hooks/exhaustive-deps
+  const resetTilt = () => { pointer.current = null; dragTilt.current = 0; };
 
   // Drag the whole track with mouse or finger; release snaps to the nearest plate.
   const stageRef = useRef<HTMLDivElement>(null);
@@ -114,7 +143,7 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
       event.currentTarget.setPointerCapture(event.pointerId);
       resetTilt();
     }
-    if (moved.current) setDrag(dx);
+    if (moved.current) { setDrag(dx); dragTilt.current = Math.max(-MAX_TILT, Math.min(MAX_TILT, dx / gapPx() * MAX_TILT * 1.6)); }
   };
   const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
     const start = drag.current;
@@ -124,6 +153,7 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
     const stage = stageRef.current!;
     delete stage.dataset.dragging;
     setDrag(0);
+    dragTilt.current = 0;
     if (!moved.current || event.type === 'pointercancel') return;
     const dx = event.clientX - start.x;
     const steps = Math.round(-dx / gapPx()) || (Math.abs(dx) > 40 ? (dx < 0 ? 1 : -1) : 0);
@@ -144,19 +174,17 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
       {PLATES.map((plate, index) => {
         const offset = ringOffset(index, active, PLATES.length);
         const focused = offset === 0;
+        // Every slot keeps the same structure, so a plate is never re-created
+        // as it moves into or out of focus.
         return <div key={plate.id} className={styles.slot} data-offset={offset} data-focused={focused || undefined}
           style={{ '--offset': offset, '--abs': Math.abs(offset) } as CSSProperties}
-          aria-hidden={!focused}>
-          {focused
-            ? <div ref={tiltRef} className={styles.tilt} data-live="false">
-                <div className={styles.plate}>
-                  <Image src={`/placas/${plate.file}.svg`} alt={t(`Placa NFC ${plate.name}`)} fill sizes="(max-width: 767px) 64vw, 360px" unoptimized priority={index === 0} draggable={false} />
-                  <span className={styles.glare} aria-hidden="true" />
-                </div>
-              </div>
-            : <button type="button" className={styles.sideButton} tabIndex={-1} onClick={() => focusSide(index)} aria-label={t(plate.name)}>
-                <span className={styles.plate}><Image src={`/placas/${plate.file}.svg`} alt="" fill sizes="(max-width: 767px) 40vw, 240px" unoptimized draggable={false} /></span>
-              </button>}
+          aria-hidden={!focused} onClick={focused ? undefined : () => focusSide(index)}>
+          <div ref={el => { tiltEls.current[index] = el; }} className={styles.tilt}>
+            <div className={styles.plate}>
+              <Image src={`/placas/${plate.file}.svg`} alt={focused ? t(`Placa NFC ${plate.name}`) : ''} fill sizes="(max-width: 767px) 64vw, 360px" unoptimized priority={index === 0} draggable={false} />
+              <span className={styles.glare} aria-hidden="true" />
+            </div>
+          </div>
         </div>;
       })}
     </div>
