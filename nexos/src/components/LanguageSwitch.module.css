@@ -10,3 +10,6 @@
 .switch > svg:last-child { transition: transform 250ms var(--dropdown-ease); }
 .switch[data-popup-open] > svg:last-child { transform: rotate(180deg); }
 @media (prefers-reduced-motion: reduce) { .switch > svg:last-child { transition: none; } }
+
+/* Phones: the code and chevron are enough; the flag returns in the menu. */
+@media (max-width: 767px) { .switch { width: 58px; flex-basis: 58px; } .switch > .flag { display: none; } }

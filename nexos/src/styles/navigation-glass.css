@@ -1,32 +1,32 @@
 /* One CSS material, available before hydration. The painted surface owns its
    backdrop, so opacity/transform entrances never isolate a nested blur layer. */
 :root {
-  --night-glass-tint: rgb(9 16 12 / 36%);
-  --night-material-border: rgb(208 231 204 / 22%);
+  --night-glass-tint: rgb(8 10 18 / 40%);
+  --night-material-border: rgb(206 216 240 / 18%);
   --night-material-shadow: inset 0 1px 0 #ffffff24, 0 12px 32px -18px #000c;
-  --night-material-filter: blur(18px) saturate(135%);
-  --night-material-background: linear-gradient(135deg, #d4efd00e, #ffffff03 55%, #b7d4b209), var(--night-glass-tint);
+  --night-material-filter: blur(22px) saturate(150%);
+  --night-material-background: linear-gradient(135deg, rgb(200 212 255 / 6%), rgb(255 255 255 / 1%) 55%, rgb(180 196 240 / 4%)), var(--night-glass-tint);
 }
 :root .site-shell [data-page-header],
 :root [data-navigation-glass]:is([data-navigation-glass='control'], [data-navigation-glass='panel']) {
-  --color-ink: #f1f6ef;
-  --foreground: #f1f6ef;
-  --text-secondary: #d0ddcd;
-  --muted-foreground: #b5c2b3;
+  --color-ink: #f2f4f8;
+  --foreground: #f2f4f8;
+  --text-secondary: #d3d8e3;
+  --muted-foreground: #b6bcc9;
   --detail-text: #fff;
-  --ring: #c4dec1;
+  --ring: #c9d3ee;
   --border: var(--night-material-border);
-  --night-glass-tint: rgb(9 16 12 / 36%);
+  --night-glass-tint: rgb(8 10 18 / 40%);
   isolation: isolate;
   border: 1px solid var(--night-material-border);
-  background: linear-gradient(135deg, #d4efd00e, #ffffff03 55%, #b7d4b209), var(--night-glass-tint);
+  background: var(--night-material-background);
   color: var(--color-ink);
   box-shadow: var(--night-material-shadow);
   -webkit-backdrop-filter: var(--night-material-filter);
   backdrop-filter: var(--night-material-filter);
 }
 :root .site-shell [data-page-header] {
-  --night-glass-tint: rgb(9 16 12 / 52%);
+  --night-glass-tint: rgb(8 10 18 / 56%);
 }
 :root [data-navigation-glass]:is([data-navigation-glass='control'], [data-navigation-glass='panel']) { position: relative; }
 :root [data-navigation-glass='control'] {
@@ -36,13 +36,13 @@
   transition: border-color 160ms, box-shadow 160ms;
 }
 :root [data-navigation-glass='control']:is(:hover, [data-popup-open], [aria-expanded='true']):not(:disabled):not([aria-disabled='true']) {
-  --night-glass-tint: rgb(17 28 19 / 48%);
-  border-color: #c4dec166;
+  --night-glass-tint: rgb(18 22 34 / 52%);
+  border-color: rgb(201 211 238 / 40%);
   color: #fff;
   transform: none;
 }
 :root [data-navigation-glass][data-navigation-glass='panel'] {
-  --night-glass-tint: rgb(9 16 12 / 62%);
+  --night-glass-tint: rgb(8 10 18 / 82%);
   border-radius: 24px;
 }
 :root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]) {
@@ -50,7 +50,7 @@
   border-radius: 10px;
 }
 :root [data-navigation-glass='panel'] :is([role='menuitem'], a, summary, button):not([data-navigation-glass]):is(:hover, [data-highlighted], :focus-visible) {
-  background: #c4dec114;
+  background: rgb(201 211 238 / 9%);
   color: #fff;
 }
 :root [data-navigation-glass]:focus-visible,
@@ -76,12 +76,12 @@
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root .site-shell [data-page-header],
-  :root [data-navigation-glass] { background: #101912; }
+  :root [data-navigation-glass] { background: #0b0d14; }
 }
 @media (prefers-reduced-transparency: reduce) {
   :root .site-shell [data-page-header],
   :root [data-navigation-glass] {
-    background: #101912;
+    background: #0b0d14;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     box-shadow: none;
@@ -110,12 +110,12 @@
 /* Landing header: ink tokens only. Its glass lives on Header.module.css .surface,
    a childless layer that morphs from edge-to-edge bar to floating capsule. */
 :root .site-shell [data-header-state] {
-  --color-ink: #f1f6ef;
-  --foreground: #f1f6ef;
-  --text-secondary: #d0ddcd;
-  --muted-foreground: #b5c2b3;
+  --color-ink: #f2f4f8;
+  --foreground: #f2f4f8;
+  --text-secondary: #d3d8e3;
+  --muted-foreground: #b6bcc9;
   --detail-text: #fff;
-  --ring: #c4dec1;
+  --ring: #c9d3ee;
   --border: var(--night-material-border);
   color: var(--color-ink);
 }
