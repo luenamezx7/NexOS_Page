@@ -123,7 +123,7 @@ export function MascotSolutions() {
     </div>
     <TiltedGridHero
       images={items.map(item => ({ src: item.src, alt: `${item.title} ${item.description}` }))}
-      manualStep={manualStep} className={styles.band} tileHeight={65} aspectRatio={1.45} gap={0} axis={50} curve={34} fade={12} speed={6}
+      manualStep={manualStep} className={styles.band} tileHeight={65} aspectRatio={1.45} gap={0} facets={1} axis={50} curve={34} fade={12} speed={6}
       role="region" aria-label={t('Suporte da ezway')} aria-roledescription={t('Carrossel')}
     />
     <div className={styles.controls}>

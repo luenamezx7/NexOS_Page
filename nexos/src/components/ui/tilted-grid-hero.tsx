@@ -131,6 +131,9 @@ export type TiltedGridHeroProps = {
   paused?: boolean;
   /** Signed user navigation; one increment advances exactly one tile. */
   manualStep?: number;
+  /** Facets per tile. Omit for the curved strips; 1 draws each tile as one
+   *  flat plane on the ring: crisp text, no seams between strips. */
+  facets?: number;
   /** Let the row be dragged with mouse or finger (vertical page scroll stays native). @default true */
   draggable?: boolean;
   className?: string;
@@ -144,6 +147,7 @@ export function TiltedGridHero({
   gap = 6,
   axis = 56,
   curve = 80,
+  facets,
   fade = 12,
   children,
   className,
@@ -160,7 +164,7 @@ export function TiltedGridHero({
   const [compact, setCompact] = React.useState(false);
   const [dragging, setDragging] = React.useState(false);
   const running = !paused && !dragging && visible && documentVisible && !reduce;
-  const slices = compact ? 12 : DESKTOP_SLICES;
+  const slices = facets ?? (compact ? 12 : DESKTOP_SLICES);
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, "");
   const orbit = `tgh-o-${id}`;
   const tile = `tgh-t-${id}`;
@@ -210,6 +214,9 @@ export function TiltedGridHero({
   const radius = `${+r.toFixed(3)}cqw`;
   // Out to the axis, round it, back in: a box sits on the cylinder at the
   // angle rotateY gives it.
+  const flatTheta = ((aspectRatio + gap / 100) * unit * Math.PI) / 180;
+  // A hair of overlap absorbs perspective rounding so no background shows at the seams.
+  const flatSpread = (flatTheta > 0 ? flatTheta / 2 / Math.sin(flatTheta / 2) : 1) * 1.045;
   const turn = (deg: number) =>
     `translateZ(${radius}) rotateY(${+deg.toFixed(4)}deg) translateZ(-${radius})`;
 
@@ -360,9 +367,12 @@ export function TiltedGridHero({
                     width:
                       k === slices - 1 ? u(share) : `calc(${u(share)} + 1px)`,
                     height: u(1),
-                    transform: turn(
-                      (aspectRatio / 2 - (k + 0.5) * share) * unit,
-                    ),
+                    // A single flat facet spans the chord, which is shorter
+                    // than the arc it stands for; widen it by arc/chord so
+                    // neighbouring flat tiles meet with no gap.
+                    transform: slices === 1
+                      ? `${turn(0)} scaleX(${flatSpread.toFixed(5)})`
+                      : turn((aspectRatio / 2 - (k + 0.5) * share) * unit),
                   }}
                 >
                   {img ? (
