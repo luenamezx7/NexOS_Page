@@ -1508,6 +1508,8 @@ html:not(.dark) .waves-entry-instruction { width: fit-content; margin-inline: au
 .site-shell :where(button, [role="button"], nav a) { font-family: var(--font-sans); }
 .site-shell :where(input, textarea, select) { color-scheme: inherit; }
 .site-shell .field-input { min-height: 48px; font-size: 16px; background-color: var(--field-surface); color: var(--color-ink); -webkit-text-fill-color: var(--color-ink); caret-color: var(--color-ink); }
+/* -webkit-text-fill-color also paints placeholders in Chromium: hand them back their muted colour. */
+.site-shell .field-input::placeholder { -webkit-text-fill-color: currentColor; }
 /* Browsers may keep their OS-dark autofill palette after a theme switch. */
 .site-shell input:autofill, .site-shell input:autofill:hover, .site-shell input:autofill:focus,
 .site-shell input:-webkit-autofill, .site-shell input:-webkit-autofill:hover, .site-shell input:-webkit-autofill:focus {
