@@ -1810,3 +1810,34 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
    still. Native elastic overscroll (macOS/iOS rubber-band) is off on the root
    and body from the first paint, not only after the spring script mounts. */
 html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: none; }
+
+/* Hero title: Satoshi, with each line darkening toward its end. */
+.landing-hero .hero-heading { font-family: "Satoshi", var(--font-display), sans-serif; font-weight: 700; }
+.landing-hero .hero-heading .hero-title-line {
+  width: fit-content;
+  margin-inline: auto;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.32) 100%);
+  mask-image: linear-gradient(90deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.32) 100%);
+}
+@media (forced-colors: active) {
+  .landing-hero .hero-heading .hero-title-line { -webkit-mask-image: none; mask-image: none; }
+}
+/* `ch` tracks the font's "0" width, so the Satoshi swap shrank the 22ch box. Size it in em instead. */
+@media (min-width: 768px) {
+  .landing-hero .hero-heading { max-width: min(100%, 15.5em); }
+}
+/* The description was capped at 50ch (~490px) under a ~770px title, so it wrapped early into 3 lines with an orphan. */
+@media (min-width: 768px) {
+  .landing-hero .hero-description { width: min(100%, 74ch); max-width: 74ch; text-wrap: balance; }
+}
+/* The mask and the gradient text clip to the line box: give descenders (g, p) and the tight-tracked last glyph room. */
+.landing-hero .hero-heading .hero-title-line {
+  padding: 0.14em 0.1em 0.2em;
+  margin-block: -0.14em -0.2em;
+}
+.landing-hero .hero-heading .hero-title-line > span {
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
