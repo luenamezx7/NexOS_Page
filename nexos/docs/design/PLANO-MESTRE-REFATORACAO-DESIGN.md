@@ -1,4 +1,4 @@
-# Documento mestre — Refatoração visual e experiência cinematográfica da ezway
+# Documento mestre — Refatoração visual e experiência cinematográfica da CrazyFlow
 
 **Versão:** 14 — correções do usuário incorporadas em 17/11/2026.
 
@@ -12,7 +12,7 @@
 
 Refinar profundamente o site público e o portal, preservando a identidade e a base estrutural existentes, com uma experiência bem dinâmica, demonstrativa e cinematográfica.
 
-GSAP ScrollTrigger e Framer Motion são centrais: coordenam apresentação, rolagem, transição de conteúdo e resposta às ações do visitante. A referência principal é o próprio site atual; o resultado deve ser uma evolução reconhecível da ezway.
+GSAP ScrollTrigger e Framer Motion são centrais: coordenam apresentação, rolagem, transição de conteúdo e resposta às ações do visitante. A referência principal é o próprio site atual; o resultado deve ser uma evolução reconhecível da CrazyFlow.
 
 ### Decisões confirmadas
 
@@ -382,7 +382,7 @@ Coordenar checkout/servidor de Cursor e Orca; não voltar a locais independentes
 
 ## 14. Definição de sucesso
 
-Uma ezway reconhecível, com narrativa cinematográfica: GSAP ScrollTrigger conduz cenas/scroll e Framer Motion responde às interações. Avatar preservado na divisa, demonstrações claras e exploráveis, páginas internas coerentes e portal orientado às tarefas.
+Uma CrazyFlow reconhecível, com narrativa cinematográfica: GSAP ScrollTrigger conduz cenas/scroll e Framer Motion responde às interações. Avatar preservado na divisa, demonstrações claras e exploráveis, páginas internas coerentes e portal orientado às tarefas.
 
 O documento é a fonte de orientação e deve refletir o que foi realmente concluído.
 

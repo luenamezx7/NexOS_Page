@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   });
 });
 
@@ -62,9 +62,9 @@ for (const theme of ['light', 'dark']) {
     test(`${theme} / ${width}px: rounded section panels and internal surfaces`, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.addInitScript(theme => localStorage.setItem('nexos-theme', theme), theme);
+      await page.addInitScript(theme => localStorage.setItem('crazyflow-theme', theme), theme);
       await page.goto('/');
-      await expect(page.locator('header [class*="wordmark"]')).toHaveText('nexos');
+      await expect(page.locator('header [class*="wordmark"]')).toHaveText('crazyflow');
       if (theme === 'light') await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(238, 229, 216)');
       await expect(page.locator('[data-section-panel]')).toHaveCount(2);
       await expect(page.locator('[data-section-panel] #showcase')).toHaveCount(1);
@@ -89,7 +89,7 @@ for (const theme of ['light', 'dark']) {
       await expect(instagram.getByRole('link', { name: 'Visitar Instagram' })).toHaveAttribute('target', '_blank');
       await instagram.scrollIntoViewIfNeeded();
       await page.screenshot({ path: testInfo.outputPath(`instagram-${theme}-${width}.png`) });
-      await expect(page.locator('#brand-closing h2')).toHaveText('ezway');
+      await expect(page.locator('#brand-closing h2')).toHaveText('CrazyFlow');
       await page.locator('#brand-closing').scrollIntoViewIfNeeded();
       await page.evaluate(() => document.fonts.ready);
       const wordmark = await page.locator('#brand-closing h2').boundingBox();

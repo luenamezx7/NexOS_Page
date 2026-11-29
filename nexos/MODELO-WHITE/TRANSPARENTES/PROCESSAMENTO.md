@@ -24,7 +24,7 @@ Use case: background-extraction. Edit the supplied photograph only. Remove the e
 
 ### cutoutPromptLogo
 
-Use case: background-extraction. Edit the supplied photograph only: remove the entire black/dark studio background, replacing it with genuine transparent alpha. Preserve both existing hands, the left white glove and sleeve, the right bare hand with its wristwatch, and the exact central metallic ezway registered logo. Preserve the exact lettering, letter shapes, spacing, proportions, metallic finish, all fingers, original lighting, textures and horizontal composition. Keep transparent negative spaces between hands, around the logo and within its letters. Do not redraw or reinterpret the logo, add text, invent objects, or crop any foreground. No new background, checkerboard, cast shadow, white halo or edge overspray. Output one transparent PNG.
+Use case: background-extraction. Edit the supplied photograph only: remove the entire black/dark studio background, replacing it with genuine transparent alpha. Preserve both existing hands, the left white glove and sleeve, the right bare hand with its wristwatch, and the exact central metallic CrazyFlow registered logo. Preserve the exact lettering, letter shapes, spacing, proportions, metallic finish, all fingers, original lighting, textures and horizontal composition. Keep transparent negative spaces between hands, around the logo and within its letters. Do not redraw or reinterpret the logo, add text, invent objects, or crop any foreground. No new background, checkerboard, cast shadow, white halo or edge overspray. Output one transparent PNG.
 
 ### cutoutRefinePrompt
 

@@ -4,7 +4,7 @@ test.setTimeout(90000);
 const ids = ['site', 'menu', 'nfc', 'portfolio', 'landing', 'easychat', 'suporte'];
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
 });
 
 async function open(page: Page) {

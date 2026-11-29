@@ -62,7 +62,7 @@ function AccountShell({ children, email, loading = false }: { children?: ReactNo
   return <ClientPortalSurface><div className={`interior-page ${styles.shell}`}>
     <PageHeader accountOnly>{email && <><span className="page-session-email">{email}</span><LogoutButton /></>}</PageHeader>
     <main className={`page-container account-content ${styles.content}`} id="main-content">
-      <div className={`page-intro ${styles.intro}`}><h1 className="page-title">Minha conta</h1><p>Seu espaço para cuidar dos seus dados e do acesso à ezway.</p></div>
+      <div className={`page-intro ${styles.intro}`}><h1 className="page-title">Minha conta</h1><p>Seu espaço para cuidar dos seus dados e do acesso à CrazyFlow.</p></div>
       <SkeletonReveal loading={loading} skeleton={<Card data-portal-glass className={styles.card} role="status" aria-label="Carregando sua conta"><CardHeader><Skeleton className="h-6 w-40" /><Skeleton className="h-4 w-64 max-w-full" /></CardHeader><CardContent className="flex flex-col gap-4"><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><span className="sr-only">Carregando sua conta…</span></CardContent></Card>}>
         {children}
       </SkeletonReveal>

@@ -21,10 +21,10 @@ cancelamento, expiração, identidade não confirmada e MFA. O restante deste ar
 
 ## Publicação
 
-- Projeto: `nex-os2/nexos`.
+- Projeto: `nex-os2/crazyflow`.
 - Produção: https://nexoslab.online
 - Deployment: `dpl_2jAFDiLBki4jFYyD3NMTETW2sxa4` — **Ready**.
-- URL imutável: https://nexos-b84rcdxsp-nex-os2.vercel.app
+- URL imutável: https://crazyflow-b84rcdxsp-nex-os2.vercel.app
 - Build Next.js 16.3.5 e TypeScript concluídos na Vercel.
 - Variáveis faltantes do Better Auth, Postgres, Google, GitHub, remetente e cron
   configuradas em Production e presença verificada sem descriptografar valores.
@@ -106,7 +106,7 @@ Referências operacionais: `AUTH-DEPLOY.md` e `EMAIL-SETUP.md`.
 ## Deployment atualizado: correções solicitadas
 
 - Deployment: `dpl_HnwobqL61LkJ2AMx76V5AaxeqdEC` — **Ready**.
-- URL imutável: https://nexos-kn72mtj32-nex-os2.vercel.app
+- URL imutável: https://crazyflow-kn72mtj32-nex-os2.vercel.app
 - Domínio ativo: https://nexoslab.online
 - `npm run test:auth:production`: 7/7, incluindo OAuth intermediado e cancelamento.
 - `npm run test:auth:production:ui`: passou pelos quatro botões (Google/GitHub × login/cadastro), verificou ícones, callback externo e telas dos provedores sem erro de redirect.

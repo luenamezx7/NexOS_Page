@@ -11,7 +11,7 @@ import { PageStatus } from '@/components/PageStatus';
 import { PageFooter } from '@/components/PageChrome';
 import { ClientPortalSurface } from '@/components/auth/ClientPortalSurface';
 
-export const metadata = { title: 'Segurança da conta | ezway', robots: { index: false, follow: false } };
+export const metadata = { title: 'Segurança da conta | CrazyFlow', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function SegurancaPage({ searchParams }: { searchParams: Promise<{ callbackUrl?: string | string[] }> }) {

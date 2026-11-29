@@ -12,7 +12,7 @@
 
 ## Problemas confirmados e correções
 
-1. **Hero → próxima seção desalinhado:** antes da correção, o link “Explore a NexOS” terminava com a seção a 56 px do topo, apesar da margem de 100 px. A translação de 44 px da seção inteira alterava o alvo durante a viagem. Removida a revelação que escondia/deslocava toda a seção; o cálculo de posição usa coordenadas de layout.
+1. **Hero → próxima seção desalinhado:** antes da correção, o link “Explore a CrazyFlow” terminava com a seção a 56 px do topo, apesar da margem de 100 px. A translação de 44 px da seção inteira alterava o alvo durante a viagem. Removida a revelação que escondia/deslocava toda a seção; o cálculo de posição usa coordenadas de layout.
 2. **Dois caminhos para âncoras:** links normais usavam o tratamento automático do Lenis, enquanto o header usava outro controlador. Todos os links de seção agora usam o mesmo controlador e respeitam a altura real do header.
 3. **Histórico inconsistente:** o header deslocava a página sem atualizar o hash. As ações agora atualizam a URL, e o retorno pelo histórico realinha a seção.
 4. **Navegação interrompida:** correções de uma navegação antiga podiam disputar com um novo destino. A navegação anterior é cancelada ao escolher outro destino ou ao retomar o scroll manual.

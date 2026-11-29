@@ -14,7 +14,7 @@ import { getAuth } from '@/lib/auth/instance';
  * continuaria aparentando sessão válida até o cache expirar. Operações
  * sensíveis (conta, pedidos, painel) não podem confiar nisso.
  *
- * O plugin twoFactor protege credenciais; nexos-security estende o mesmo
+ * O plugin twoFactor protege credenciais; crazyflow-security estende o mesmo
  * desafio a OAuth, Magic Link e Passkeys. Nenhum deles mantém sessão enquanto
  * o segundo fator está pendente. Admin exige ainda um fator cadastrado.
  */

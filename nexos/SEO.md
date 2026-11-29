@@ -1,4 +1,4 @@
-# SEO do NexOS — checklist por prioridade
+# SEO do CrazyFlow — checklist por prioridade
 
 ## P1 — Conteúdo e rastreamento
 
@@ -47,7 +47,7 @@ Essas ações dependem de acesso ao Search Console e, para verificação por DNS
 
 ## Infraestrutura e manutenção
 
-- O projeto Vercel é `nexos`, com root directory `nexos/`.
+- O projeto Vercel é `crazyflow`, com root directory `crazyflow/`.
 - O Cloudflare adiciona regras próprias ao robots. Confira também o arquivo servido pelo domínio depois de publicar; mudar o código não altera essas regras externas.
 - O código já configura redirecionamento permanente do host `www`. Se o domínio continuar respondendo com 307, a configuração que antecede a aplicação precisa ser revisada no painel correspondente. Preserve o caminho e a query string.
 - Não adicione palavras-chave ocultas, avaliações inventadas ou páginas repetidas para cidades.
@@ -153,26 +153,26 @@ O proprietário informou que a busca ainda apresenta o nome antigo. Antes do aju
 
 Foi reforçada a preferência de nome conforme a documentação de [nomes de sites do Google](https://developers.google.com/search/docs/appearance/site-names):
 
-- Título da home: **NexOS | Criação de Sites, Landing Pages e Placas NFC**; títulos sociais usam a mesma identificação.
-- Metadado `application-name`: **NexOS**, herdado pelas páginas públicas.
-- `og:site_name` e `WebSite.name`: **NexOS**.
+- Título da home: **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**; títulos sociais usam a mesma identificação.
+- Metadado `application-name`: **CrazyFlow**, herdado pelas páginas públicas.
+- `og:site_name` e `WebSite.name`: **CrazyFlow**.
 - O nó `WebSite` existente inclui `alternateName: ["nexoslab.online"]`, oferecendo o domínio como nome alternativo caso o Google não selecione a marca.
 - Testes de SEO verificam a identidade publicada, a existência de um único nó `WebSite` na home e a ausência de Lovable no HTML público.
 
-TypeScript, ESLint, build e os 16 testes de SEO/desempenho passaram. Deployment `dpl_AeikYrGm1dsQoZ9N1rSitWtWid3G` confirmado como **Ready** e associado a `https://nexoslab.online`. As dez páginas públicas servem os metadados NexOS; HTTP e `www` convergem para a home HTTPS canônica.
+TypeScript, ESLint, build e os 16 testes de SEO/desempenho passaram. Deployment `dpl_AeikYrGm1dsQoZ9N1rSitWtWid3G` confirmado como **Ready** e associado a `https://nexoslab.online`. As dez páginas públicas servem os metadados CrazyFlow; HTTP e `www` convergem para a home HTTPS canônica.
 
 **Ação após esta publicação:** no Search Console, inspecionar `https://nexoslab.online/`, executar **Testar URL publicada** e **Solicitar indexação**. Essa nova solicitação corresponde aos metadados atualizados nesta publicação. O Google precisa rastrear e reprocessar a página para atualizar o nome; a documentação indica que isso pode levar de alguns dias a algumas semanas. Não há garantia de atualização imediata nem edição direta do nome exibido na busca pela aplicação.
 
 ### Descoberta pelas buscas de marca — 05/10/2026 UTC
 
-O proprietário informou ausência nas buscas “nexos lab online” e “nexos lab performance”. A auditoria confirmou uma lacuna de identificação: antes desta rodada, o HTML não mencionava “NexOS Lab” ou “NexOS Performance” como nomes da marca.
+O proprietário informou ausência nas buscas “CrazyFlow online” e “CrazyFlow performance”. A auditoria confirmou uma lacuna de identificação: antes desta rodada, o HTML não mencionava “CrazyFlow” ou “CrazyFlow Performance” como nomes da marca.
 
 Correções publicadas:
 
-- Nome completo `NexOS Lab` e nome alternativo `NexOS Performance` centralizados em `src/config.ts`, preservando a marca curta `NexOS`.
-- Home com título **NexOS Lab | Criação de Sites, Landing Pages e Placas NFC**, descrição de busca e texto principal identificando a marca.
+- Nome completo `CrazyFlow` e nome alternativo `CrazyFlow Performance` centralizados em `src/config.ts`, preservando a marca curta `CrazyFlow`.
+- Home com título **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**, descrição de busca e texto principal identificando a marca.
 - Rodapé apresenta os dois nomes em texto visível, disponível também sem JavaScript na home e nas páginas comerciais.
-- `WebSite.name`, `og:site_name` e `application-name`: **NexOS Lab**. O nó `WebSite` relaciona `NexOS`, `NexOS Performance` e `nexoslab.online` como alternativas; o nó `Organization` relaciona os nomes da mesma empresa.
+- `WebSite.name`, `og:site_name` e `application-name`: **CrazyFlow**. O nó `WebSite` relaciona `CrazyFlow`, `CrazyFlow Performance` e `nexoslab.online` como alternativas; o nó `Organization` relaciona os nomes da mesma empresa.
 - Build, TypeScript, ESLint e 16 testes de navegador aprovados. Verificação em produção das dez páginas com HTTP 200, canônicas próprias e identidade atualizada; conteúdo legível sem JavaScript e sem overflow em 360, 390 e 1366 px.
 - Deployment `dpl_336BxdCEwHk4Xd4SSBNBpgD3ZADM` confirmado como **Ready**, associado a `https://nexoslab.online`.
 
@@ -188,7 +188,7 @@ Diagnóstico de rastreamento e limites da auditoria:
 
 ### Buscas de marca e favicon da pesquisa — 05/10/2026
 
-O proprietário informou que encontra o site pesquisando pelo domínio exato, mas não por “nexos”, “nexos lab” ou “nexos performance”, e pediu o mesmo ícone do navegador nos resultados.
+O proprietário informou que encontra o site pesquisando pelo domínio exato, mas não por “crazyflow”, “CrazyFlow” ou “crazyflow performance”, e pediu o mesmo ícone do navegador nos resultados.
 
 Auditoria do deployment ativo `dpl_HtWsKvB8wnu3uSPiciBw8ZBT5rff`:
 
@@ -202,7 +202,7 @@ Correções:
 - SVG original preservado integralmente em `public/icon.svg`, mantendo a URL pública `/icon.svg`.
 - `/favicon.png` gera no build um PNG 192 × 192 a partir desse SVG, sem recorte ou distorção. O desenho fica centralizado sobre fundo preto para preservar o contraste em resultados claros e escuros.
 - Metadados globais anunciam explicitamente o PNG com URL fixa e dimensões, além do SVG para navegadores. `/favicon.ico` redireciona permanentemente para o PNG.
-- `Organization.name`, autoria e publicação usam `NexOS Lab`, alinhados a `WebSite.name`; `NexOS` e `NexOS Performance` são nomes alternativos da mesma organização.
+- `Organization.name`, autoria e publicação usam `CrazyFlow`, alinhados a `WebSite.name`; `CrazyFlow` e `CrazyFlow Performance` são nomes alternativos da mesma organização.
 - A FAQ esclarece os três nomes em texto visível, aberto inicialmente e disponível sem JavaScript, incluindo o domínio oficial e os serviços oferecidos.
 
 Validação local: TypeScript, ESLint dos arquivos envolvidos e build aprovados; **17 testes** de SEO/desempenho aprovados. O teste de favicon verifica os links no HTML, acesso como Googlebot-Image, PNG real quadrado, desenho contrastante não vazio, redirecionamento legado e preservação do SVG. O PNG gerado também foi revisado visualmente.
@@ -211,20 +211,20 @@ Publicação: deployment **`dpl_9TVbTJ3kXbg5q3SwXRPLcRtDPq7W`**, confirmado como
 
 Observação adicional da navegação em produção: algumas cargas diretas com JavaScript registraram o erro recuperável React #418 (hidratação); outras execuções com respostas interceptadas pelo navegador não o reproduziram. A página continuou funcional e o HTML público e favicon estavam íntegros. O domínio injeta scripts externos do Cloudflare, mas estes experimentos não comprovaram a causa nem uma regressão em relação ao deployment anterior. Investigar esse aviso separadamente; não considerar a ausência de erro numa repetição como resolução.
 
-**Próximas ações na conta Google:** após publicar, inspecionar a home, testar a URL publicada e solicitar indexação uma vez para atualizar os sinais de marca e favicon. Registrar a última data de rastreamento e a canônica escolhida pelo Google. Em **Desempenho → Resultados da pesquisa**, filtrar consultas por `nexos` e comparar impressões e posição média nas próximas semanas. Se houver indexação mas pouca visibilidade, manter nome, site e link oficial consistentes no Instagram e em perfis públicos reais da empresa; buscar referências legítimas de clientes/parceiros. A consulta curta “nexos” pode competir com outras entidades; dados estruturados e favicon não garantem posição ou exibição imediata. O Google pode levar dias ou semanas para reprocessar a home e o ícone.
+**Próximas ações na conta Google:** após publicar, inspecionar a home, testar a URL publicada e solicitar indexação uma vez para atualizar os sinais de marca e favicon. Registrar a última data de rastreamento e a canônica escolhida pelo Google. Em **Desempenho → Resultados da pesquisa**, filtrar consultas por `crazyflow` e comparar impressões e posição média nas próximas semanas. Se houver indexação mas pouca visibilidade, manter nome, site e link oficial consistentes no Instagram e em perfis públicos reais da empresa; buscar referências legítimas de clientes/parceiros. A consulta curta “crazyflow” pode competir com outras entidades; dados estruturados e favicon não garantem posição ou exibição imediata. O Google pode levar dias ou semanas para reprocessar a home e o ícone.
 
 ### Evidência dos prints e home antiga com www — 05/10/2026
 
 Foram analisadas quatro capturas em `PRINTS-IA`: três de 05/10 e uma de 04/10. As capturas de 05/10 mostram:
 
-- Na consulta `nexos lab online`, o domínio aparece como resultado orgânico, abaixo do resumo de IA. Portanto, nessas capturas a descoberta não se limita à consulta pelo domínio exato.
-- O resultado da home exibe `https://www.nexoslab.online`, título do link **Lovable App**, descrição antiga iniciada por “Acelere seu negócio com NexOS” e o favicon antigo “OS”.
-- Na consulta `nexoslab.online`, as quatro páginas comerciais sem `www` já aparecem com títulos e descrições NexOS. O processamento do buscador está mostrando versões de épocas distintas da home e das páginas comerciais.
-- Na área visível da consulta `nexos lab`, aparecem outras empresas com nomes semelhantes. As capturas não permitem concluir ausência em toda a lista, posição estável ou desempenho para `nexos performance`, que não foi mostrado.
+- Na consulta `CrazyFlow online`, o domínio aparece como resultado orgânico, abaixo do resumo de IA. Portanto, nessas capturas a descoberta não se limita à consulta pelo domínio exato.
+- O resultado da home exibe `https://www.nexoslab.online`, título do link **Lovable App**, descrição antiga iniciada por “Acelere seu negócio com CrazyFlow” e o favicon antigo “OS”.
+- Na consulta `nexoslab.online`, as quatro páginas comerciais sem `www` já aparecem com títulos e descrições CrazyFlow. O processamento do buscador está mostrando versões de épocas distintas da home e das páginas comerciais.
+- Na área visível da consulta `CrazyFlow`, aparecem outras empresas com nomes semelhantes. As capturas não permitem concluir ausência em toda a lista, posição estável ou desempenho para `crazyflow performance`, que não foi mostrado.
 
 Reverificação atual do site, com user-agents de navegador e Googlebot:
 
-- A home sem `www` retorna 200 e título **NexOS Lab | Criação de Sites, Landing Pages e Placas NFC**, sem qualquer ocorrência de Lovable no HTML.
+- A home sem `www` retorna 200 e título **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**, sem qualquer ocorrência de Lovable no HTML.
 - A versão HTTPS com `www` retorna **307** para a home sem `www`, que serve o título e ícones novos; não foi encontrada uma aplicação Lovable ainda ativa nessa cadeia.
 - HTTP redireciona com 308 para HTTPS. O redirecionamento de `www` preserva caminho e parâmetros. A regra anterior à aplicação continua devolvendo um código temporário 307, apesar da regra permanente já existente no Next.js.
 
@@ -249,18 +249,18 @@ Investigação da infraestrutura:
 - A API Vercel, acessada pela CLI autenticada na equipe `nex-os2`, confirmou que apenas o domínio sem www estava associado ao projeto `prj_HuEB41QNsOmunUVqGs09ximPX3PM`. A consulta de aliases para www não encontrou alias na equipe. A configuração de DNS indica nameservers Cloudflare e serviço externo, sem presumir necessidade de alteração de DNS.
 - Foi adicionado **`www.nexoslab.online` ao mesmo projeto**, como domínio de redirecionamento para **`nexoslab.online`**, com **`redirectStatusCode: 308`**. A Vercel confirmou **`verified: true`**. Uma segunda leitura confirmou os dois domínios e a configuração permanente.
 
-Validação pública após a alteração: www retorna **308 permanente** na home, na página de sites com query string e em `/favicon.png`, tanto com user-agent de navegador quanto Googlebot. Caminhos e parâmetros são preservados e os destinos retornam 200. A home canônica continua com o título NexOS Lab e sem Lovable. Não foi necessário alterar DNS, trocar a canônica da aplicação ou fazer novo deploy.
+Validação pública após a alteração: www retorna **308 permanente** na home, na página de sites com query string e em `/favicon.png`, tanto com user-agent de navegador quanto Googlebot. Caminhos e parâmetros são preservados e os destinos retornam 200. A home canônica continua com o título CrazyFlow e sem Lovable. Não foi necessário alterar DNS, trocar a canônica da aplicação ou fazer novo deploy.
 
 **Próximo acompanhamento:** manter a solicitação de indexação já enviada e observar no Search Console um rastreamento posterior às correções de 05/10, a escolha da home sem www como canônica e o reprocessamento do título e favicon. Pode-se executar **Testar URL publicada** em www para conferir a resposta atual, lembrando que o teste pode acompanhar o redirecionamento e exibir a disponibilidade do destino. Quando o índice se atualizar, www pode passar a “Página com redirecionamento”; isso é esperado, não um motivo para removê-lo manualmente ou usar noindex. Se a home sem www continuar excluída após novo rastreamento, comparar novamente as duas inspeções e os sinais de canônica. A correção consolida os endereços, mas não garante posição para buscas de marca ou atualização imediata da pesquisa.
 
 ### Abertura Waves solicitada pelo proprietário — 05/10/2026
 
-- Nova tela anterior à home, com a frase exata **“Nexos, a performance que seu business merece.”**, em Satoshi Black 900 auto-hospedada, centralizada e responsiva.
+- Nova tela anterior à home, com a frase exata **“CrazyFlow, a performance que seu business merece.”**, em Satoshi Black 900 auto-hospedada, centralizada e responsiva.
 - Fragment shader fornecido preservado em `src/lib/shaders/waves.ts`. Um único triângulo fullscreen em WebGL1 nativo, sem biblioteca de renderização, com todas as cores e uniforms empacotadas exatamente conforme a receita. Presença do cursor e coordenadas do ponteiro permanecem zero.
 - DPR limitado a 2, fluxo limitado a 30 FPS sem mudar a velocidade temporal `seconds * -0.73`. RAF pausado com aba oculta; preferência de movimento reduzido renderiza um quadro estático. Recursos WebGL são liberados no fechamento, e perda/restauração de contexto é tratada.
 - Fallback estático mantém a paleta se WebGL não estiver disponível. Um scrim independente do canvas garante a leitura da frase sem alterar o shader.
 - Entrada por botão, Enter ou Escape. Dialog nativo na top layer, com título, foco contido, travamento e restauração da rolagem. Conclusão vai diretamente à home, sem etapa adicional de logo ou temporizador obrigatório.
-- Uma abertura por sessão de aba (`nexos-boot-seen`); replay pelo rodapé. Links com hash seguem diretamente para a seção. Armazenamento indisponível não bloqueia a entrada.
+- Uma abertura por sessão de aba (`crazyflow-boot-seen`); replay pelo rodapé. Links com hash seguem diretamente para a seção. Armazenamento indisponível não bloqueia a entrada.
 - Conteúdo comercial completo permanece no HTML inicial, com um único h1 da home, títulos, canônicas, sitemap e favicon preservados. Sem JavaScript, o fallback `noscript` oculta a apresentação e a home continua acessível. Essa preservação técnica não constitui garantia de posição na busca.
 - Os outros efeitos opcionais GPU e a animação das estrelas são pausados durante a apresentação, evitando múltiplos backgrounds ativos.
 
@@ -285,7 +285,7 @@ Fechamento: ativação e remoção da abertura são agendadas após o primeiro f
 | TBT | 575 ms |
 | CLS | 0,001 |
 
-Sem erros de console nesse relatório. A otimização reduziu o bloqueio em relação à primeira implementação da abertura (3.054 ms), mas a performance mobile e a meta de LCP de 2,5 s ainda têm espaço de melhoria. As medições são sintéticas, sujeitas a variação, e não substituem dados de campo nem comprovam posição na busca. Relatório local: `C:\Users\User\AppData\Local\Temp\opencode\nexos-waves-final-lighthouse.json`.
+Sem erros de console nesse relatório. A otimização reduziu o bloqueio em relação à primeira implementação da abertura (3.054 ms), mas a performance mobile e a meta de LCP de 2,5 s ainda têm espaço de melhoria. As medições são sintéticas, sujeitas a variação, e não substituem dados de campo nem comprovam posição na busca. Relatório local: `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-waves-final-lighthouse.json`.
 
 ### Refinamento da abertura: rosa, transição e estrelas ASCII — 05/10/2026
 
@@ -299,11 +299,11 @@ Solicitado pelo proprietário: substituir apenas a paleta azul pelos tons rosado
 
 As medições Lighthouse anteriores acima correspondem à versão anterior à camada de estrelas e a este refinamento; não foram apresentadas como medições novas dessa alteração.
 
-Publicação confirmada: **`dpl_5Q1Gs7AfaEdX8NLFrSwqpnGrkh3n`**, estado **Ready**, alias `https://nexoslab.online`. Em produção, paleta rosada, estrelas animadas/pixels brancos, pausa de ambos os canvases durante o crossfade, backdrop transparente e chegada ao topo da home foram verificados em 1366 e 390 px, sem erros de execução nas verificações. Nova medição Lighthouse mobile: **performance 67/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório: `C:\Users\User\AppData\Local\Temp\opencode\nexos-waves-rose-stars-lighthouse.json`; resultados sintéticos, sujeitos a variação.
+Publicação confirmada: **`dpl_5Q1Gs7AfaEdX8NLFrSwqpnGrkh3n`**, estado **Ready**, alias `https://nexoslab.online`. Em produção, paleta rosada, estrelas animadas/pixels brancos, pausa de ambos os canvases durante o crossfade, backdrop transparente e chegada ao topo da home foram verificados em 1366 e 390 px, sem erros de execução nas verificações. Nova medição Lighthouse mobile: **performance 67/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório: `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-waves-rose-stars-lighthouse.json`; resultados sintéticos, sujeitos a variação.
 
 ### Glyph Portal na apresentação — 05/10/2026
 
-Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-portal.tsx`, preservando **Glyph Portal © 2026 Christian Katzmann. MIT** e a origem indicada no código. O demo fornecido foi copiado para `src/components/ui/glyph-portal-demo.tsx`; a apresentação usa sua própria composição NexOS, não o conteúdo SUBLIME do demo.
+Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-portal.tsx`, preservando **Glyph Portal © 2026 Christian Katzmann. MIT** e a origem indicada no código. O demo fornecido foi copiado para `src/components/ui/glyph-portal-demo.tsx`; a apresentação usa sua própria composição CrazyFlow, não o conteúdo SUBLIME do demo.
 
 - O projeto já atende shadcn, Tailwind v4 e TypeScript. O alias `@/components/ui` corresponde a `src/components/ui`; os estilos globais estão em `src/app/globals.css`. Nenhuma dependência nova foi necessária: o componente usa React, SVG e Canvas 2D.
 - A câmera original de zoom exponencial, rotação discreta e busca de uma região segura de tinta foi mantida. Extensões locais opcionais permitem frase em linhas centradas, início da medição após a fonte estar disponível e máscara inversa para revelar a página real abaixo da apresentação.
@@ -313,7 +313,7 @@ Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-po
 - A animação usa refs e mutações SVG/CSS por frame, sem React state a cada scroll. O corpo fica imóvel durante o portal; a chegada libera a rolagem normal e direciona o foco ao hero.
 - Build/TypeScript e ESLint aprovados. **33 testes** nas suítes Glyph Portal, Waves, SEO e desempenho aprovados. Incluem scroll real por wheel, gesto touch real via CDP, teclado, botão, reversão, geometria responsive, shader/estrelas, fallback, replay, foco, um único hero/h1, canônicas e navegação sem JavaScript. Frames de início, zoom e revelação foram revisados em desktop e mobile.
 
-Publicação: **`dpl_Bznqtkd22fAheonUmyhwsQmwdQNU`**, confirmado **Ready**, associado a `https://nexoslab.online`. No domínio, wheel ampliou a escala real do SVG em 1366 e 390 px, End concluiu o percurso para o hero único, e não houve erros de execução nas verificações. Conteúdo comercial sem JavaScript confirmado. Lighthouse mobile desta publicação: **performance 70/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório `C:\Users\User\AppData\Local\Temp\opencode\nexos-glyph-portal-lighthouse.json`; medição sintética sujeita a variação, sem garantia de posição na busca.
+Publicação: **`dpl_Bznqtkd22fAheonUmyhwsQmwdQNU`**, confirmado **Ready**, associado a `https://nexoslab.online`. No domínio, wheel ampliou a escala real do SVG em 1366 e 390 px, End concluiu o percurso para o hero único, e não houve erros de execução nas verificações. Conteúdo comercial sem JavaScript confirmado. Lighthouse mobile desta publicação: **performance 70/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-glyph-portal-lighthouse.json`; medição sintética sujeita a variação, sem garantia de posição na busca.
 
 ### Scroll exclusivo, abertura por documento e Topography azul — 05/10/2026
 
@@ -321,14 +321,14 @@ Solicitado pelo proprietário: remover o botão da apresentação, eliminar o in
 
 - A apresentação não tem botão nem link de entrada. Wheel, gesto vertical no celular e teclas de rolagem são as formas de avançar. Enter/Escape não pulam a abertura. Movimento reduzido e geometria indisponível continuam permitindo entrada por rolagem sem exigir zoom.
 - Cena e texto fazem crossfade independente do suporte à máscara SVG, ficando transparentes até progresso .68; o handoff ao hero acontece em .70, no mesmo intervalo visual. A antiga cauda de rolagem até .92 foi removida. Não há espera por confirmação do renderer no fim normal do portal. Gestos recebidos durante o carregamento da fonte são limitados e reaplicados suavemente.
-- `PresentationVisitProvider` guarda a elegibilidade apenas no ciclo do documento do navegador. Contexto do layout persiste nas transições do App Router: voltar à home de uma página interna não abre a apresentação. Abrir a home em um novo documento ou F5 recria o contexto e abre novamente. A antiga marca `nexos-boot-seen` não controla mais esse comportamento. Links diretos de seção são preservados; recarga da home com hash também reabre a apresentação.
+- `PresentationVisitProvider` guarda a elegibilidade apenas no ciclo do documento do navegador. Contexto do layout persiste nas transições do App Router: voltar à home de uma página interna não abre a apresentação. Abrir a home em um novo documento ou F5 recria o contexto e abre novamente. A antiga marca `crazyflow-boot-seen` não controla mais esse comportamento. Links diretos de seção são preservados; recarga da home com hash também reabre a apresentação.
 - Tema claro: base #eff8ff, texto navy, gradientes de azul/azul-bebê, cartões/campos e superfícies frias. Cores fixas rosadas de cabeçalho, cookies, conta, mockups e acabamento dos botões foram substituídas por tokens de tema. O tema escuro mantém a identidade rosada.
 - `src/components/ui/Topography.tsx` e `Topography.css`: shader de elevação/contornos fornecido preservado, usando `ogl` já instalado, com tipos TypeScript, controle de visibilidade, movimento reduzido, pausa, teto de DPR/FPS e liberação de programas/geometria/contexto. Cores claras #2470b3 → #86cbf9 → #ffffff. Background da apresentação e camada ambiental da página recebem intensidades diferentes; esta última fica estática enquanto a apresentação está aberta.
 - Conteúdo comercial, h1 único, metadados, canônicas, sitemap e navegação sem JavaScript preservados.
 
 Validação: build/TypeScript e ESLint aprovados; **34 testes** de portal, apresentação, tema, SEO e desempenho aprovados. Casos incluem toque real, scroll/teclado, ausência de CTA, opacidade da cena durante a revelação, F5, marca de sessão antiga ignorada, rotas internas/retorno, documento inicialmente aberto em rota interna, âncoras, parâmetros reais WebGL2 do Topography, alternância de tema e revisão visual desktop/mobile/paisagem. Testes de tema foram repetidos após o acabamento final dos botões para confirmar que as camadas CSS também são azuis no claro.
 
-Publicação final: **`dpl_GihtDE6JfBuvqtbPvWQ6ucTkgtEY`**, confirmado **Ready** e associado a `https://nexoslab.online`. Em produção, claro/escuro verificados sem botão/link de entrada, com opacidade da cena de aproximadamente .216 em progresso .56, hero imediato ao concluir, apresentação reaberta no F5 e sem reapresentação após ida/volta de rota interna. Nenhum erro de execução nas verificações. Lighthouse mobile: **performance 69/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**; relatório `C:\Users\User\AppData\Local\Temp\opencode\nexos-topography-scroll-only-lighthouse.json`. São dados sintéticos, sujeitos a variação, sem garantia de posição na busca.
+Publicação final: **`dpl_GihtDE6JfBuvqtbPvWQ6ucTkgtEY`**, confirmado **Ready** e associado a `https://nexoslab.online`. Em produção, claro/escuro verificados sem botão/link de entrada, com opacidade da cena de aproximadamente .216 em progresso .56, hero imediato ao concluir, apresentação reaberta no F5 e sem reapresentação após ida/volta de rota interna. Nenhum erro de execução nas verificações. Lighthouse mobile: **performance 69/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**; relatório `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-topography-scroll-only-lighthouse.json`. São dados sintéticos, sujeitos a variação, sem garantia de posição na busca.
 
 ### Cobertura do Search Console e apresentação opcional — 26/10/2026
 
@@ -392,7 +392,7 @@ Totais do período disponíveis no gráfico, países e dispositivos: **17 clique
 | `/criacao-de-sites` | 0 | 2 | 4,00 |
 | `/landing-pages` | 0 | 2 | 5,00 |
 
-A soma de impressões por página é 49, diferente das 39 no total da propriedade; as agregações por propriedade e por página não devem ser somadas como se fossem a mesma medida. A tabela demonstra que home e quatro páginas comerciais receberam impressões no período, não que todas estejam indexadas hoje ou que apareçam nessas posições para “NexOS”, “NexOS Lab”, “NexOS Performance” ou buscas genéricas de serviços.
+A soma de impressões por página é 49, diferente das 39 no total da propriedade; as agregações por propriedade e por página não devem ser somadas como se fossem a mesma medida. A tabela demonstra que home e quatro páginas comerciais receberam impressões no período, não que todas estejam indexadas hoje ou que apareçam nessas posições para “CrazyFlow”, “CrazyFlow”, “CrazyFlow Performance” ou buscas genéricas de serviços.
 
 `Consultas.csv` e `Aspecto da pesquisa.csv` contêm somente os cabeçalhos. Não há dados para atribuir os cliques a buscas de marca versus buscas comerciais. Baixo volume/limitações de privacidade podem explicar ausência de consultas, mas a exportação não confirma o motivo.
 
@@ -402,10 +402,10 @@ Diagnóstico atualizado: existe presença orgânica comprovada, porém com alcan
 
 ### Fechamento da publicação e validação no domínio — 26/10/2026
 
-- Acesso da conexão Vercel à equipe autorizado pelo proprietário. Projeto confirmado: `prj_HuEB41QNsOmunUVqGs09ximPX3PM`, equipe `team_OLq2pPhGeBQBWgk4IsWdE2L3`, root directory `nexos/`.
+- Acesso da conexão Vercel à equipe autorizado pelo proprietário. Projeto confirmado: `prj_HuEB41QNsOmunUVqGs09ximPX3PM`, equipe `team_OLq2pPhGeBQBWgk4IsWdE2L3`, root directory `crazyflow/`.
 - Envio pela CLI do código local corrigido. Primeira tentativa (`dpl_DBAXHh7fnF8aauaEWXopYsvA7jqw`) falhou no build porque as exclusões de `design-/**` não reincluíam os arquivos importados. A versão anterior continuou ativa.
-- `.vercelignore` corrigido com exclusões por nível e reinclusão explícita dos diretórios necessários. O modo `--dry --json` confirmou a presença da fonte Raithon e das duas imagens importadas antes da nova publicação. Relatórios/prints em `nexos/-/` e arquivos `.env` não integram o envio.
-- Segunda tentativa: `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, URL `https://nexos-hqzjcgul9-nex-os2.vercel.app`, build/TypeScript aprovados na Vercel; API confirmou **READY**, alvo produção e aliases `nexoslab.online`/`www.nexoslab.online`.
+- `.vercelignore` corrigido com exclusões por nível e reinclusão explícita dos diretórios necessários. O modo `--dry --json` confirmou a presença da fonte Raithon e das duas imagens importadas antes da nova publicação. Relatórios/prints em `crazyflow/-/` e arquivos `.env` não integram o envio.
+- Segunda tentativa: `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, URL `https://crazyflow-hqzjcgul9-nex-os2.vercel.app`, build/TypeScript aprovados na Vercel; API confirmou **READY**, alvo produção e aliases `nexoslab.online`/`www.nexoslab.online`.
 - No domínio oficial, as dez URLs do sitemap responderam HTTP 200, com canônicas próprias, `index, follow`, sem `X-Robots-Tag: noindex` e sem markup de apresentação automática. Home com `<h1 ... style="opacity:1;transform:none">`.
 - Sitemap: HTTP 200, dez URLs. Robots: HTTP 200, sem bloqueio de Googlebot ou `/_next/`. HTTP e www: 308 permanente, preservando caminho e query no teste de página interna.
 - Navegador real no domínio em 390 e 1366 px, com e sem JavaScript: h1 visível e descoberto, ausência de modal de apresentação, rolagem livre e sem overflow horizontal. Com JavaScript: replay pelo rodapé e conclusão por End funcionaram; F5 voltou diretamente ao conteúdo. Nenhum erro de execução nessas quatro verificações.

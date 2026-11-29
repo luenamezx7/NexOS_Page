@@ -1,4 +1,4 @@
-# Acompanhamento — refatoração cinematográfica ezway
+# Acompanhamento — refatoração cinematográfica CrazyFlow
 
 Plano: [documento mestre](./PLANO-MESTRE-REFATORACAO-DESIGN.md).
 
@@ -30,9 +30,9 @@ Plano: [documento mestre](./PLANO-MESTRE-REFATORACAO-DESIGN.md).
 - Atualizado o teste de diálogos para a vitrine de placas atual, cobrindo botão, Escape, retorno de foco e liberação do scroll. A simulação de gestão citada no histórico abaixo foi removida em alterações posteriores.
 - Build final e TypeScript aprovados. Lint global: zero erros e nove avisos preexistentes. Segurança: 9/9; compatibilidade de senha: 6/6; unidades: 7/7.
 - Navegador Chrome: 41 cenários distintos aprovados entre as rodadas; repetição final de login/copy/diálogos: 22/22. Inclui erro de credenciais, rede, limites, senha visível, movimento reduzido, callback, responsividade, navegação, cabeçalho e perfil de scroll.
-- Publicação pelo Git na `main`, projeto Vercel `nex-os2/nexos`, raiz `nexos/`. O arquivo não rastreado `../.vercelignore` foi preservado fora deste commit.
+- Publicação pelo Git na `main`, projeto Vercel `nex-os2/crazyflow`, raiz `crazyflow/`. O arquivo não rastreado `../.vercelignore` foi preservado fora deste commit.
 - Os registros abaixo são históricos e não comprovam o estado atual de produção. O build conserva o aviso de fallback de Google Sans; a rodada local não valida biometria física nem entrega de e-mail real.
-- Primeiro deploy desta retomada: `9b8a976`, READY, `nexos-khly9p331-nex-os2.vercel.app`, com domínio canônico e alias Vercel associados. Verificação de entrada no navegador aprovada. O smoke remoto foi alinhado ao redirecionamento permanente de `/placa-nfc` para a home, conferindo que a página de destino continua protegida pelo Turnstile.
+- Primeiro deploy desta retomada: `9b8a976`, READY, `crazyflow-khly9p331-nex-os2.vercel.app`, com domínio canônico e alias Vercel associados. Verificação de entrada no navegador aprovada. O smoke remoto foi alinhado ao redirecionamento permanente de `/placa-nfc` para a home, conferindo que a página de destino continua protegida pelo Turnstile.
 - Verificação remota após o alinhamento: 7/7 testes HTTP e 1/1 teste de navegador aprovados. Consulta dos logs de erro do primeiro deploy, nos dez minutos anteriores, retornou zero registros. Nenhuma conta criada ou e-mail real enviado.
 
 ## Situação
@@ -214,7 +214,7 @@ Plano: [documento mestre](./PLANO-MESTRE-REFATORACAO-DESIGN.md).
 ## Verde lima e soluções do hero em texto — 17/11/2026
 
 - Escolha mais recente do usuário substitui a regra anterior que proibia animação nos textos do hero: apenas as mensagens recebem surgimento suave; avatar e área reservada continuam estáticos, sem pinning.
-- Criado token --brand-lime #b9ef75, baseado no card verde de “Além da gestão.”, com RGB e tinta escura para superfícies claras. Padronizados barra de progresso, cards verdes do ecossistema e suporte, detalhes verdes da interface de demonstração e consentimento, avatares/botões/mensagens das conversas ilustrativas. Metadados escuros nas mensagens lima e texto claro nos anexos preservam leitura.
+- Criado token --brand-lime #b9ef75, baseado no card verde de “Além da gestão.”, com RGB e tinta escura para superfícies claras. Padronizados barra de progresso, cards verdes do ecossistema e suporte, detalhes verdes da interface de demonstração e consentimento, avatares/botões/mensagens das conversas ilustrativas. Metadados escuros nas mensagens lima e texto claro nos acrazyflow preservam leitura.
 - Removidos fundo, moldura, sombras, blur, halo e ponto decorativo dos pop-ups. Somente título e indicação de desenvolvimento, ambos em lima.
 - CSS local anima a entrada por 400 ms, opacidade e 6 px para cima, com desaceleração suave. A troca continua automática a cada três segundos, sem seletor. Timer pausa fora da tela, durante a apresentação ou com aba oculta. Movimento reduzido mantém troca direta.
 - Espaço de texto reservado para todas as mensagens e texto acima do degradê de passagem do hero. Animação restrita ao texto, sem alterar a geometria da página.

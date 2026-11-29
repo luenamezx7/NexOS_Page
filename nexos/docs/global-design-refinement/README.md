@@ -1,4 +1,4 @@
-# Refinamento global EZWAY — 24/11/2026
+# Refinamento global CrazyFlow — 24/11/2026
 
 ## Implementação
 
@@ -14,7 +14,7 @@ O refinamento mantém a direção existente e não substitui os assets da marca.
 | Sites e notebook | Chassi e transições GSAP preservados. Ajustes de hierarquia semântica e nomes acessíveis dos controles. |
 | Mini-Sites | Três dispositivos e composição existentes preservados. Animação respeita movimento reduzido e exibe leque estático nessa preferência. |
 | Placas NFC | Somente o design Instagram fica exposto, centralizado, por orientação final do usuário. Os demais designs saem desta vitrine; catálogo e destinos subjacentes são preservados para a futura substituição. QR e contato do Instagram mantidos. Nome acessível aproveita o conteúdo visível. Diálogo nativo mantém teclado, Escape e retorno de foco. |
-| Comparação | Vídeo genérico removido da home. Sem/Com EZWAY agrupa operação, presença digital e contato presencial. Cada par permanece junto no celular. EasyChat aparece separadamente como projeto em desenvolvimento. CTA usa o diagnóstico comercial existente. |
+| Comparação | Vídeo genérico removido da home. Sem/Com CrazyFlow agrupa operação, presença digital e contato presencial. Cada par permanece junto no celular. EasyChat aparece separadamente como projeto em desenvolvimento. CTA usa o diagnóstico comercial existente. |
 | Processo | Etapas inativas legíveis, sem blur. Segmentos de conexão mostram o percurso concluído e revertem ao voltar o scroll. Estrutura vertical no celular. |
 | Suporte | Cilindro preservado com menor curvatura, controles anterior/próximo, pausa e gesto horizontal. Toque vertical continua rolando a página. |
 | Diagrama | Nós conduzem às soluções correspondentes, com foco visível e cores distintas. Feixes existentes preservados. |

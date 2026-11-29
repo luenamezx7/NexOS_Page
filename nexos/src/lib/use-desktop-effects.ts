@@ -8,10 +8,10 @@ const DESKTOP_EFFECTS = '(min-width: 0px)';
 function subscribe(callback: () => void) {
   const media = window.matchMedia(DESKTOP_EFFECTS);
   media.addEventListener('change', callback);
-  document.addEventListener('nexos-entry-change', callback);
+  document.addEventListener('crazyflow-entry-change', callback);
   return () => {
     media.removeEventListener('change', callback);
-    document.removeEventListener('nexos-entry-change', callback);
+    document.removeEventListener('crazyflow-entry-change', callback);
   };
 }
 

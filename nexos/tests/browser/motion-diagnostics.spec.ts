@@ -110,7 +110,7 @@ test('opening moves before hydration and expires without waiting for client chun
     const intro = page.locator('[data-presentation]');
     await expect(intro).toBeVisible();
     await expect(intro).toHaveAttribute('data-phase', 'pending');
-    const logo = intro.getByText('ezway', { exact: true }).locator('..');
+    const logo = intro.getByText('CrazyFlow', { exact: true }).locator('..');
     const transform = await logo.evaluate(element => getComputedStyle(element).transform);
     await expect.poll(() => logo.evaluate(element => getComputedStyle(element).transform)).not.toBe(transform);
     await expect(intro).toBeHidden({ timeout: 5000 });

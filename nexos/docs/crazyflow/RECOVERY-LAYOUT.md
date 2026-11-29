@@ -32,5 +32,5 @@ Capturas em `recovery-form-{320,390,932,1440}.png` e
 
 Publicado em `https://nexoslab.online`: deployment
 `dpl_6eCwCNi6XnMTuqQ8MM2TugnzLZKa`, estado `READY`.
-Versão: `https://nexos-le2ujfh8z-nex-os2.vercel.app`.
+Versão: `https://crazyflow-le2ujfh8z-nex-os2.vercel.app`.
 A verificação obrigatória de entrada foi mantida explicitamente no deploy.

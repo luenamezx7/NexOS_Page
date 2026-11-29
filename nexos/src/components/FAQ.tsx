@@ -22,11 +22,11 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     id: '02',
     question: 'Qual o prazo de entrega?',
-    answer: 'O prazo depende do produto, da personalização ou do escopo do serviço. Converse com a ezway para combinar as etapas e a previsão de entrega do seu pedido.',
+    answer: 'O prazo depende do produto, da personalização ou do escopo do serviço. Converse com a CrazyFlow para combinar as etapas e a previsão de entrega do seu pedido.',
   },
   {
     id: '03',
-    question: 'O que está incluso no Desenvolvimento ezway?',
+    question: 'O que está incluso no Desenvolvimento CrazyFlow?',
     answer: 'O projeto é definido com você: objetivo, páginas, identidade visual e funcionalidades. Sites, landing pages e cardápios digitais são algumas das aplicações. O escopo é alinhado antes do desenvolvimento.',
   },
   {
@@ -42,7 +42,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     id: '06',
     question: 'Posso trocar o link da placa depois?',
-    answer: 'Sim, fale com a ezway pelo WhatsApp: a equipe confere as opções disponíveis para atualizar o destino da sua placa.',
+    answer: 'Sim, fale com a CrazyFlow pelo WhatsApp: a equipe confere as opções disponíveis para atualizar o destino da sua placa.',
   },
   {
     id: '07',
@@ -52,7 +52,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     id: '08',
     question: 'Como faço para contratar ou adquirir uma placa?',
-    answer: 'Os botões da placa e do Desenvolvimento ezway abrem uma conversa com nosso comercial no WhatsApp. Alinhamos sua necessidade, personalização ou escopo, prazos e condições para fechar a venda diretamente com você.',
+    answer: 'Os botões da placa e do Desenvolvimento CrazyFlow abrem uma conversa com nosso comercial no WhatsApp. Alinhamos sua necessidade, personalização ou escopo, prazos e condições para fechar a venda diretamente com você.',
   },
   {
     id: '09',
@@ -81,7 +81,7 @@ function FAQAccordionItem({
 }) {
   const { t } = useLocale();
   return (
-    <details name="nexos-faq" className={styles.faqItem} open={initiallyOpen}>
+    <details name="crazyflow-faq" className={styles.faqItem} open={initiallyOpen}>
       <summary className={styles.faqTrigger}>
         <span className={styles.faqIndex} aria-hidden="true">{item.id}</span>
         <span className={styles.faqQuestion}>{t(item.question)}</span>

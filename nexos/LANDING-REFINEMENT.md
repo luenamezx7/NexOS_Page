@@ -1,4 +1,4 @@
-# Refinamento da landing NexOS
+# Refinamento da landing CrazyFlow
 
 ## Checklist de implementação
 
@@ -7,7 +7,7 @@
 - [x] Hero com React Bits GradientASCII, sem ondas, inclusive sob a área do header.
 - [x] Ondas mais presentes em trechos selecionados; não atravessam toda a página.
 - [x] Claro creme/azul; escuro OLED/violeta profundo, com cenários alternados.
-- [x] Arte abstrata local em `public/nexos-field.svg`, com tratamento de cor e movimento suave.
+- [x] Arte abstrata local em `public/crazyflow-field.svg`, com tratamento de cor e movimento suave.
 - [x] GradualBlur nas bordas dos cenários e da janela, em cima e embaixo; header acima da faixa superior.
 - [x] Entradas de seção, revelação do hero, gráficos e timeline com Motion mais evidente.
 - [x] Métricas demonstrativas com troca de período, gráfico de linha e barras.
@@ -35,7 +35,7 @@
 | CTA final | `src/components/sections/CTAFinal.tsx` |
 | Intensidade dos blurs fixos | `src/components/sections/LandingPageBlur.tsx` |
 
-Os números dos gráficos são **demonstrações identificadas**, não resultados publicados da NexOS. As identidades do leque são estudos visuais e não variantes comerciais. A foto atual continua sendo o único ativo real da placa.
+Os números dos gráficos são **demonstrações identificadas**, não resultados publicados da CrazyFlow. As identidades do leque são estudos visuais e não variantes comerciais. A foto atual continua sendo o único ativo real da placa.
 
 ## Validação
 

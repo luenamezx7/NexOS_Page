@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/portal/acesso', '/portal/redefinir', '/admin-dashboard-su/secure-entry', '/pagina-inexistente-nexos'];
+const routes = ['/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/portal/acesso', '/portal/redefinir', '/admin-dashboard-su/secure-entry', '/pagina-inexistente-crazyflow'];
 
 for (const theme of ['dark'] as const) {
   for (const width of [390, 1366]) {
@@ -9,8 +9,8 @@ for (const theme of ['dark'] as const) {
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.setViewportSize({ width, height: 900 });
       await page.addInitScript(theme => {
-        localStorage.setItem('nexos-theme', theme);
-        localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+        localStorage.setItem('crazyflow-theme', theme);
+        localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       }, theme);
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));
@@ -29,7 +29,7 @@ for (const theme of ['dark'] as const) {
         const headerBounds = await page.locator('[data-page-header]').boundingBox();
         expect(headerBounds!.x, route).toBeGreaterThanOrEqual(0);
         expect(headerBounds!.x + headerBounds!.width, route).toBeLessThanOrEqual(width);
-        if (['/privacidade', '/criacao-de-sites', '/portal/acesso', '/pagina-inexistente-nexos'].includes(route)) {
+        if (['/privacidade', '/criacao-de-sites', '/portal/acesso', '/pagina-inexistente-crazyflow'].includes(route)) {
           await page.screenshot({ path: testInfo.outputPath(`${route.slice(1)}-${theme}-${width}.png`) });
         }
       }
@@ -39,7 +39,7 @@ for (const theme of ['dark'] as const) {
 }
 
 test('internal links stay dark and legal navigation exposes the active document', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-theme', 'light'));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-theme', 'light'));
   await page.goto('/privacidade');
   await page.getByRole('navigation', { name: 'Documentos legais' }).getByRole('link', { name: 'Termos', exact: true }).click();
   await expect(page).toHaveURL(/\/termos$/);

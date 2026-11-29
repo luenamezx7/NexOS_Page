@@ -18,14 +18,14 @@ export function EmailLayout({ children, preheader = '', banner = EMAIL_BRAND.ban
     <meta name="color-scheme" content="light" /><meta name="supported-color-schemes" content="light" />
   </Head><Preview>{preheader}</Preview>
     <Body style={{ margin: 0, padding: '24px 12px', backgroundColor: '#eef0e9', fontFamily: 'Arial, Helvetica, sans-serif', color: '#14200e' }}>
-      <Container style={{ width: '100%', maxWidth: '480px', margin: '0 auto', backgroundColor: '#f4faec', border: '1px solid #d5e2c7', borderRadius: '20px', overflow: 'hidden' }} data-email-layout="ezway-code">
+      <Container style={{ width: '100%', maxWidth: '480px', margin: '0 auto', backgroundColor: '#f4faec', border: '1px solid #d5e2c7', borderRadius: '20px', overflow: 'hidden' }} data-email-layout="crazyflow-code">
         <Section style={{ padding: '28px 28px 0' }}>
           {banner ? <Img src={banner.src} alt={banner.alt} width={banner.width} height={banner.height} style={{ display: 'block', width: '100%', maxWidth: '424px', height: 'auto', borderRadius: '12px', margin: '0 0 24px' }} /> : null}
-          <Text style={{ margin: '0 0 28px', fontSize: '22px', fontWeight: 700, letterSpacing: '-.5px', color: '#14200e' }}>ezway</Text>
+          <Text style={{ margin: '0 0 28px', fontSize: '22px', fontWeight: 700, letterSpacing: '-.5px', color: '#14200e' }}>CrazyFlow</Text>
         </Section>
         <Section style={{ padding: '0 28px 28px' }}>{children}</Section>
         <Section style={{ padding: '20px 28px', borderTop: '1px solid #d5e2c7' }}>
-          <Text style={{ ...emailStyles.small, margin: '0 0 10px' }}>ezway · Sua conta e seu acesso.</Text>
+          <Text style={{ ...emailStyles.small, margin: '0 0 10px' }}>CrazyFlow · Sua conta e seu acesso.</Text>
           <Text style={{ ...emailStyles.small, margin: 0 }}><Link href="https://nexoslab.online/privacidade" style={emailStyles.link}>Privacidade</Link>{' · '}<Link href="https://nexoslab.online/termos" style={emailStyles.link}>Termos</Link></Text>
         </Section>
       </Container>

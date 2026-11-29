@@ -1,11 +1,11 @@
-# EZWAY — Implementação do catálogo e jornada de diagnóstico
+# CrazyFlow — Implementação do catálogo e jornada de diagnóstico
 
 Data: 15/11/2026. Rodada local de implementação, sem publicação.
 
 ## Referências e fontes
 
 - O responsável dispensou o PDF por ser uma exportação do próprio site. A referência visual desta rodada é a página original do repositório, executada localmente, e suas capturas antes/depois.
-- Aplicação: `nexos/`, Next.js App Router, React, TypeScript, Tailwind/CSS Modules. Instruções de `AGENTS.md` lidas e guia local de lazy loading do Next.js consultado.
+- Aplicação: `crazyflow/`, Next.js App Router, React, TypeScript, Tailwind/CSS Modules. Instruções de `AGENTS.md` lidas e guia local de lazy loading do Next.js consultado.
 - Fontes comerciais existentes: configuração do site, rotas de serviços, README e seções já publicadas. A documentação comercial antiga contém referências desatualizadas; não foi tratada como comprovação isolada.
 - CRM indicado pelo responsável: `http://localhost:3001`. Após autenticação do responsável no navegador do Orca, foi feita inspeção somente de leitura de dashboard, Prospecções, Pipeline, ficha de empresa, Clientes, ficha de cliente e catálogo de produtos e serviços.
 - Capacidades observadas: pipeline com Retentativas; ação de mover para Retentativas; histórico; controle de agendamento; dados de clientes; área de vendas; catálogo; visão financeira com receitas, custos e situações de lançamentos. Controle & Gestão consta como produto no catálogo do CRM.
@@ -30,7 +30,7 @@ Acrescentados: demonstração ilustrativa de gestão, comparação, ecossistema 
 - Catálogo: fonte central com 11 registros e os campos de necessidade, público, benefícios, entregas, limites, relações, disponibilidade, fonte, asset e CTA contextual. Oito registros são apresentados; chatbot, biolinks e audiovisual permanecem pendentes internamente. A divulgação audiovisual que já existia foi preservada, sem ampliar suas promessas.
 - Navegação de soluções utiliza os registros públicos da fonte central. Caminhos antigos e âncoras existentes foram preservados.
 - Cinco cenários ilustrativos: serviços, pequenos comércios, alimentação, escritórios e empresas em expansão, sem apresentá-los como casos reais.
-- Quatro aparições do símbolo oficial da EZWAY usado no menu (`/logo-ghost.svg`): abertura, comparação, visão do ecossistema e convite final. Asset reutilizado, dimensões reservadas e imagens decorativas com texto alternativo vazio.
+- Quatro aparições do símbolo oficial da CrazyFlow usado no menu (`/logo-ghost.svg`): abertura, comparação, visão do ecossistema e convite final. Asset reutilizado, dimensões reservadas e imagens decorativas com texto alternativo vazio.
 - Processo digital: diagnóstico, definição da solução, implementação e acompanhamento. Processo físico continua separado. Nenhum prazo ou condição específica de suporte foi acrescentado.
 - EasyChat: estado de desenvolvimento preservado na apresentação, catálogo e FAQ; conversa identificada como prévia conceitual de funcionalidades previstas.
 - Conteúdo novo integrado à alternância existente entre português, inglês e espanhol. Fotografias e arte ilustrativa original de portfólio preservadas.
@@ -87,7 +87,7 @@ As capturas do Orca podem ter dimensões de imagem diferentes do viewport emulad
 
 URL: `http://localhost:3100` (processo ligado a `127.0.0.1`). CRM de referência continua em `http://localhost:3001`, sem alterações.
 
-Para reproduzir, após o build, executar no diretório `nexos/`:
+Para reproduzir, após o build, executar no diretório `crazyflow/`:
 
 ```sh
 SITE_URL=http://localhost:3100 NEXT_PUBLIC_SITE_URL=http://localhost:3100 SITE_CLOUDFLARE_REQUIRED=false TURNSTILE_ENFORCED=false npm run start -- --hostname 127.0.0.1 --port 3100

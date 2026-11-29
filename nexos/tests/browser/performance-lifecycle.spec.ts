@@ -5,15 +5,15 @@ test.setTimeout(60000);
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('nexos-theme', 'light');
-    localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('crazyflow-theme', 'light');
+    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   });
 });
 
 test('a abertura não mantém efeitos WebGL e blurs da home trabalhando por baixo', async ({ page }) => {
   await page.goto('/');
   await openPresentation(page);
-  const dialog = page.getByRole('dialog', { name: 'Apresentação ezway' });
+  const dialog = page.getByRole('dialog', { name: 'Apresentação CrazyFlow' });
   await expect(dialog.locator('[data-topography]')).toHaveAttribute('data-motion', 'animated');
   await expect(page.locator('[data-scene="waves"] [data-topography]')).toHaveCount(0);
   await expect(page.locator('#hero .grainient-container')).toHaveCount(0);
@@ -39,7 +39,7 @@ test('a navegação do header chega à seção sem disputa com o progresso de sc
   await expect(page.locator('html')).toHaveClass(/lenis/);
   await page.getByRole('banner').getByRole('link', { name: 'Agendar conversa', exact: true }).click();
   await expect.poll(() => page.locator('#contact').evaluate(element => Math.abs(element.getBoundingClientRect().top - parseFloat(getComputedStyle(element).scrollMarginTop || '0'))), { timeout: 20000 }).toBeLessThan(4);
-  await page.getByRole('link', { name: 'ezway, início', exact: true }).click();
+  await page.getByRole('link', { name: 'CrazyFlow, início', exact: true }).click();
   await expect.poll(() => page.evaluate(() => scrollY), { timeout: 20000 }).toBeLessThan(4);
 });
 
@@ -69,7 +69,7 @@ test('o gradual blur fica apenas nas bordas da tela, sem blur entre seções', a
 
 for (const theme of ['light', 'dark']) {
   test(`degradê de blur ${theme} intensifica as bordas e desaparece no fim da página`, async ({ page }, testInfo) => {
-    await page.addInitScript(theme => localStorage.setItem('nexos-theme', theme), theme);
+    await page.addInitScript(theme => localStorage.setItem('crazyflow-theme', theme), theme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#hero');
     const blur = page.locator('.landing-edge-blur');

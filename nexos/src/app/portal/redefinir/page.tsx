@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/cnippet-button';
 import styles from '@/components/auth/LoginForm.module.css';
 
 /** The recovery token proves mailbox ownership; this flow requires no session or MFA. */
-export const metadata: Metadata = { title: 'Redefinir senha | ezway', robots: { index: false, follow: false } };
+export const metadata: Metadata = { title: 'Redefinir senha | CrazyFlow', robots: { index: false, follow: false } };
 export const dynamic = 'force-dynamic';
 
 export default async function ResetPasswordPage({ searchParams }: { searchParams: Promise<{ token?: string | string[] }> }) {

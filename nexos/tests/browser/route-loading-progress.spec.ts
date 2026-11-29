@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 test.use({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
 });
 
 for (const width of [390, 1366]) {

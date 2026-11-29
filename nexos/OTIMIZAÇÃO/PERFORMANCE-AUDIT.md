@@ -1,4 +1,4 @@
-# NexOS — diagnóstico e checklists de performance
+# CrazyFlow — diagnóstico e checklists de performance
 
 Data: 18/10/2026.
 

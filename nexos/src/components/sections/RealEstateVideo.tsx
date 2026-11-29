@@ -10,7 +10,7 @@ import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { ScrollFillText } from '../ui/scroll-fill-headline';
 
 /** Pass a real video URL when approved portfolio footage is available. */
-export function RealEstateVideo({ videoSrc, posterSrc = "/ezway-demo-studio.jpg" }: { videoSrc?: string; posterSrc?: string }) {
+export function RealEstateVideo({ videoSrc, posterSrc = "/crazyflow-demo-studio.jpg" }: { videoSrc?: string; posterSrc?: string }) {
   const { t } = useLocale();
   const videoRef = useRef<HTMLVideoElement>(null);
   const reduce = usePrefersReducedMotion();
@@ -43,8 +43,8 @@ export function RealEstateVideo({ videoSrc, posterSrc = "/ezway-demo-studio.jpg"
       <p className={styles.description}>{t('Vídeos profissionais e imersivos com IA.')}</p>
       <div className={styles.posterWrap} data-video={Boolean(videoSrc)}>
         <div className={styles.poster}>
-          {videoSrc ? <video ref={videoRef} src={videoSrc} poster={posterSrc} muted playsInline loop controls preload="metadata" aria-label={t('Vídeo da ezway')} /> :
-            <Image src="/ezway-demo-studio.jpg" alt={t('Ambiente interno com arquitetura e decoração contemporâneas')} fill sizes="(max-width: 767px) 100vw, 1080px" className={styles.image} />}
+          {videoSrc ? <video ref={videoRef} src={videoSrc} poster={posterSrc} muted playsInline loop controls preload="metadata" aria-label={t('Vídeo da CrazyFlow')} /> :
+            <Image src="/crazyflow-demo-studio.jpg" alt={t('Ambiente interno com arquitetura e decoração contemporâneas')} fill sizes="(max-width: 767px) 100vw, 1080px" className={styles.image} />}
         </div>
       </div>
       {!videoSrc && <p className={styles.disclaimer}>{t('Vídeo em preparação.')}</p>}

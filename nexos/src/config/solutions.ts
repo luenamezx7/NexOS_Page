@@ -19,7 +19,7 @@ export type Solution = {
   message: string;
 };
 
-export const diagnosticMessage = 'Olá! Vim pelo site da EZWAY e gostaria de conversar sobre meu negócio para entender qual solução faz sentido.';
+export const diagnosticMessage = 'Olá! Vim pelo site da CrazyFlow e gostaria de conversar sobre meu negócio para entender qual solução faz sentido.';
 
 export const needs = [
   { id: 'organizar', name: 'Organizar', description: 'Ter clareza sobre oportunidades, clientes e a rotina financeira.' },
@@ -67,7 +67,7 @@ export const solutions: Solution[] = [
     benefits: ['Reunir apresentação, serviços e contato em um só lugar.'], deliveries: ['Apresentação da empresa', 'Serviços e formas de contato'],
     limits: 'Páginas e funcionalidades são definidas no escopo. Loja, área restrita e integrações não estão automaticamente incluídas.',
     example: 'Uma empresa de serviços apresenta suas áreas de atuação e convida para uma conversa.', connection: 'Pode ser o destino de um biolink, NFC ou QR Code, conforme o projeto.',
-    availability: 'catalogue', source: 'src/config.ts: Desenvolvimento ezway; seção de serviços na home.', asset: { src: '/ezway-demo-studio.jpg', alt: 'Site com apresentação de arquitetura e interiores' },
+    availability: 'catalogue', source: 'src/config.ts: Desenvolvimento CrazyFlow; seção de serviços na home.', asset: { src: '/crazyflow-demo-studio.jpg', alt: 'Site com apresentação de arquitetura e interiores' },
     href: '/#services', cta: 'Conversar sobre meu site', message: 'Olá! Tenho interesse em um site para apresentar minha empresa e seus serviços.',
   },
   {
@@ -76,7 +76,7 @@ export const solutions: Solution[] = [
     benefits: ['Dar contexto aos trabalhos e facilitar o contato.'], deliveries: ['Apresentação de trabalhos e projetos', 'Caminho para contato'],
     limits: 'Organização, quantidade de projetos e atualizações são alinhadas no escopo.',
     example: 'Um prestador de serviços reúne seus projetos por tipo de trabalho.', connection: 'Pode receber acessos do site, de links ou de uma placa, sem sincronização automática.',
-    availability: 'catalogue', source: 'src/config.ts: Desenvolvimento ezway; exemplos em Services.', asset: null,
+    availability: 'catalogue', source: 'src/config.ts: Desenvolvimento CrazyFlow; exemplos em Services.', asset: null,
     href: '/#services', cta: 'Conversar sobre meu portfólio', message: 'Olá! Quero apresentar meus trabalhos em um portfólio digital.',
   },
   {
@@ -85,7 +85,7 @@ export const solutions: Solution[] = [
     benefits: ['Concentrar a mensagem e deixar o próximo passo claro.'], deliveries: ['Página focada em um objetivo', 'Apresentação e chamada para ação'],
     limits: 'Não inclui automaticamente mídia paga, CRM ou automação e não garante conversão.',
     example: 'Uma página apresenta um serviço e convida o visitante a conversar.', connection: 'Pode ser destino de uma campanha ou de um link; integrações exigem escopo próprio.',
-    availability: 'catalogue', source: 'src/config.ts e seção de serviços na home.', asset: { src: '/ezway-demo-cafe.jpg', alt: 'Página de apresentação de uma cafeteria' },
+    availability: 'catalogue', source: 'src/config.ts e seção de serviços na home.', asset: { src: '/crazyflow-demo-cafe.jpg', alt: 'Página de apresentação de uma cafeteria' },
     href: '/#services', cta: 'Conversar sobre minha página', message: 'Olá! Tenho interesse em uma landing page para um objetivo específico do meu negócio.',
   },
   {

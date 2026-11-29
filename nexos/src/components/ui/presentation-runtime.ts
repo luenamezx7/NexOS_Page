@@ -3,10 +3,10 @@ import { createGlassRenderer, glassEnd, glassSettings, makeGlassLogo, type LogoD
 
 interface PresentationRuntime { startedAt: number; dispose: () => void; mode?: 'worker' | 'main'; metrics?: { frames: number; max: number; p95: number }; }
 declare global {
-  interface Window { __ezwayPresentations?: WeakMap<HTMLDialogElement, PresentationRuntime>; }
+  interface Window { __crazyflowPresentations?: WeakMap<HTMLDialogElement, PresentationRuntime>; }
 }
 export function getPresentationRuntime(dialog: HTMLDialogElement) {
-  return window.__ezwayPresentations?.get(dialog);
+  return window.__crazyflowPresentations?.get(dialog);
 }
 
 function startWorkerPresentation(dialog: HTMLDialogElement, silk: HTMLCanvasElement, logo: HTMLCanvasElement, host: HTMLElement): PresentationRuntime | undefined {
@@ -38,7 +38,7 @@ function startWorkerPresentation(dialog: HTMLDialogElement, silk: HTMLCanvasElem
     reduced.removeEventListener('change', sync);
     worker.terminate();
   };
-  const registry = window.__ezwayPresentations ??= new WeakMap();
+  const registry = window.__crazyflowPresentations ??= new WeakMap();
   const runtime: PresentationRuntime = { startedAt: performance.now(), mode: 'worker', dispose: () => {
     disposed = true;
     clearTimeout(watchdog);
@@ -53,7 +53,7 @@ function startWorkerPresentation(dialog: HTMLDialogElement, silk: HTMLCanvasElem
       dialog.dataset.presentationMode = 'worker';
       silk.dataset.silkState = reduced.matches ? 'static' : 'running';
       runtime.startedAt = data.epoch - performance.timeOrigin;
-      dialog.dispatchEvent(new Event('nexos-presentation-ready'));
+      dialog.dispatchEvent(new Event('crazyflow-presentation-ready'));
     } else if (data.type === 'state' && ready) {
       host.dataset.logoReveal = data.phase; host.dataset.eyeBlink = data.eye;
     } else if (data.type === 'metrics') runtime.metrics = { frames: data.frames, max: data.max, p95: data.p95 };
@@ -95,14 +95,14 @@ function logoFromPaths(host: HTMLElement) {
   const eyesCtx = eyes.getContext('2d')!;
   ctx.scale(1024 / 770, 1024 / 770); ctx.translate(-240, -215);
   const paint = (element: Element) => {
-    if (element.classList.contains('ezway-intro-fire-still')) return;
+    if (element.classList.contains('crazyflow-intro-fire-still')) return;
     ctx.save();
     const translation = element.getAttribute('transform')?.match(/translate\(\s*([-\d.]+)[,\s]+([-\d.]+)\s*\)/);
     if (translation) ctx.translate(Number(translation[1]), Number(translation[2]));
     if (element.tagName.toLowerCase() === 'path') {
       const white = element.getAttribute('fill') === '#fff';
       const path = new Path2D(element.getAttribute('d') || '');
-      if (element.closest('.eye-ezway-intro-blink')) {
+      if (element.closest('.eye-crazyflow-intro-blink')) {
         eyesCtx.setTransform(ctx.getTransform()); eyesCtx.fillStyle = '#fff'; eyesCtx.fill(path);
       } else {
         ctx.globalCompositeOperation = white ? 'source-over' : 'destination-out';
@@ -175,7 +175,7 @@ export function startPresentationRuntime(dialog: HTMLDialogElement): Presentatio
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
   canvas.addEventListener('webglcontextlost', onLost);
-  const registry = window.__ezwayPresentations ??= new WeakMap();
+  const registry = window.__crazyflowPresentations ??= new WeakMap();
   const runtime = { startedAt, dispose: () => {
     disposed = true; stop(); resize.disconnect(); renderer?.dispose(); silk.dispose();
     document.removeEventListener('visibilitychange', sync); reduced.removeEventListener('change', sync);

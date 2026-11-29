@@ -2,9 +2,9 @@ import { test, expect, type Page } from '@playwright/test';
 
 async function setTheme(page: Page, theme: 'light' | 'dark') {
   await page.addInitScript(theme => {
-    localStorage.setItem('nexos-theme', theme);
-    sessionStorage.setItem('nexos-boot-seen', '1');
-    localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('crazyflow-theme', theme);
+    sessionStorage.setItem('crazyflow-boot-seen', '1');
+    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   }, theme);
 }
 

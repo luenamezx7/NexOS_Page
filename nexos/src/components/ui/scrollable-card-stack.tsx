@@ -22,7 +22,7 @@ export default function ScrollableCardStack({ items, className }: { items: Stack
     const card = track.current?.children[next] as HTMLElement | undefined;
     if (matchMedia('(max-width: 767px)').matches) card?.scrollIntoView({ behavior: motionMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', inline: 'center', block: 'nearest' });
   };
-  return <div className={cn(styles.stack, className)} role="region" aria-roledescription="carousel" aria-label={t('Soluções ezway')}>
+  return <div className={cn(styles.stack, className)} role="region" aria-roledescription="carousel" aria-label={t('Soluções CrazyFlow')}>
     <ul ref={track} className={styles.track} onScroll={event => {
       if (!matchMedia('(max-width: 767px)').matches) return;
       const children = [...event.currentTarget.children] as HTMLElement[];

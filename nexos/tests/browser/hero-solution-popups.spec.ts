@@ -69,8 +69,8 @@ test('first popup remains readable without JavaScript', async ({ browser }) => {
 });
 
 for (const [locale, heading, lastItem] of [
-  ['en', 'EZWAY SOLUTIONS', 'EasyChat | AI Chatbot', 'Explore solutions'],
-  ['es', 'SOLUCIONES EZWAY', 'EasyChat | Chatbot IA', 'Explorar soluciones'],
+  ['en', 'CrazyFlow SOLUTIONS', 'EasyChat | AI Chatbot', 'Explore solutions'],
+  ['es', 'SOLUCIONES CrazyFlow', 'EasyChat | Chatbot IA', 'Explorar soluciones'],
 ]) {
   test(`popups use ${locale} translations`, async ({ page }) => {
     await page.addInitScript(language => localStorage.setItem('easyway-language', language), locale);

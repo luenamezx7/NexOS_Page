@@ -23,7 +23,7 @@ export function AboutUs() {
               {t('Mais pontos de contato.')}<br /><span>{t('Menos caminhos perdidos.')}</span>
             </ScrollReveal>
             <ScrollReveal as="p" delay={.08} className={styles.lead}>
-              {t('A ezway nasceu para aproximar negócios e clientes. Um interesse que começa na mesa, no balcão ou na recepção precisa encontrar um caminho simples para continuar.')}
+              {t('A CrazyFlow nasceu para aproximar negócios e clientes. Um interesse que começa na mesa, no balcão ou na recepção precisa encontrar um caminho simples para continuar.')}
             </ScrollReveal>
             <div className={styles.body}>
               <ScrollReveal as="p">
@@ -50,7 +50,7 @@ export function AboutUs() {
             <ScrollReveal preset="image"><EasyWayIntegrations /></ScrollReveal>
           </div>
         </div>
-        {landingEvidence.founder && <div className={styles.founders}><h3>{t('Quem está por trás da ezway')}</h3><div className={styles.founderCard}><Image className={styles.founderPhoto} src={landingEvidence.founder.photo} alt={`${t('Foto de')} ${landingEvidence.founder.name}`} width={112} height={112} /><div><strong>{landingEvidence.founder.name}</strong><p>{t(landingEvidence.founder.role)}</p></div></div></div>}
+        {landingEvidence.founder && <div className={styles.founders}><h3>{t('Quem está por trás da CrazyFlow')}</h3><div className={styles.founderCard}><Image className={styles.founderPhoto} src={landingEvidence.founder.photo} alt={`${t('Foto de')} ${landingEvidence.founder.name}`} width={112} height={112} /><div><strong>{landingEvidence.founder.name}</strong><p>{t(landingEvidence.founder.role)}</p></div></div></div>}
       </div>
     </section>
   );

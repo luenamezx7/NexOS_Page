@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 const widths = [320, 375, 390, 430, 768, 1024, 1280, 1440, 1920, 2560];
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
 });
 
 for (const width of widths) {
@@ -70,7 +70,7 @@ for(const width of [390,1440]) {
 
 test('essential content is readable without JavaScript',async({browser})=>{
  const context=await browser.newContext({javaScriptEnabled:false,reducedMotion:'reduce'});const page=await context.newPage();await page.goto('/');
- await expect(page.locator('[data-avatar-word]')).toBeVisible();await expect(page.locator('#management-preview-panel')).toContainText('Cada cliente');await expect(page.locator('#comparacao h2')).toContainText('sem e com a EZWAY');await context.close();
+ await expect(page.locator('[data-avatar-word]')).toBeVisible();await expect(page.locator('#management-preview-panel')).toContainText('Cada cliente');await expect(page.locator('#comparacao h2')).toContainText('sem e com a CrazyFlow');await context.close();
 });
 
 
@@ -97,7 +97,7 @@ test('dark glass menu has no solid title patch and chat messages reveal on entry
 
 test('gradual blur follows the viewport across sections and keeps touch targets usable',async({browser,baseURL})=>{
  const context=await browser.newContext({baseURL,viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});const page=await context.newPage();
- await page.addInitScript(()=>localStorage.setItem('nexos-cookie-consent-v1',JSON.stringify({necessary:true,functional:false,analytics:false,marketing:false,updatedAt:new Date().toISOString()})));
+ await page.addInitScript(()=>localStorage.setItem('crazyflow-cookie-consent-v1',JSON.stringify({necessary:true,functional:false,analytics:false,marketing:false,updatedAt:new Date().toISOString()})));
  await page.goto('/');await expect(page.locator('dialog[data-presentation]')).toHaveCount(0);
  const blur=page.locator('.landing-edge-blur');await expect(blur).toHaveCSS('position','fixed');await expect(blur).toHaveCSS('pointer-events','none');await expect(blur.locator('[data-gradual-blur-layer]')).toHaveCount(3);
  for(const id of ['gestao','easychat','showcase','comparacao','cta-final','brand-closing']){await page.locator('#'+id).scrollIntoViewIfNeeded();const box=await blur.boundingBox();expect(Math.abs(box!.y+box!.height-844)).toBeLessThan(1);}

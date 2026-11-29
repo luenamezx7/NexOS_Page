@@ -1,7 +1,7 @@
 # Rotação necessária — credencial encontrada no histórico
 
 A varredura exata identificou a senha atual do banco em um blob histórico de
-`nexos/EMAIL-SETUP.md` (objeto d0d23f61741c2376ba4cbab026a5689aa916f3bd).
+`crazyflow/EMAIL-SETUP.md` (objeto d0d23f61741c2376ba4cbab026a5689aa916f3bd).
 O valor não foi impresso nem copiado para este relatório. Tratar como comprometido.
 Nenhum valor atual foi encontrado na varredura dos arquivos src, public ou bundles
 verificados; o histórico continua sendo uma exposição independente.

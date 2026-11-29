@@ -6,5 +6,5 @@ export function commercialHref(message = config.whatsapp.message): string {
 
 export function plateCommercialHref(useCase?: string, translate: (text: string) => string = text => text): string {
   const purpose = useCase ? ` ${translate('Tenho interesse no uso para')} ${translate(useCase)}.` : '';
-  return commercialHref(`${translate('Olá! Tenho interesse na Placa Inteligente ezway com NFC + QR Code.')}${purpose} ${translate('Podemos alinhar a personalização, o frete e as condições?')}`);
+  return commercialHref(`${translate('Olá! Tenho interesse na Placa Inteligente CrazyFlow com NFC + QR Code.')}${purpose} ${translate('Podemos alinhar a personalização, o frete e as condições?')}`);
 }

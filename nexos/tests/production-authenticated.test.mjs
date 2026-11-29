@@ -12,7 +12,7 @@ nextEnv.loadEnvConfig(process.cwd());
 const SITE = 'https://nexoslab.online';
 
 test('produção autenticada: RSC, senha, Passkey, TOTP e outbox com conta descartável', { timeout: 180000 }, async () => {
-  const email = `delivered+nexos-${randomUUID()}@resend.dev`;
+  const email = `delivered+crazyflow-${randomUUID()}@resend.dev`;
   const password = `Test-${randomUUID()}-Aa1!`;
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL,
     ssl: process.env.DATABASE_SSL === 'false' ? false : { rejectUnauthorized: false }, connectionTimeoutMillis: 10000, max: 2 });

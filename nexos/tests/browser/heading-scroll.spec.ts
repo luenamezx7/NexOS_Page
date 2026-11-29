@@ -4,7 +4,7 @@ import { enterPresentation } from './helpers/presentation';
 test.setTimeout(60000);
 
 async function openHome(page: Page) {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.goto('/');
   await enterPresentation(page);
   await expect(page.locator('#hero-title')).toHaveCSS('opacity', '1');

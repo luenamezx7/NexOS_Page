@@ -1,4 +1,4 @@
--- NexOS — registro de e-mails de boas-vindas
+-- CrazyFlow — registro de e-mails de boas-vindas
 -- Versão: 1.0
 -- Data: 2026-09-30
 -- Depende de: 20260930120000_better_auth.sql

@@ -205,7 +205,7 @@ function SiteScreen({ site, hero }: { site: Site; hero?: ReactNode }) {
         <MapCard site={site} />
       </div>
 
-      <div className={styles.footer} aria-hidden="true"><span><AtSign /><Music2 /><Globe /></span><small>{site.name} · {t('feito com ezway')}</small></div>
+      <div className={styles.footer} aria-hidden="true"><span><AtSign /><Music2 /><Globe /></span><small>{site.name} · {t('feito com CrazyFlow')}</small></div>
     </div>
   </div>;
 }

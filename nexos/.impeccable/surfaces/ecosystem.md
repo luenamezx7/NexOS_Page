@@ -1,7 +1,7 @@
 # Além da gestão — direction contract
 
 ## Scope and mode
-Persuade. Rebuild the seven existing service cards, retaining the pinned stack, catalogue meaning, EZWAY identity and exact chapter colours. Implementation is code-led under the user's detailed brief; no new brand/world or unrelated section changes.
+Persuade. Rebuild the seven existing service cards, retaining the pinned stack, catalogue meaning, CrazyFlow identity and exact chapter colours. Implementation is code-led under the user's detailed brief; no new brand/world or unrelated section changes.
 
 ## Audience, job and action
 Business owners compare ways to present their business, connect an offline visit and get support. Demonstrations explain the service; actual controls let people explore the menu and the existing catalogue remains the source of commercial truth. EasyChat must remain explicitly in development.

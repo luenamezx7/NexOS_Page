@@ -161,7 +161,7 @@ export function EdgeSpring() {
     window.addEventListener('keydown', settle, true);
     document.addEventListener('click', settle, true);
     document.addEventListener('visibilitychange', finish);
-    document.addEventListener('nexos-entry-change', finish);
+    document.addEventListener('crazyflow-entry-change', finish);
     return () => {
       finish();
       html.style.overscrollBehaviorY = previousOverscroll;
@@ -177,7 +177,7 @@ export function EdgeSpring() {
       window.removeEventListener('keydown', settle, true);
       document.removeEventListener('click', settle, true);
       document.removeEventListener('visibilitychange', finish);
-      document.removeEventListener('nexos-entry-change', finish);
+      document.removeEventListener('crazyflow-entry-change', finish);
     };
   }, [lenis]);
 

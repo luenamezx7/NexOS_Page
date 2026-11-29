@@ -30,7 +30,7 @@ function ChatPreview() {
 function SupportPreview() {
   const { t } = useLocale();
   return <div className={`${styles.scene} ${styles.supportScene}`} data-preview="suporte" data-scene-shell>
-    <div className={styles.supportConversation}><span className={styles.supportBrand}>ez<span>way</span><span className={styles.supportOnline}>{t('Acompanhamento')}</span></span><p data-support-question>{t('Podemos revisar os detalhes do meu projeto?')}</p><div className={styles.supportAnswer} data-support-answer><span className={styles.supportAvatar}>ez</span><p>{t('Vamos alinhar os ajustes e o próximo passo.')}<CheckCheck size={13} aria-hidden="true" /></p></div></div>
+    <div className={styles.supportConversation}><span className={styles.supportBrand}>crazy<span>flow</span><span className={styles.supportOnline}>{t('Acompanhamento')}</span></span><p data-support-question>{t('Podemos revisar os detalhes do meu projeto?')}</p><div className={styles.supportAnswer} data-support-answer><span className={styles.supportAvatar}>CF</span><p>{t('Vamos alinhar os ajustes e o próximo passo.')}<CheckCheck size={13} aria-hidden="true" /></p></div></div>
     <div className={styles.supportChecklist}><span className={styles.supportChecklistTitle}>{t('Próximos passos')}<ArrowUpRight size={16} /></span><ol>{['Solicitação recebida', 'Ajustes alinhados', 'Revisão compartilhada'].map(label => <li key={label}><span className={styles.checkCircle} data-support-check><Check size={13} strokeWidth={2.5} aria-hidden="true" /></span>{t(label)}</li>)}</ol><span className={styles.supportDone} data-support-done><ShieldCheck size={15} aria-hidden="true" />{t('Seguimos com você.')}</span></div>
   </div>;
 }

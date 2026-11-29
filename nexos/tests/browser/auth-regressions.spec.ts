@@ -52,7 +52,7 @@ for (const width of [390, 1280]) {
   test(`login remains accessible when session verification fails at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.route('**/api/auth/get-session', route => route.fulfill({ status: 503, json: { message: 'Unavailable' } }));
     await page.goto('/');
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0);

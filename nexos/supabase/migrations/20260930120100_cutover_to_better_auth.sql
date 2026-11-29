@@ -1,4 +1,4 @@
--- NexOS — Cutover do Supabase Auth para o Better Auth
+-- CrazyFlow — Cutover do Supabase Auth para o Better Auth
 -- Versão: 1.0
 -- Data: 2026-09-30
 -- Depende de: 20260930120000_better_auth.sql
@@ -106,7 +106,7 @@ alter table public.account_email_index
 
 -- ── 3. Policies baseadas em auth.uid() ────────────────────────────────
 -- auth.uid() pertence ao schema auth e depende do JWT do Supabase Auth, que a
--- NexOS deixou de emitir. Estas policies passariam a negar tudo se algum dia
+-- CrazyFlow deixou de emitir. Estas policies passariam a negar tudo se algum dia
 -- fossem exercidas, e anilariam o sinal de segurança do RLS.
 drop policy if exists "profiles_select_own"   on public.profiles;
 drop policy if exists "profiles_insert_own"   on public.profiles;

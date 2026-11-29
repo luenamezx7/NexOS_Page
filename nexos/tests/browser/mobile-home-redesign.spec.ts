@@ -6,7 +6,7 @@ test.use({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 for (const width of [320, 390]) {
   test(`${width}px: home keeps a quiet hero and moves account access into the menu`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.goto('/');
     const intro = page.locator('dialog[data-presentation]');
     if (await intro.isVisible()) await dismissPresentation(page);
@@ -31,7 +31,7 @@ for (const width of [320, 390]) {
     await header.getByRole('button', { name: 'Abrir menu' }).click();
     const menu = page.getByRole('navigation', { name: 'Navegação móvel' });
     await expect(menu).toBeVisible();
-    const dialog = page.getByRole('dialog', { name: 'Explore a ezway' });
+    const dialog = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
     expect((await dialog.locator('[class*="mobilePanel"]').boundingBox())!.height).toBeLessThan(560);
     await expect(dialog.getByRole('link', { name: 'Minha conta' })).toHaveAttribute('href', '/portal/acesso');
     const services = menu.locator('details');

@@ -24,14 +24,14 @@ test('login and account recovery describe access instead of orders', async ({ pa
 
 for (const path of ['/portal/acesso', '/admin-dashboard-su/secure-entry']) {
   test(`login identity has only branding and a home link on ${path}`, async ({ page }, testInfo) => {
-    await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     for (const width of [320, 1366]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
       await expect(page.getByRole('banner')).toHaveCount(0);
       const identity = page.locator(path === '/portal/acesso' ? 'section[aria-labelledby="login-title"]' : '[data-auth-identity]');
       await expect(identity.locator('img[src="/logo-ghost.svg"]')).toBeVisible();
-      await expect(identity.getByRole('link', { name: 'ezway — página inicial' })).toBeVisible();
+      await expect(identity.getByRole('link', { name: 'CrazyFlow — página inicial' })).toBeVisible();
       await expect(identity.getByRole('link', { name: 'Voltar ao site' })).toHaveAttribute('href', '/');
       await expect(identity.getByRole('link', { name: 'Voltar ao site' })).toBeVisible();
       await expect(page.getByLabel('E-mail', { exact: true })).toBeVisible();

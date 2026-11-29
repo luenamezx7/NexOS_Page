@@ -77,12 +77,12 @@ export async function proxy(req: NextRequest) {
     }
     if (entryNetworkMoved(clearance, address)) {
       const moved = NextResponse.next({ request: req });
-      moved.headers.set('X-Ezway-Session-Moved', '1');
+      moved.headers.set('X-Crazyflow-Session-Moved', '1');
       return moved;
     }
   }
   // Filtro otimista: os RSC/handlers validam a sessão no banco.
-  if (isPrivatePage(pathname) && !getSessionCookie(req, { cookiePrefix: 'nexos' })) {
+  if (isPrivatePage(pathname) && !getSessionCookie(req, { cookiePrefix: 'crazyflow' })) {
     const login = new URL(loginPathFor(pathname), req.url);
     login.searchParams.set('callbackUrl', `${pathname}${req.nextUrl.search}`);
     const response = NextResponse.redirect(login);

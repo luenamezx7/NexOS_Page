@@ -4,7 +4,7 @@ import { useCallback, useEffect, useImperativeHandle, useRef, type CSSProperties
 import styles from './warp-carousel.module.css';
 
 /* Warp Carousel — the ring geometry and the lens flare by Louis Studios, adapted
-   to the ezway stage. The reference paints stat cards into a canvas and spins
+   to the CrazyFlow stage. The reference paints stat cards into a canvas and spins
    them on a timer; here the ring carries the real MacBook mockups, so the timer
    and the drag gestures are left out and the scroll drives the ring instead. */
 

@@ -23,7 +23,7 @@ test('retired pages redirect to home sections and leave the sitemap', async ({ r
 
 test('home links reach the existing product sections instead of retired pages', async ({ page }) => {
   test.setTimeout(60000);
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.goto('/');
   await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });
   for (const { path, destination, label, target } of retired) {
@@ -39,7 +39,7 @@ test('home links reach the existing product sections instead of retired pages', 
 for (const width of [390, 1440]) {
   test(`header has direct navigation without the solutions tree at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.goto('/');
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });
     await expect(page.getByRole('banner').getByRole('button', { name: 'Soluções', exact: true })).toHaveCount(0);

@@ -1,16 +1,16 @@
-# EZWAY — Auditoria integral, performance e refinamento premium
+# CrazyFlow — Auditoria integral, performance e refinamento premium
 
 **Diretiva de execução para Claude Code | Site institucional principal | 27/11/2026**
 
 ## 1. Missão, contexto e precedência
 
-O site principal da Ezway está atualmente no domínio `nexoslab.online`. O novo domínio já foi adquirido, mas a migração de domínio não faz parte desta tarefa. Trabalhe no repositório local correto; confirme que corresponde ao site institucional, não ao gerador de minisites, CRM ou workspace de outro projeto. Use o site publicado como referência do estado anterior, quando acessível, e o ambiente local para validar as mudanças.
+O site principal da CrazyFlow está atualmente no domínio `nexoslab.online`. O novo domínio já foi adquirido, mas a migração de domínio não faz parte desta tarefa. Trabalhe no repositório local correto; confirme que corresponde ao site institucional, não ao gerador de minisites, CRM ou workspace de outro projeto. Use o site publicado como referência do estado anterior, quando acessível, e o ambiente local para validar as mudanças.
 
 O objetivo é transformar o site inteiro em uma experiência premium, responsiva, tecnicamente leve e visualmente refinada, preservando sua identidade, conteúdo verdadeiro, funcionalidades e qualidade de motion design. O problema relatado inclui layouts quebrados em diferentes dispositivos, elementos cortados/sobrepostos, lag intenso no mobile e perceptível mesmo em computadores capazes, hierarquia visual pouco trabalhada e seções com conteúdo insuficiente. Esses relatos são hipóteses de investigação, não diagnósticos técnicos já comprovados.
 
-**Não faça apenas sugestões. Audite, reproduza, meça, implemente, teste, critique e refine.** Percorra todos os componentes e seções reais, do header ao footer, inclusive estados interativos e rotas públicas auxiliares. Não encerre após corrigir apenas os exemplos citados. Você tem liberdade para alterar composições, acrescentar conteúdo pertinente, reorganizar elementos e substituir implementações ineficientes, desde que preserve o posicionamento da Ezway e não invente funcionalidades ou comprometa o produto.
+**Não faça apenas sugestões. Audite, reproduza, meça, implemente, teste, critique e refine.** Percorra todos os componentes e seções reais, do header ao footer, inclusive estados interativos e rotas públicas auxiliares. Não encerre após corrigir apenas os exemplos citados. Você tem liberdade para alterar composições, acrescentar conteúdo pertinente, reorganizar elementos e substituir implementações ineficientes, desde que preserve o posicionamento da CrazyFlow e não invente funcionalidades ou comprometa o produto.
 
-Leia integralmente o `CLAUDE.md`, `DESIGN_SYSTEM.md`, `ART_DIRECTION.md`, `EZWAY_MASTER_DESIGN_DIRECTIVE_V2.md` e demais documentos de referência que efetivamente existirem e forem aplicáveis. Leia também os materiais de contexto, imagens e vídeos. Não presuma que o design system de um projeto diferente deva ser aplicado automaticamente a este site institucional. Preserve a identidade cromática vigente, refine-a com base na auditoria e respeite a direção visual explicitamente aprovada para este repositório. Esta diretiva prevalece nos pontos específicos de header, cards pretos e carrossel do MacBook.
+Leia integralmente o `CLAUDE.md`, `DESIGN_SYSTEM.md`, `ART_DIRECTION.md`, `CRAZYFLOW_MASTER_DESIGN_DIRECTIVE_V2.md` e demais documentos de referência que efetivamente existirem e forem aplicáveis. Leia também os materiais de contexto, imagens e vídeos. Não presuma que o design system de um projeto diferente deva ser aplicado automaticamente a este site institucional. Preserve a identidade cromática vigente, refine-a com base na auditoria e respeite a direção visual explicitamente aprovada para este repositório. Esta diretiva prevalece nos pontos específicos de header, cards pretos e carrossel do MacBook.
 
 ## 2. Ferramentas e preparação obrigatória
 
@@ -34,7 +34,7 @@ Não aguarde aprovação a cada pequena alteração: prossiga com mudanças loca
 
 ## 4. Auditoria inicial — inventário completo
 
-Crie `docs/EZWAY_AUDIT.md` (ou localização equivalente conforme o repositório). Liste todas as seções na ordem real da página, seus componentes e arquivos, incluindo header, navegação mobile, hero, cards, mockups, carrosséis, seções sticky, CTAs, overlays e footer. Para cada item registre: problema observado, resolução/dispositivo, evidência, causa provável, prioridade, alteração proposta e critério verificável de aceite. Atualize o registro durante o trabalho.
+Crie `docs/CRAZYFLOW_AUDIT.md` (ou localização equivalente conforme o repositório). Liste todas as seções na ordem real da página, seus componentes e arquivos, incluindo header, navegação mobile, hero, cards, mockups, carrosséis, seções sticky, CTAs, overlays e footer. Para cada item registre: problema observado, resolução/dispositivo, evidência, causa provável, prioridade, alteração proposta e critério verificável de aceite. Atualize o registro durante o trabalho.
 
 Capture a página completa e recortes por seção antes de alterar o código. Reproduza carregamento inicial, scroll lento e rápido, resize, rotação, abertura/fechamento de menus, cliques, toque, navegação por teclado e retorno ao topo. Verifique console, erros de rede, hidratação, fontes, imagens ausentes e comportamento com conexão lenta. Use conteúdo real e teste textos longos e estados dinâmicos quando aplicável.
 
@@ -112,7 +112,7 @@ Após corrigir estrutura e performance, revise a linguagem visual seção por se
 - Revise a hierarquia de todos os títulos, subtítulos, descrições, labels e CTAs. Use um H1 principal, headings semânticos e escalas coerentes. Reduza repetição e excesso de texto centralizado.
 - Alterne alinhamentos: textos à esquerda quando a leitura se beneficiar, composições divididas, layouts editoriais, imagens em diferentes escalas e blocos de largura variada. Centralize apenas onde houver intenção composicional.
 - Organize os cards e elementos para que estejam bem dispostos, visíveis e proporcionais. Evite cardzinhos idênticos de ícone+título+descrição e bento grids indiscriminados. Cards não são proibidos; repetição sem propósito é.
-- Audite paleta, contraste, estados interativos, consistência de cores, transições de superfície e legibilidade. Preserve as cores aprovadas para este site, corrija combinações problemáticas e centralize tokens. Não imponha a paleta de outro produto da Ezway sem confirmação de que é a identidade vigente.
+- Audite paleta, contraste, estados interativos, consistência de cores, transições de superfície e legibilidade. Preserve as cores aprovadas para este site, corrija combinações problemáticas e centralize tokens. Não imponha a paleta de outro produto da CrazyFlow sem confirmação de que é a identidade vigente.
 - Refine espaçamento, grids, alinhamentos, bordas, sombras, profundidade, iconografia e tratamento de imagens. Use gradientes claros e fades naturais entre seções quando fizerem sentido. Evite glow exagerado e elementos decorativos genéricos.
 - Enriqueça seções que estejam cruas com conteúdo útil, demonstrações, benefícios reais, imagens e exemplos relevantes. Consulte os textos do repositório, páginas comerciais, materiais de produto e documentação disponíveis. Não invente clientes, números, funcionalidades, preços ou depoimentos. Identifique exemplos fictícios como demonstrações quando necessário.
 - Preserve a identidade de cada cliente exibido em mockups. Use imagens reais licenciadas ou geradas quando houver ferramenta autorizada e construa telas convincentes antes de colocá-las em molduras. Evite placeholders de fundo sólido com apenas o nome do negócio.
@@ -136,7 +136,7 @@ Teste abertura e fechamento rápidos, clique fora, Escape, navegação por tecla
 
 Inspecione composição inicial, impacto visual, enquadramento, background, contraste, largura e quebra de textos, posições de CTAs e mockups, animação de entrada e tempo até conteúdo utilizável. Corrija falhas concretas e registre as causas.
 
-Refine o hero para que represente claramente o valor da Ezway, com hierarquia forte e direção artística premium. Use os elementos reais do produto e exemplos visuais existentes com profundidade e proporções intencionais. Não mantenha texto centralizado por convenção; avalie alternativas editoriais. O background deve integrar a composição sem competir com o texto nem causar custo excessivo. A informação principal e o CTA precisam permanecer disponíveis mesmo se JS ou animações atrasarem. Valide o primeiro viewport em celulares pequenos e notebooks de baixa altura.
+Refine o hero para que represente claramente o valor da CrazyFlow, com hierarquia forte e direção artística premium. Use os elementos reais do produto e exemplos visuais existentes com profundidade e proporções intencionais. Não mantenha texto centralizado por convenção; avalie alternativas editoriais. O background deve integrar a composição sem competir com o texto nem causar custo excessivo. A informação principal e o CTA precisam permanecer disponíveis mesmo se JS ou animações atrasarem. Valide o primeiro viewport em celulares pequenos e notebooks de baixa altura.
 
 ## 10. Seção específica — “Além da Gestão”
 
@@ -160,7 +160,7 @@ Forneça controles discretos de anterior/próximo, indicação de slide e pausa/
 
 ### 11.2 Conteúdo, informação e hierarquia
 
-Pesquise nos materiais e funcionalidades reais da Ezway o que diferencia sites, cardápios e páginas comerciais. Amplie a seção com uma headline clara, descrição de valor, exemplos de aplicação e textos curtos que expliquem o que cada slide demonstra. Use informações verificadas; se uma capacidade ainda não existir, não a anuncie como disponível. Considere exemplos de cardápio digital de hamburgueria, página de serviços, site institucional e outros segmentos pertinentes, conforme o produto real.
+Pesquise nos materiais e funcionalidades reais da CrazyFlow o que diferencia sites, cardápios e páginas comerciais. Amplie a seção com uma headline clara, descrição de valor, exemplos de aplicação e textos curtos que expliquem o que cada slide demonstra. Use informações verificadas; se uma capacidade ainda não existir, não a anuncie como disponível. Considere exemplos de cardápio digital de hamburgueria, página de serviços, site institucional e outros segmentos pertinentes, conforme o produto real.
 
 Organize a composição com texto e mockup de forma equilibrada: título e explicação podem ficar à esquerda no desktop, com apresentação centralizada em seu próprio quadro; no mobile, reorganize em sequência legível, sem comprimir uma tela de desktop até torná-la inútil. Adicione CTA coerente se houver destino funcional. Não invente um novo fluxo comercial.
 
@@ -189,7 +189,7 @@ Use Impeccable e as skills pertinentes para crítica final, ou faça uma revisã
 
 ## 14. Entrega e critérios de conclusão
 
-Atualize `docs/EZWAY_AUDIT.md` e produza `docs/EZWAY_REFINEMENT_REPORT.md` (adapte ao padrão do projeto). Inclua:
+Atualize `docs/CRAZYFLOW_AUDIT.md` e produza `docs/CRAZYFLOW_REFINEMENT_REPORT.md` (adapte ao padrão do projeto). Inclua:
 
 - Inventário completo de seções e status de cada uma: corrigida, validada ou pendente, com evidência e causa dos problemas.
 - Arquivos modificados e mudanças relevantes de arquitetura, dependências, assets e componentes.
@@ -202,6 +202,6 @@ Atualize `docs/EZWAY_AUDIT.md` e produza `docs/EZWAY_REFINEMENT_REPORT.md` (adap
 
 Considere o trabalho concluído somente quando todas as seções mapeadas tiverem sido examinadas e os critérios aplicáveis verificados, ou quando bloqueios reais estiverem explicitamente documentados. Não prometa compatibilidade de 100% com dispositivos não testados. Busque cobertura ampla e evidência concreta.
 
-**Restrições finais:** não alterar domínio/DNS, infraestrutura de produção, backend, banco, permissões, autenticação ou regras de negócio fora do necessário e autorizado. Não apagar conteúdo ou animações para maquiar resultados. Não instalar serviços pagos nem publicar mudanças sem autorização. Não sacrificar qualidade visual por pontuação artificial. Preserve a experiência cinematográfica, o scroll fluido e a identidade da Ezway, entregando um site mais leve, confiável, responsivo e autoral.
+**Restrições finais:** não alterar domínio/DNS, infraestrutura de produção, backend, banco, permissões, autenticação ou regras de negócio fora do necessário e autorizado. Não apagar conteúdo ou animações para maquiar resultados. Não instalar serviços pagos nem publicar mudanças sem autorização. Não sacrificar qualidade visual por pontuação artificial. Preserve a experiência cinematográfica, o scroll fluido e a identidade da CrazyFlow, entregando um site mais leve, confiável, responsivo e autoral.
 
 **Comece agora pelo inventário e baseline. Prossiga etapa por etapa até a validação integrada.**

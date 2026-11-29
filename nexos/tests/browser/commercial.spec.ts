@@ -33,14 +33,14 @@ test('landing offers have no public prices and the chosen use is sent to commerc
 for (const theme of ['light', 'dark']) {
   test(`${theme}: mascot image carousel and captions stay within the viewport`, async ({ page }) => {
     await page.addInitScript(theme => {
-      sessionStorage.setItem('nexos-boot-seen', '1');
-      localStorage.setItem('nexos-theme', theme);
-      localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      sessionStorage.setItem('crazyflow-boot-seen', '1');
+      localStorage.setItem('crazyflow-theme', theme);
+      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
     }, theme);
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/#hero');
-    await expect(page.getByRole('dialog', { name: 'Apresentação ezway' })).toHaveCount(0);
-    const carousel = page.getByRole('region', { name: 'Suportes e soluções ezway', exact: true });
+    await expect(page.getByRole('dialog', { name: 'Apresentação CrazyFlow' })).toHaveCount(0);
+    const carousel = page.getByRole('region', { name: 'Suportes e soluções CrazyFlow', exact: true });
     for (const width of [320, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await carousel.scrollIntoViewIfNeeded();

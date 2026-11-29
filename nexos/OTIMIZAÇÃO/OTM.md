@@ -1,14 +1,14 @@
-# NexOS — Architecture & Performance Charter
+# CrazyFlow — Architecture & Performance Charter
 > **Escopo:** Next.js App Router / Client-Side Acceleration  
 > **Target FPS:** 60 - 120 FPS Constant  
 > **Autor:** Principal Performance Architect  
-> **Classificação:** NEXOS CORE SPECIFICATION — CONFIDENTIAL  
+> **Classificação:** CRAZYFLOW CORE SPECIFICATION — CONFIDENTIAL  
 
 ---
 
 ## 1. Visão Geral e Princípios Fundamentais
 
-Este documento estabelece as diretrizes invioláveis para a refatoração do ecossistema **NexOS**. O objetivo primário é alcançar performance fluida constante em **60–120 FPS** em dispositivos mobile de entrada e hardwares limitados, garantindo a preservação integral da linguagem estética e identidade visual do projeto (Glassmorphism, Neon Glows, Framer Motion e Industrial-Brutalist UI).
+Este documento estabelece as diretrizes invioláveis para a refatoração do ecossistema **CrazyFlow**. O objetivo primário é alcançar performance fluida constante em **60–120 FPS** em dispositivos mobile de entrada e hardwares limitados, garantindo a preservação integral da linguagem estética e identidade visual do projeto (Glassmorphism, Neon Glows, Framer Motion e Industrial-Brutalist UI).
 
 > **REGRA DE OURO DA ARQUITETURA:**  
 > A otimização visual **não deve rebaixar o design**, mas sim rearquitetar a execução matemática do renderizador. O que custa FPS no browser não é a beleza visual, mas sim a triggering de recálculos de layout (*Reflow*) e a rasterização pesada na CPU durante o scroll.
@@ -41,13 +41,13 @@ Abaixo encontra-se a especificação completa para execução direta dentro do a
 
 ```text
 ================================================================================
-NEXOS CORE ENGINEERING DIRECTIVE: PERFORMANCE & ZERO-SLOP ARCHITECTURE
+CRAZYFLOW CORE ENGINEERING DIRECTIVE: PERFORMANCE & ZERO-SLOP ARCHITECTURE
 ================================================================================
 
 Atue como um Principal Front-End Architect e Performance Engineer especialista em Next.js (App
 Router), Framer Motion, Tailwind CSS e Web Vitals.
 
-O objetivo deste encargo é implementar uma auditoria e refatoração completa do projeto NexOS. O site
+O objetivo deste encargo é implementar uma auditoria e refatoração completa do projeto CrazyFlow. O site
 DEVE rodar suavemente em 60-120 FPS em qualquer dispositivo (incluindo dispositivos móveis de baixo
 desempenho e hardwares modestos), SEM REDUZIR nem comprometer a qualidade visual, a estética
 glassmorphic, a identidade visual ou a UI/UX da marca.
@@ -86,7 +86,7 @@ Siga estritamente as diretrizes e execuções técnicas abaixo utilizando `full-
 
 5. PRESERVAÇÃO INTEGRAL DE UI/UX E ESTETIKA PREMIUM
 - Mantenha exatamente a paleta de cores (Preto Profundo, Branco e Accent Rosado Tech), a tipografia
-  refinada, a sequência do Loader inicial, a transição com o texto "NEXOS, A PERFORMANCE QUE SEU
+  refinada, a sequência do Loader inicial, a transição com o texto "CRAZYFLOW, A PERFORMANCE QUE SEU
   BUSINESS MERECE." e o Header Flutuante com cantos arredondados.
 - Preserve e aprimore os botões com micro-interações responsivas e o efeito neon/shimmer no botão
   CTA principal.

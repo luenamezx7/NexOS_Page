@@ -34,7 +34,7 @@ Os resultados abaixo são históricos, anteriores à atualização de 15/11/2026
 
 ## Preview validado — 13/11/2026
 
-https://nexos-j7ut2qwcb-nex-os2.vercel.app — Vercel Ready, protegido por autenticação. Resposta HTML HTTP 200 confirmada por acesso autenticado do CLI. Produção não foi alterada.
+https://crazyflow-j7ut2qwcb-nex-os2.vercel.app — Vercel Ready, protegido por autenticação. Resposta HTML HTTP 200 confirmada por acesso autenticado do CLI. Produção não foi alterada.
 
 Build e 5 testes unitários passaram. As três suítes principais passaram com 21 cenários; após centralizar o processamento de CSS, as suítes de diagnóstico e dispositivos foram repetidas e passaram com 13 cenários. O CSS final foi inspecionado e não contém condições `prefers-reduced-motion`. O PC físico do trabalho ainda não foi testado.
 
@@ -48,4 +48,4 @@ inicial e a repetição do contador, cujo teste agora observa o 0% no momento da
 montagem para evitar uma disputa com o primeiro frame de animação.
 
 Produção Ready: `dpl_21eKv2kXrgqLhdBRgx2VJArNTVgX`,
-`https://nexos-7ksh1qob4-nex-os2.vercel.app`, associado a `https://nexoslab.online`.
+`https://crazyflow-7ksh1qob4-nex-os2.vercel.app`, associado a `https://nexoslab.online`.

@@ -5,9 +5,9 @@ test.use({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 
 async function openLanding(page: Page, theme: 'light' | 'dark' | 'system' = 'dark', skipIntro = true) {
   await page.addInitScript(({ theme, skipIntro }) => {
-    if (skipIntro) sessionStorage.setItem('nexos-boot-seen', '1');
-    if (theme !== 'system' && !localStorage.getItem('nexos-theme')) localStorage.setItem('nexos-theme', theme);
-    localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    if (skipIntro) sessionStorage.setItem('crazyflow-boot-seen', '1');
+    if (theme !== 'system' && !localStorage.getItem('crazyflow-theme')) localStorage.setItem('crazyflow-theme', theme);
+    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   }, { theme, skipIntro });
   await page.goto(skipIntro ? '/#hero' : '/');
   if (skipIntro) {
@@ -26,13 +26,13 @@ test('plate has commercial contact and the diagnostic quiz appears in the contac
 test('services show all cards without filters and lead to the commercial team', async ({ page }) => {
   await openLanding(page);
   const services = page.locator('#services');
-  await expect(services.getByRole('heading', { name: 'Desenvolvimento ezway' })).toBeVisible();
+  await expect(services.getByRole('heading', { name: 'Desenvolvimento CrazyFlow' })).toBeVisible();
   await expect(services.getByRole('link', { name: 'Falar com o comercial' })).toHaveAttribute('href', /^https:\/\/wa.me\//);
   await expect(services.getByRole('article')).toHaveCount(2);
   await expect(services.getByRole('radio')).toHaveCount(0);
 });
 
-test('Placa NFC and ezway use OLED black without changing edge blur', async ({ page }) => {
+test('Placa NFC and CrazyFlow use OLED black without changing edge blur', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openLanding(page);
   await enterPresentation(page);
@@ -76,7 +76,7 @@ test('fiber-only hero fills the section, header glass is always visible and acco
   await expect(page.locator('#hero .hero-gradient-blend')).toHaveCount(0);
   await expect(page.locator('#hero [data-brand-veil]')).toHaveCount(0);
   await header.getByRole('button', { name: 'Abrir menu' }).click();
-  const account = page.getByRole('dialog', { name: 'Explore a ezway' }).getByRole('link', { name: 'Minha conta' });
+  const account = page.getByRole('dialog', { name: 'Explore a CrazyFlow' }).getByRole('link', { name: 'Minha conta' });
   await expect(account.locator('[data-profile-orb] svg')).toHaveClass(/lucide-id-card/);
   await expect(account).toHaveAttribute('href', '/portal/acesso');
 });
@@ -89,7 +89,7 @@ test('mascot carousel is compact with a short summary below each image', async (
   await section.scrollIntoViewIfNeeded();
   const height = await section.evaluate(element => element.getBoundingClientRect().height);
   expect(height).toBeLessThan(420);
-  await expect(section.getByRole('region', { name: 'Suportes e soluções ezway' })).toHaveAttribute('aria-roledescription', 'carousel');
+  await expect(section.getByRole('region', { name: 'Suportes e soluções CrazyFlow' })).toHaveAttribute('aria-roledescription', 'carousel');
   await expect(section.locator('ul li')).toHaveCount(4);
   await expect(section.locator('figure img')).toHaveCount(4);
   await expect(section.locator('figcaption')).toHaveCount(4);
@@ -97,16 +97,16 @@ test('mascot carousel is compact with a short summary below each image', async (
   await expect(section.getByRole('link')).toHaveCount(0);
 });
 
-test('mobile hero prioritizes the title and two actions beside the ezway lockup', async ({ page }) => {
+test('mobile hero prioritizes the title and two actions beside the CrazyFlow lockup', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openLanding(page);
   await enterPresentation(page);
   await page.evaluate(() => document.fonts.ready);
-  const brand = page.locator('header[role="banner"] a[aria-label="ezway, início"]');
-  await expect(brand).toContainText('nexoslab');
+  const brand = page.locator('header[role="banner"] a[aria-label="CrazyFlow, início"]');
+  await expect(brand).toContainText('crazyflowlab');
   await expect(brand).not.toContainText('®');
-  const logoFont = await brand.locator('[data-wordmark="nexos"]').evaluate(element => getComputedStyle(element).fontFamily);
+  const logoFont = await brand.locator('[data-wordmark="crazy"]').evaluate(element => getComputedStyle(element).fontFamily);
   expect(logoFont).toContain('unbounded');
   for (const selector of ['.hero-eyebrow', '.hero-description']) {
     await expect(page.locator(`#hero ${selector}`)).toBeHidden();
@@ -114,15 +114,15 @@ test('mobile hero prioritizes the title and two actions beside the ezway lockup'
   await expect(page.locator('#hero-title')).toBeVisible();
   await expect(page.locator('#hero').getByRole('link', { name: 'Agendar conversa' })).toBeVisible();
   await expect(page.locator('#hero').getByRole('link', { name: 'Conhecer a Placa NFC' })).toBeVisible();
-  await expect(page.locator('#hero').getByRole('link', { name: /Conheça o ezway/ })).toBeVisible();
+  await expect(page.locator('#hero').getByRole('link', { name: /Conheça o crazyflow/ })).toBeVisible();
   await expect(page.locator('#hero-title [data-reveal-word="IA"]')).toHaveCSS('background-image', /linear-gradient/);
   for (const width of [320, 360, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const brandBounds = await brand.boundingBox();
-    const mascotBounds = await brand.getByRole('img', { name: 'Logo do mascote Nexbot da ezway' }).boundingBox();
+    const mascotBounds = await brand.getByRole('img', { name: 'Logo do mascote Nexbot da CrazyFlow' }).boundingBox();
     const headerBounds = await page.locator('header[role="banner"]').boundingBox();
     const menuBounds = await page.getByRole('button', { name: 'Abrir menu' }).boundingBox();
-    const wordBounds = await brand.locator('[data-wordmark="nexos"]').boundingBox();
+    const wordBounds = await brand.locator('[data-wordmark="crazy"]').boundingBox();
     const labBounds = await brand.locator('[data-brand-lab]').boundingBox();
     expect(Math.abs(wordBounds!.y + wordBounds!.height - labBounds!.y - labBounds!.height)).toBeLessThan(2);
     expect(mascotBounds!.width).toBeGreaterThanOrEqual(width < 360 ? 38 : 44);
@@ -145,7 +145,7 @@ test('the current journey and diagnostic quiz submit the lead once', async ({ pa
   await expect(page.locator('#plans').getByRole('link', { name: 'Agendar conversa' })).toHaveAttribute('href', '#contact');
   await expect(page.locator('#plans')).not.toContainText('A partir de');
   await expect(page.locator('#mascot-solutions article, #mascot-solutions blockquote')).toHaveCount(0);
-  await expect(page.locator('#testimonials')).not.toContainText('Quem está por trás da ezway');
+  await expect(page.locator('#testimonials')).not.toContainText('Quem está por trás da CrazyFlow');
   await expect(page.locator('footer')).not.toContainText('LinkedIn');
   await expect(page.locator('main')).not.toContainText('[PLACEHOLDER]');
   await page.locator('#hero').getByRole('link', { name: 'Conversar sobre meu negócio' }).click();

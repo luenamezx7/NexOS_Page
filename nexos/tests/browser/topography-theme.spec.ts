@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('o tema escuro é único mesmo com preferência antiga clara ou sistema claro', async ({ page }) => {
-  await page.addInitScript(() => { localStorage.setItem('nexos-theme', 'light'); sessionStorage.setItem('nexos-boot-seen', '1'); });
+  await page.addInitScript(() => { localStorage.setItem('crazyflow-theme', 'light'); sessionStorage.setItem('crazyflow-boot-seen', '1'); });
   await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
   for (const route of ['/', '/criacao-de-sites', '/portal/acesso', '/termos']) {
     await page.goto(route);

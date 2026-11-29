@@ -7,7 +7,7 @@ históricos; o relatório mais recente distingue testes atuais e pendências ext
 ## Publicação autorizada — ajustes posteriores
 
 Deploy de produção concluído (Ready) em https://nexoslab.online.
-Versão: https://nexos-bha4ddeuj-nex-os2.vercel.app.
+Versão: https://crazyflow-bha4ddeuj-nex-os2.vercel.app.
 
 - Hero: reprodução mobile com autoplay nativo sem som e inline, recuperação com
   toque direto e botão acompanhando o estado real. Poster permanece no bloqueio.
@@ -97,7 +97,7 @@ do card e do botão e o alinhamento centralizado do título, de 320 a 1440 px.
 Lint dos arquivos alterados e `git diff --check` passaram novamente.
 
 WebKit após o ajuste final: 11/11 testes de `lab-refinement.spec.ts` passaram com
-`PLAYWRIGHT_BROWSERS_PATH=/tmp/nexos-playwright PLAYWRIGHT_REUSE_SERVER=true npm run test:browser -- tests/browser/lab-refinement.spec.ts --browser=webkit`.
+`PLAYWRIGHT_BROWSERS_PATH=/tmp/crazyflow-playwright PLAYWRIGHT_REUSE_SERVER=true npm run test:browser -- tests/browser/lab-refinement.spec.ts --browser=webkit`.
 Isso valida o motor de navegador automatizado no desktop; o teste em iPhone físico
 permanece pendente. A prévia local foi deixada disponível na porta 3100.
 

@@ -26,7 +26,7 @@ Configure no servidor e no ambiente Production da Vercel:
 
 ```dotenv
 RESEND_API_KEY=
-RESEND_FROM_EMAIL=NexOS <noreply@nexoslab.online>
+RESEND_FROM_EMAIL=CrazyFlow <noreply@nexoslab.online>
 SITE_URL=https://nexoslab.online
 NEXT_PUBLIC_SITE_URL=https://nexoslab.online
 CRON_SECRET=

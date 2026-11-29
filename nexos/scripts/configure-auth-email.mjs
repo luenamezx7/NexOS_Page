@@ -42,7 +42,7 @@ try {
     const html = before[key];
     if (typeof html !== 'string' || !html.trim()) throw new Error(`Template ausente: ${key}`);
     if (/\{\{\s*\.Token\s*\}\}/.test(html)) continue;
-    const otp = '<div style="padding:24px;text-align:center;font-family:Arial,sans-serif"><p>Seu código de acesso NexOS:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p><p>Digite este código na tela de acesso. Não compartilhe com ninguém. Use apenas o código mais recente.</p></div>';
+    const otp = '<div style="padding:24px;text-align:center;font-family:Arial,sans-serif"><p>Seu código de acesso CrazyFlow:</p><p style="font-size:28px;font-weight:bold;letter-spacing:6px">{{ .Token }}</p><p>Digite este código na tela de acesso. Não compartilhe com ninguém. Use apenas o código mais recente.</p></div>';
     patch[key] = /<\/body>/i.test(html) ? html.replace(/<\/body>/i, `${otp}</body>`) : `${html}\n${otp}`;
   }
   console.log('Templates que precisam incluir OTP:', Object.keys(patch));

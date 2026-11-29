@@ -10,8 +10,8 @@ for (const theme of ['light', 'dark']) {
       if (/fonts\.(googleapis|gstatic)\.com/.test(request.url())) remoteFontRequests.push(request.url());
     });
     await page.addInitScript(theme => {
-      localStorage.setItem('nexos-theme', theme);
-      localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('crazyflow-theme', theme);
+      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
     }, theme);
     await page.goto('/#showcase');
     await page.evaluate(() => document.fonts.ready);
@@ -52,8 +52,8 @@ for (const theme of ['light', 'dark']) {
       for (const scenery of await page.locator('[data-scene="waves"] > [aria-hidden="true"], [data-scene="product"] > [aria-hidden="true"]').all()) {
         await expect(scenery).toHaveCSS('background-image', 'none');
       }
-      await expect(page.locator('[data-scene="product"] [class*="fieldImage"]')).toHaveCSS('background-image', /nexos-field-dark\.svg/);
-      const artwork = await page.request.get('/nexos-field-dark.svg');
+      await expect(page.locator('[data-scene="product"] [class*="fieldImage"]')).toHaveCSS('background-image', /crazyflow-field-dark\.svg/);
+      const artwork = await page.request.get('/crazyflow-field-dark.svg');
       expect(await artwork.text()).not.toContain('radialGradient');
       await expect(page.locator('#showcase input[name="plate-study"]')).toHaveCount(3);
       await page.locator('#hero').scrollIntoViewIfNeeded();

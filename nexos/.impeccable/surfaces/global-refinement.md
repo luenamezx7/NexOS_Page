@@ -1,4 +1,4 @@
-# EZWAY — global refinement
+# CrazyFlow — global refinement
 
 ## Scope and mode
 Persuade, existing homepage. Preserve the incumbent world: Google Sans, pink, lime, black/light alternation, grain, mountain landscape, central character and layered depth. This is a code-led refinement of existing components, including the dormant BusinessComparison component. The user's detailed brief supplies the direction.
@@ -10,7 +10,7 @@ The original hero CTA markup, styling, destinations and interactions remain inta
 Mountain horizon and original commercial headline lead to the existing CTAs and white-clad character. Pink grain lettering sits behind the character; its inner shape stretches vertically 1.4 on desktop and 1.55 on mobile, compressed slightly horizontally. The anchor and reveal mask are separate from that permanent transform. Mobile uses a smaller character and a separate word gap. All content stays legible without motion.
 
 ## Product demonstration and comparison
-Management demonstrates clients, pipeline and finance in a stable frame, clearly marked illustrative/fictitious. No live CRM data or invented results. EasyChat keeps its actual in-development status; the request/draft/review sequence explains human review. Replace the generic NFC video with Sem EZWAY / Com EZWAY, pairing operational, digital-presence and physical-contact problems with the corresponding catalogue capabilities. Each mobile pair stays together. No implication of a single all-inclusive plan or automatic integrations. Preserve existing WhatsApp diagnostic destinations.
+Management demonstrates clients, pipeline and finance in a stable frame, clearly marked illustrative/fictitious. No live CRM data or invented results. EasyChat keeps its actual in-development status; the request/draft/review sequence explains human review. Replace the generic NFC video with Sem CrazyFlow / Com CrazyFlow, pairing operational, digital-presence and physical-contact problems with the corresponding catalogue capabilities. Each mobile pair stays together. No implication of a single all-inclusive plan or automatic integrations. Preserve existing WhatsApp diagnostic destinations.
 
 ## Motion and controls
 Use existing GSAP for scroll scenes and Motion for local transitions. Individual CSS scale composes safely with transform owners on shared landing actions, excluding hero and approved cards. Header glass remains dark over every section, per the final user correction. Native reduced motion is honoured in hooks, media queries and CSS build output. Support keeps the cylinder and adds explicit previous/next controls and horizontal touch gesture with vertical page scroll. FAQ uses native details. Diagrams link actual solution anchors and retain the existing AnimatedBeam.
@@ -19,10 +19,10 @@ Use existing GSAP for scroll scenes and Motion for local transitions. Individual
 Check 320,375,390,430,768,1024,1280,1440,1920,2560 px; short landscapes via approved-stack tests. Inspect normal/reduced motion and live preference changes, keyboard NFC dialogs, focus return, menus, CTAs, FAQ and reverse scroll. Build, TypeScript, lint, unit/security/entry and targeted browser regressions. Profile locally and distinguish emulation from physical devices; do not claim universal 60 fps or WCAG conformance from an automated score.
 
 ## Final user steering
-Header stays dark glass everywhere. Remove the rectangular opaque patch behind Explore a ezway in the hamburger menu; keep that title outside the scrolling body. EasyChat messages must visibly reveal in sequence and replay on return. In the NFC showcase display only Instagram, centred. Future general-purpose (two or three colours) and menu plate designs will be supplied later; do not invent them or alter the approved NFC card in Além da gestão.
+Header stays dark glass everywhere. Remove the rectangular opaque patch behind Explore a CrazyFlow in the hamburger menu; keep that title outside the scrolling body. EasyChat messages must visibly reveal in sequence and replay on return. In the NFC showcase display only Instagram, centred. Future general-purpose (two or three colours) and menu plate designs will be supplied later; do not invent them or alter the approved NFC card in Além da gestão.
 
 ## THESIS
-O visitante reconhece a EZWAY pela profundidade cinematográfica e entende as entregas por demonstrações concretas antes de conversar com o comercial.
+O visitante reconhece a CrazyFlow pela profundidade cinematográfica e entende as entregas por demonstrações concretas antes de conversar com o comercial.
 
 ## OWN-WORLD
 Google Sans, rosa granulado, verde, montanhas e personagem em camadas; alternância de fundos pretos e claros; vidro noturno flutuante. Herda os materiais existentes.

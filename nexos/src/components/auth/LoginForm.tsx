@@ -233,7 +233,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const panel = <Card className={styles.panel} data-auth-card tabIndex={-1}>
     <AuthTransition phase={userFlow ? authPhase : 'idle'} onComplete={() => window.location.replace(destination)}>
     <CardHeader className={styles.panelHeader}>
-      {userFlow && <Link href="/" aria-label="ezway — página inicial" className={styles.loginBrand}><BrandMark registered /></Link>}
+      {userFlow && <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandMark registered /></Link>}
       {!userFlow && <p className={styles.overline}>Acesso administrativo</p>}
       <div className={styles.title}>{!userFlow && <LockKeyhole size={20} />}<h1 id="login-title" className={styles.heading}>{step === 'totp' ? 'Verificação em duas etapas' : mode === 'forgot' ? resetSentTo ? 'Verifique seu e-mail' : 'Recuperar senha' : mode === 'email-code' ? codeEmail ? 'Confirme seu acesso' : 'Entrar com código por e-mail' : userFlow ? 'Entrar na sua conta' : 'Entrada do operador'}</h1></div>
       <p className={styles.description}>{step === 'totp' ? backup ? 'Digite um dos seus códigos de recuperação para concluir o acesso.' : 'Digite o código de 6 dígitos do seu aplicativo autenticador.' : !userFlow && mode === 'login' ? 'Área restrita a operadores autorizados.' : mode === 'forgot' && resetSentTo ? 'O link chega em alguns minutos e vale por 1 hora.' : mode === 'email-code' && codeEmail ? 'Digite o código de 6 dígitos para concluir o acesso.' : MODE_DESCRIPTION[mode]}</p>
@@ -317,7 +317,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const screen = <main className={cn(styles.customer, userFlow && styles.premiumRoot)} data-login-audience={audience}>
     {!userFlow && <AuthIdentity />}
     <div className={styles.content} id="main-content">
-      {!userFlow && <aside className={styles.story}><p className={styles.storyLabel}>ezway Ops / Controlled Access</p><h2 className={`${styles.adminHeading} mt-4`}>Ambiente administrativo restrito.</h2><p className={styles.storyDescription}>Acesso por papel, sessão revogável e autenticação em duas etapas obrigatória para operadores.</p></aside>}
+      {!userFlow && <aside className={styles.story}><p className={styles.storyLabel}>CrazyFlow Ops / Controlled Access</p><h2 className={`${styles.adminHeading} mt-4`}>Ambiente administrativo restrito.</h2><p className={styles.storyDescription}>Acesso por papel, sessão revogável e autenticação em duas etapas obrigatória para operadores.</p></aside>}
       {userFlow ? <section className={styles.panelWrap} aria-labelledby="login-title" data-reveal-state="visible"><ResizeTransition overflow="visible">{panel}</ResizeTransition></section> : <ScrollReveal as="section" preset="card" className={styles.panelWrap} aria-labelledby="login-title">{panel}</ScrollReveal>}
     </div>
     {!userFlow && <PageFooter />}

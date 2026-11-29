@@ -19,20 +19,20 @@ test('home entrega serviços e links no HTML, antes de qualquer interação', as
   expect(html).not.toContain('google-site-verification-code');
   expect(html).not.toMatch(/<dialog\b[^>]*class="waves-entry/);
   expect(html).not.toContain('<div inert=');
-  expect(html).toContain('<title>ezway | Sites, Landing Pages, Cardápios Digitais e Placas NFC</title>');
+  expect(html).toContain('<title>CrazyFlow | Sites, Landing Pages, Cardápios Digitais e Placas NFC</title>');
   expect(html).not.toMatch(/lovable/i);
-  expect(html).toContain('<meta name="application-name" content="ezway"');
-  expect(html).toContain('<meta property="og:site_name" content="ezway"');
+  expect(html).toContain('<meta name="application-name" content="CrazyFlow"');
+  expect(html).toContain('<meta property="og:site_name" content="CrazyFlow"');
   const entities = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(match => JSON.parse(match[1])['@graph']);
   const websites = entities.filter(item => item['@type'] === 'WebSite');
   expect(websites).toHaveLength(1);
-  expect(websites[0].name).toBe('ezway');
-  expect(websites[0].alternateName).toContain('ezway');
+  expect(websites[0].name).toBe('CrazyFlow');
+  expect(websites[0].alternateName).toContain('CrazyFlow');
   expect(websites[0].alternateName).not.toContain(new URL(websites[0].url).hostname);
   const organization = entities.find(item => item['@type'] === 'Organization');
-  expect(organization.name).toBe('ezway');
-  expect(organization.alternateName).toContain('ezway');
+  expect(organization.name).toBe('CrazyFlow');
+  expect(organization.alternateName).toContain('CrazyFlow');
   expect(new URL(organization.logo).pathname).toBe('/favicon.png');
 });
 
@@ -46,14 +46,14 @@ test('home e páginas comerciais são legíveis e navegáveis sem JavaScript', a
     await expect(page.locator('h1')).toContainText('Soluções com IA');
     await expect(page.locator('#hero h1')).toHaveCSS('opacity', '1');
     await expect(page.locator('#hero .hero-description')).toContainText('NFC e QR Code');
-    await expect(page.locator('footer')).toContainText('ezway');
-    await expect(page.locator('#faq summary').first()).toContainText('Quanto custa contratar a ezway?');
+    await expect(page.locator('footer')).toContainText('CrazyFlow');
+    await expect(page.locator('#faq summary').first()).toContainText('Quanto custa contratar a CrazyFlow?');
     await expect(page.locator('#faq details').first().locator('p')).toBeVisible();
     const brandQuestion = page.locator('#faq details').last();
-    await expect(brandQuestion.locator('summary')).toContainText('O que a ezway oferece?');
+    await expect(brandQuestion.locator('summary')).toContainText('O que a CrazyFlow oferece?');
     await brandQuestion.locator('summary').click();
     await expect(brandQuestion.locator('p')).toContainText('desenvolve sites, landing pages e cardápios digitais');
-    await expect(page.getByRole('heading', { name: 'Desenvolvimento ezway' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Desenvolvimento CrazyFlow' })).toBeVisible();
     expect(await page.locator('#services').evaluate(el => getComputedStyle(el).opacity)).toBe('1');
     await page.getByRole('link', { name: 'Criação de sites', exact: true }).click();
     await expect(page).toHaveURL(/\/criacao-de-sites$/);
@@ -82,8 +82,8 @@ test('páginas públicas têm canônicas próprias e metadados sociais', async (
       expect(canonicalUrl.pathname).toBe(path);
       expect(canonicalUrl.search).toBe('');
       await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonical!);
-      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'ezway');
-      await expect(page.locator('meta[name="application-name"]')).toHaveAttribute('content', 'ezway');
+      await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', 'CrazyFlow');
+      await expect(page.locator('meta[name="application-name"]')).toHaveAttribute('content', 'CrazyFlow');
       expect(await page.content()).not.toMatch(/lovable/i);
       await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', `${siteOrigin}/og`);
       titles.add(await page.title());
@@ -196,7 +196,7 @@ test('ghost mark is shared by headers and footer with pink way lettering', async
   const animated = page.locator('header[role="banner"] img[src="/logo-ghost.svg"]');
   await expect(animated).toHaveCSS('filter', /invert/);
   await expect(animated).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  const wordmark = page.locator('header[role="banner"] [data-wordmark="ez"]');
+  const wordmark = page.locator('header[role="banner"] [data-wordmark="crazy"]');
   const logo = await animated.boundingBox();
   const text = await wordmark.boundingBox();
   const way = await page.locator('header[role="banner"] [data-brand-way]').boundingBox();
@@ -253,13 +253,13 @@ test('apresentação pode ser revista e encerrada por Escape ou pelo botão de p
   await cookies.getByRole('button', { name: 'Recusar', exact: true }).click();
   await expect(cookies).toHaveCount(0);
   await page.getByRole('button', { name: 'Ver apresentação', exact: true }).click();
-  await expect(page.getByRole('dialog', { name: /Apresentação ezway/ })).toBeVisible();
+  await expect(page.getByRole('dialog', { name: /Apresentação crazyflow/ })).toBeVisible();
   await dismissPresentation(page);
-  await expect(page.getByRole('dialog', { name: /Apresentação ezway/ })).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: /Apresentação crazyflow/ })).toHaveCount(0);
   await expect(page.locator('#hero')).toBeFocused();
   await page.getByRole('button', { name: 'Ver apresentação', exact: true }).click();
   await dismissPresentation(page);
-  await expect(page.getByRole('dialog', { name: /Apresentação ezway/ })).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: /Apresentação crazyflow/ })).toHaveCount(0);
   await expect(page.locator('#hero')).toBeFocused();
 });
 

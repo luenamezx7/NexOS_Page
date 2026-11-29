@@ -11,8 +11,8 @@ async function aligned(page: Page, id: string) {
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('nexos-theme', 'dark');
-    localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('crazyflow-theme', 'dark');
+    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   });
 });
 
@@ -60,7 +60,7 @@ for (const width of [390, 1366]) {
     await page.locator('#fisico-digital a[href="#showcase"]').click();
     await aligned(page, 'showcase');
     await expect(page).toHaveURL(/#showcase$/);
-    await page.getByRole('link', { name: 'ezway, início', exact: true }).click();
+    await page.getByRole('link', { name: 'CrazyFlow, início', exact: true }).click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(2);
   });
 }
@@ -71,7 +71,7 @@ test('native service anchors and cross-page footer links use the same offsets', 
   await aligned(page, 'como-funciona');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Sobre Nós', exact: true }).click();
   await expect(page).toHaveURL(/\/#testimonials$/);
-  await expect(page.getByRole('dialog', { name: 'Apresentação ezway' })).toHaveCount(0);
+  await expect(page.getByRole('dialog', { name: 'Apresentação CrazyFlow' })).toHaveCount(0);
   await aligned(page, 'testimonials');
 });
 

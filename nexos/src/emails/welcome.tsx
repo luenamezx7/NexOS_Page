@@ -3,9 +3,9 @@ import { EmailAction, EmailHeading, EmailLayout, EmailText, emailStyles } from '
 
 interface WelcomeEmailProps { name: string; dashboardUrl: string }
 export function WelcomeEmail({ name, dashboardUrl }: WelcomeEmailProps) {
-  return <EmailLayout preheader="Boas-vindas à ezway! Sua conta foi criada com sucesso.">
+  return <EmailLayout preheader="Boas-vindas à CrazyFlow! Sua conta foi criada com sucesso.">
     <EmailHeading>Bem-vindo, {name}!</EmailHeading>
-    <EmailText>Sua conta na ezway foi criada com sucesso. Estamos animados em ter você por aqui.</EmailText>
+    <EmailText>Sua conta na CrazyFlow foi criada com sucesso. Estamos animados em ter você por aqui.</EmailText>
     <EmailText>Acesse seu painel para começar a construir soluções digitais que escalam.</EmailText>
     <EmailAction href={dashboardUrl}>Acessar Painel</EmailAction>
     <Section style={{ marginTop: '28px', paddingTop: '24px', borderTop: '1px solid #d5e2c7' }}>

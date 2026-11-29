@@ -1,4 +1,4 @@
-# NexOS / ezway
+# CrazyFlow / CrazyFlow
 
 Aplicação comercial com páginas de serviços, apresentação da placa NFC + QR Code,
 quiz de captação, conta de cliente e diagnóstico administrativo.
@@ -20,10 +20,10 @@ Preencha as variáveis necessárias em `.env.local`, sem versionar credenciais.
 
 ## Cursor, Orca e publicação
 
-Os dois editores usam a mesma pasta `nexos` do checkout principal e o mesmo
+Os dois editores usam a mesma pasta `crazyflow` do checkout principal e o mesmo
 local em **http://localhost:3000**. No computador atual, a pasta compartilhada é
 `/Users/henriqueemanuel/Desktop/projetos/PROJETO - TTR/NexOS/NexOS/nexos`.
-No Orca, selecione o workspace **NexOS · compartilhado Cursor + Orca**.
+No Orca, selecione o workspace **CrazyFlow · compartilhado Cursor + Orca**.
 As worktrees antigas ficam preservadas como histórico; não edite nelas o site principal.
 
 `npm run dev` encontra o checkout principal, independentemente da branch ativa,
@@ -35,11 +35,11 @@ Refatorações usam uma branch de trabalho nesse checkout compartilhado; produç
 continua acompanhando a `main`. O plano e o progresso do design estão em
 [documento mestre](docs/design/PLANO-MESTRE-REFATORACAO-DESIGN.md).
 
-Produção usa o projeto Vercel **nex-os2/nexos**, raiz **nexos/**, conectado ao
-GitHub **luenamezx7/NexOS_Page**, branch de produção **main**.
+Produção usa o projeto Vercel **nex-os2/crazyflow**, raiz **crazyflow/**, conectado ao
+GitHub **luenamezx7/CrazyFlow_Page**, branch de produção **main**.
 Salve as alterações em commit e envie a `main` ao GitHub para disparar o deploy.
 Não publique arquivos sem commit por CLI: isso cria uma versão que o Git não reproduz.
-O domínio **https://nexoslab.online** e o alias **https://nexos-nex-os2.vercel.app**
+O domínio **https://nexoslab.online** e o alias **https://crazyflow-nex-os2.vercel.app**
 devem apontar para o mesmo deploy READY. URLs de deploys antigos são imutáveis.
 Alterações locais aparecem nos dois editores imediatamente; produção acompanha
 o último commit publicado com sucesso, não cada arquivo ainda em edição.
@@ -101,7 +101,7 @@ scripts `test:auth:production*` acessam serviços reais e não fazem parte dos t
 
 As páginas exigem verificação Turnstile antes de entregar o conteúdo. A tela
 `/verificar` é independente da home; somente Siteverify válido emite a liberação
-assinada por 30 minutos. Configuração e testes: [entrada protegida](docs/nexos-lab/SITE-ENTRY.md).
+assinada por 30 minutos. Configuração e testes: [entrada protegida](docs/crazyflow/SITE-ENTRY.md).
 
 Requer runtime Node.js (Vercel ou servidor compatível); não é exportação estática
 para GitHub Pages. Execute `npm run build` e `npm run start` para servir produção.
@@ -129,13 +129,13 @@ Consulte `docs/motion-diagnostics.md` para os detalhes e a validação dessa pol
 A rolagem usa Lenis em desktops compatíveis e rolagem suave nativa nos demais.
 Resultados de emulação de CPU não substituem testes numa GPU integrada real.
 
-## Refinamento NexOS LAB
+## Refinamento CrazyFlow
 
-A home segue o briefing em `design-/rebrand-nexos/PROMPT-DOC/prompt-codex-nexos-lab.md`.
-Checklist, evidências, auditorias e pendências ficam em `docs/nexos-lab/`.
-Resultados da retomada e comandos de prévia: [validação local](docs/nexos-lab/VALIDATION.md).
-Estado atual e pendências: [retomada de 14/11](docs/nexos-lab/RETOMADA-2026-11-14.md).
+A home segue o briefing em `design-/rebrand-crazyflow/PROMPT-DOC/prompt-codex-crazyflow.md`.
+Checklist, evidências, auditorias e pendências ficam em `docs/crazyflow/`.
+Resultados da retomada e comandos de prévia: [validação local](docs/crazyflow/VALIDATION.md).
+Estado atual e pendências: [retomada de 14/11](docs/crazyflow/RETOMADA-2026-11-14.md).
 Cadastro público e OAuth foram desativados no código local; recuperação, sessão e MFA permanecem.
 Não publicar antes de revisar o inventário de acesso, provisionamento e rotação de credencial
-indicados em `docs/nexos-lab/ACCESS-MIGRATION.md` e `SECRET-ROTATION.md`.
+indicados em `docs/crazyflow/ACCESS-MIGRATION.md` e `SECRET-ROTATION.md`.
 A regra WAF está apenas proposta; não foi ativada em produção.

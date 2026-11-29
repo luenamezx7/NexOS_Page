@@ -15,7 +15,7 @@ for (const width of [390, 1440]) {
     });
     await page.goto('/');
     const dialog = page.locator('[data-presentation]');
-    const mascot = dialog.getByRole('img', { name: 'Mascote ezway' });
+    const mascot = dialog.getByRole('img', { name: 'Mascote CrazyFlow' });
     await expect(mascot).toBeVisible();
     const timing = await dialog.evaluate(el => {
       const css = getComputedStyle(el);
@@ -25,7 +25,7 @@ for (const width of [390, 1440]) {
       });
     });
     expect(timing).toEqual([5000, 700, 1100]);
-    const startedAt = await dialog.evaluate(el => window.__ezwayPresentations?.get(el as HTMLDialogElement)?.startedAt);
+    const startedAt = await dialog.evaluate(el => window.__crazyflowPresentations?.get(el as HTMLDialogElement)?.startedAt);
     const box = await mascot.boundingBox();
     expect(Math.abs(box!.x + box!.width / 2 - width / 2)).toBeLessThan(2);
     expect(Math.abs(box!.y + box!.height / 2 - 450)).toBeLessThan(2);
@@ -99,9 +99,9 @@ test('delayed hydration starts native-resolution Silk and glass before React wit
   await expect(dialog).toHaveCSS('background-image', 'none');
   const size = await dialog.locator('[data-silk-background]').evaluate(canvas => ({ width: (canvas as HTMLCanvasElement).width, viewport: innerWidth }));
   expect(size.width).toBeGreaterThanOrEqual(size.viewport - 10);
-  const start = await dialog.evaluate(el => window.__ezwayPresentations?.get(el as HTMLDialogElement)?.startedAt);
+  const start = await dialog.evaluate(el => window.__crazyflowPresentations?.get(el as HTMLDialogElement)?.startedAt);
   await expect(dialog).toHaveAttribute('data-phase', 'entering');
-  expect(await dialog.evaluate(el => window.__ezwayPresentations?.get(el as HTMLDialogElement)?.startedAt)).toBe(start);
+  expect(await dialog.evaluate(el => window.__crazyflowPresentations?.get(el as HTMLDialogElement)?.startedAt)).toBe(start);
   await page.screenshot({ path: '/tmp/mascot-first-frame.png' });
   await expect(dialog).toHaveCount(0, { timeout: 15000 });
   expect(errors).toEqual([]);
@@ -115,7 +115,7 @@ test('worker keeps drawing at Retina resolution while React main thread is delib
   await page.goto('/');
   const dialog=page.locator('[data-presentation]');
   const mode=await dialog.evaluate(el => {
-    const runtime=window.__ezwayPresentations?.get(el as HTMLDialogElement);
+    const runtime=window.__crazyflowPresentations?.get(el as HTMLDialogElement);
     Object.assign(window,{measuredOpening:runtime});
     return runtime?.mode;
   });

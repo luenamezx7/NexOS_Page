@@ -49,7 +49,7 @@ function isIPAddress(value: string): boolean {
 }
 
 const netClaim = (address: string) =>
-  createHmac('sha256', secret()).update(`ezway-site-entry-net-v1:${networkOf(address)}`).digest('base64url').slice(0, 22);
+  createHmac('sha256', secret()).update(`crazyflow-site-entry-net-v1:${networkOf(address)}`).digest('base64url').slice(0, 22);
 
 /**
  * The full-page entry challenge (/verificar) is opt-in. Visitors reach the
@@ -67,7 +67,7 @@ function secret() {
   return key;
 }
 const browserHash = (userAgent: string) => createHash('sha256').update(userAgent).digest('base64url');
-const signature = (payload: string) => createHmac('sha256', secret()).update(`ezway-site-entry-v1:${payload}`).digest();
+const signature = (payload: string) => createHmac('sha256', secret()).update(`crazyflow-site-entry-v1:${payload}`).digest();
 
 export function createEntryToken(purpose: Purpose, userAgent: string, now = Date.now(), address = 'shared') {
   const claims: Claims = { purpose, expires: Math.floor(now / 1000) + (purpose === 'challenge' ? CHALLENGE_TTL : ENTRY_TTL), nonce: randomBytes(24).toString('hex'), browser: browserHash(userAgent), net: netClaim(address) };
@@ -102,7 +102,7 @@ export function readEntryToken(token: string | undefined, purpose: Purpose, user
 export function entryCookies(requestUrl: string) {
   const secure = new URL(process.env.SITE_URL || process.env.NEXT_PUBLIC_SITE_URL || requestUrl).protocol === 'https:';
   const prefix = secure ? '__Host-' : '';
-  return { clearance: `${prefix}ezway-clearance`, challenge: `${prefix}ezway-entry`, secure };
+  return { clearance: `${prefix}crazyflow-clearance`, challenge: `${prefix}crazyflow-entry`, secure };
 }
 
 /** Page requests are protected independently of Accept, RSC and prefetch headers. */

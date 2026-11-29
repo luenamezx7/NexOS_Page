@@ -1,4 +1,4 @@
-# Refinamento do header ezway — 22/11/2026
+# Refinamento do header CrazyFlow — 22/11/2026
 
 Escopo: corrigir a navegação existente, preservando logotipo, rosa da marca, tipografia, cantos arredondados, vidro escuro e destinos. As alterações preexistentes no worktree foram preservadas. Por instrução explícita do usuário, a publicação final cobre a versão local completa, inclusive as alterações preexistentes fora do header. Os commits desta tarefa permanecem limitados ao refinamento do header e à sua validação. O resultado da publicação é registrado ao fim deste relatório.
 
@@ -80,9 +80,9 @@ Os testes de navegação simulam uma sessão anônima no endpoint de sessão. O 
 
 ## Publicação final
 
-- Projeto: `nex-os2/nexos`; status **READY**.
+- Projeto: `nex-os2/crazyflow`; status **READY**.
 - Deployment: `dpl_Fu3U6BZiQPvXBQCK6JKetU8ijx4S`.
-- URL: https://nexos-513x0xq8g-nex-os2.vercel.app
+- URL: https://crazyflow-513x0xq8g-nex-os2.vercel.app
 - Domínio: https://nexoslab.online (também `www.nexoslab.online`).
 - Escopo: **versão local completa**, por instrução explícita do usuário; inclui alterações preexistentes de home, entrada e autenticação, além do header.
 - Build remoto aprovado, aproximadamente 50 segundos.

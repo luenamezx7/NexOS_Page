@@ -1,4 +1,4 @@
--- NexOS — Better Auth: identidade, sessões e 2FA
+-- CrazyFlow — Better Auth: identidade, sessões e 2FA
 -- Versão: 1.0
 -- Data: 2026-09-30
 --

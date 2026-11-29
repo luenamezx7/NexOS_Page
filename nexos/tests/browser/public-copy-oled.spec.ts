@@ -4,7 +4,7 @@ for (const locale of ['pt', 'en', 'es']) {
   test(`public copy, OLED panels and continuous NFC chapter in ${locale}`, async ({ page }) => {
     await page.addInitScript(language => {
       localStorage.setItem('easyway-language', language);
-      localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
     }, locale);
     await page.goto('/');
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });

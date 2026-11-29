@@ -28,13 +28,13 @@ export function PlateFan() {
           transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 160, damping: 22, delay: i * 0.05 }}>
            <input type="radio" aria-label={t(study.title)} name="plate-study" value={study.id} checked={selected === study.id} onChange={() => setSelected(study.id)} />
           <span className={styles.studyCode}>{study.code}<Nfc size={18} aria-hidden="true" /></span>
-           <strong>EZWAY<span>{t('SUA MARCA AQUI')}</span></strong>
+           <strong>CrazyFlow<span>{t('SUA MARCA AQUI')}</span></strong>
           <QrCode className={styles.studyQr} size={52} strokeWidth={1} aria-hidden="true" />
            <span className={styles.studyName}>{t(study.title)}</span>
         </motion.label>)}
       </FieldGroup></FieldSet>
     </div>
     <div className={styles.stageFoot}><span><span className={styles.stageDot} /> {t('Estudos de identidade')}</span><span>NFC + QR</span></div>
-    <p className={styles.studyDisclaimer} aria-live="polite">{t(STUDIES.find(s => s.id === selected)?.title || '')}: {t('A personalização é combinada com a ezway.')}</p>
+    <p className={styles.studyDisclaimer} aria-live="polite">{t(STUDIES.find(s => s.id === selected)?.title || '')}: {t('A personalização é combinada com a CrazyFlow.')}</p>
   </div>;
 }

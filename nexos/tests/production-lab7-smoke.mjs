@@ -12,7 +12,7 @@ test('LAB 7 production: published palette, centered hero, guest account, mobile 
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
-      localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       window.__lab7Vitals = { lcp: null, cls: 0 };
       new PerformanceObserver(list => { window.__lab7Vitals.lcp = list.getEntries().at(-1)?.startTime ?? null; }).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__lab7Vitals.cls += entry.value; }).observe({ type: 'layout-shift', buffered: true });
@@ -41,14 +41,14 @@ test('LAB 7 production: published palette, centered hero, guest account, mobile 
     await page.setViewportSize({ width: 375, height: 844 });
     await page.screenshot({ path: 'test-results/lab7-production-mobile.png' });
     await page.getByRole('button', { name: 'Abrir menu' }).click();
-    const menu = page.getByRole('dialog', { name: 'Explore a ezway' });
+    const menu = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
     await expect(menu.getByRole('link', { name: 'Minha conta', exact: true })).toBeVisible();
     await menu.getByRole('link', { name: 'EasyChat', exact: true }).click();
     await expect(menu).not.toBeVisible();
     await expect(page).toHaveURL(/#easychat$/);
     await expect(page.locator('#easychat')).toContainText('Nome provisório. Interface conceitual.');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.getByRole('link', { name: 'ezway, início' }).click();
+    await page.getByRole('link', { name: 'CrazyFlow, início' }).click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
     await page.screenshot({ path: 'test-results/lab7-production-desktop.png' });
     assert.deepEqual(errors, []);

@@ -3,7 +3,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { config } from '@/config';
-import toqueEzway from '../../../public/media/toque-ezway.jpg';
+import toqueCrazyflow from '../../../public/media/toque-crazyflow.jpg';
 import styles from './Sections.module.css';
 import { ScrollReveal } from '../ScrollReveal';
 import { useLocale } from '@/lib/locale';
@@ -23,7 +23,7 @@ export function CTAFinal() {
       </div>
       <div className={styles.ctaVisual} data-cta-visual>
         <div className={styles.ctaImageMotion}>
-          <Image src={toqueEzway} alt={t('Duas mãos se aproximando com a marca ezway ao centro')} fill sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1280px) 45vw, 540px" quality={90} className={styles.ctaBrandImage} loading="lazy" />
+          <Image src={toqueCrazyflow} alt={t('Duas mãos se aproximando com a marca CrazyFlow ao centro')} fill sizes="(max-width: 767px) calc(100vw - 48px), (max-width: 1280px) 45vw, 540px" quality={90} className={styles.ctaBrandImage} loading="lazy" />
         </div>
       </div>
         <div className={styles.ctaBottom}><ScrollReveal as="p">{t('Conte o que precisa organizar na sua rotina. Vamos conversar sobre gestão, atendimento e presença digital para o seu negócio.')}</ScrollReveal><ScrollReveal className={styles.ctaActions} delay={.1}>

@@ -1,4 +1,4 @@
-# Prompt para Cursor + Codex | Refinamento da home EZway / NexOS LAB
+# Prompt para Cursor + Codex | Refinamento da home CrazyFlow / CrazyFlow
 
 > Atualização de 14/11/2026: ver [estado atual](RETOMADA-2026-11-14.md).
 > Este briefing preserva requisitos e evidências históricos. A política posterior
@@ -15,9 +15,9 @@ Implemente, revise e teste por etapas. Trabalhe localmente e, quando houver ambi
 
 | Referência | Aplicação no projeto |
 | --- | --- |
-| [Prévia privada NexOS LAB](https://nexos-lab-preview.bestdove3.chatgpt.site) | Organização da página, hero em duas colunas, alternância de superfícies, respiro e posição dos CTAs. Se pedir login, siga os critérios visuais deste documento. |
-| [PróLINK](https://prolink.rafaeltakehara.pro/) | Inspiração de ritmo editorial, contraste, espaço entre blocos e protagonismo dos mockups. Use o conteúdo e a identidade da EZway. |
-| `WhatsApp Image 2026-11-12 at 18.30.28.jpeg` | Na região marcada, a imagem permanece nítida na parte superior e se dissolve progressivamente no fundo claro na base. Um pequeno bloco informativo fica sobre a área ainda legível e a frase seguinte tem espaço próprio na superfície clara. Reproduza a lógica de posicionamento e contraste com os textos e imagens da EZway. |
+| [Prévia privada CrazyFlow](https://crazyflow-preview.bestdove3.chatgpt.site) | Organização da página, hero em duas colunas, alternância de superfícies, respiro e posição dos CTAs. Se pedir login, siga os critérios visuais deste documento. |
+| [PróLINK](https://prolink.rafaeltakehara.pro/) | Inspiração de ritmo editorial, contraste, espaço entre blocos e protagonismo dos mockups. Use o conteúdo e a identidade da CrazyFlow. |
+| `WhatsApp Image 2026-11-12 at 18.30.28.jpeg` | Na região marcada, a imagem permanece nítida na parte superior e se dissolve progressivamente no fundo claro na base. Um pequeno bloco informativo fica sobre a área ainda legível e a frase seguinte tem espaço próprio na superfície clara. Reproduza a lógica de posicionamento e contraste com os textos e imagens da CrazyFlow. |
 | `Texto colado.txt` | Componente **TiltedGridHero**, com faixa curva, movimento horizontal e fade lateral. Use na seção **Um caminho para cada necessidade.** O código está no apêndice A. |
 | `Texto colado (2)(1).txt` | Componente **GradualBlur**, da React Bits, para desfoque progressivo nas bordas. O código e o CSS estão no apêndice B. |
 
@@ -31,7 +31,7 @@ Implemente, revise e teste por etapas. Trabalhe localmente e, quando houver ambi
 
 ## 1. Refinar a estrutura visual e o hero
 
-- [x] Use o **rosa-choque atual** da EZway. Identifique no projeto o token ou valor utilizado pela marca e reaproveite-o em CTAs, destaques e estados ativos. Ajuste o contraste de texto pequeno sobre branco quando necessário. Distribua blocos pretos e brancos com largura de leitura consistente e bom espaçamento. Use o rosa como destaque.
+- [x] Use o **rosa-choque atual** da CrazyFlow. Identifique no projeto o token ou valor utilizado pela marca e reaproveite-o em CTAs, destaques e estados ativos. Ajuste o contraste de texto pequeno sobre branco quando necessário. Distribua blocos pretos e brancos com largura de leitura consistente e bom espaçamento. Use o rosa como destaque.
 - [x] Mantenha o **header arredondado e o glassmorphism leve**. Preserve seus estados, o menu mobile e a navegação. Garanta que o header fixo ou sticky respeite as âncoras, o foco e a área segura do celular. Reduza o custo do backdrop se a medição apontar gargalo.
 - [x] Use **algumas seções como cards**, por exemplo a seção de soluções ou o showcase de mockups. Escolha as que se beneficiam de um enquadramento visual. Deixe áreas de leitura e transição respirarem em largura integral. Use raios coerentes com o header e o card do hero.
 - [x] Preserve os textos de ligação já existentes entre as seções. Posicione-os perto da passagem a que pertencem, com espaço suficiente para leitura. Aplique fade na entrada conforme a etapa 4. Para a referência da foto, use uma máscara ou um gradiente sobre a própria imagem ou composição, com a última cor igual ao fundo local. Deixe títulos, texto de apoio e botões em uma camada legível.
@@ -44,7 +44,7 @@ Implemente, revise e teste por etapas. Trabalhe localmente e, quando houver ambi
 ### Um caminho para cada necessidade.
 
 - [x] Use o **TiltedGridHero** do apêndice A como base do carrossel dessa seção. A faixa deve se curvar nas extremidades, ficar mais frontal ao centro e desaparecer gradualmente nas laterais. Mantenha o título, os textos e os links da seção acessíveis fora da camada decorativa.
-- [x] Alimente o componente com os assets reais da EZway. Siga os aliases, a estrutura de componentes e a utilidade de classes do projeto. Use o stack existente para a integração. Preserve a experiência mesmo com poucos assets e mantenha uma apresentação útil quando o movimento estiver reduzido.
+- [x] Alimente o componente com os assets reais da CrazyFlow. Siga os aliases, a estrutura de componentes e a utilidade de classes do projeto. Use o stack existente para a integração. Preserve a experiência mesmo com poucos assets e mantenha uma apresentação útil quando o movimento estiver reduzido.
 - [x] Reserve espaço para a faixa antes da medição e dimensione as imagens. Carregue a seção e os assets quando fizer sentido para a posição na página. Revise o preload de todas as imagens do exemplo e o custo de multiplicar as 16 fatias por peça. Meça e reduza fatias, peças simultâneas ou profundidade no mobile conforme necessário. Mantenha o fade lateral também em uma variante mais leve.
 - [x] Pause a animação quando a seção sair da tela ou a aba ficar em segundo plano. Ofereça pausa e retomada se houver movimento contínuo. Preserve o scroll vertical em telas de toque. Se as imagens forem essenciais à navegação, mantenha controles e nomes acessíveis fora da banda decorativa.
 
@@ -107,7 +107,7 @@ Implemente, revise e teste por etapas. Trabalhe localmente e, quando houver ambi
 
 ### Estado após primeira validação
 
-- Prévia privada exige login. PróLINK foi inspecionado; fontes, conteúdo e assets EZway preservados.
+- Prévia privada exige login. PróLINK foi inspecionado; fontes, conteúdo e assets CrazyFlow preservados.
 - A foto de referência e os dois arquivos .txt não foram encontrados no repositório. Os apêndices foram usados como fonte; a foto foi aplicada conforme a descrição textual, usando a imagem imobiliária existente.
 - Catálogo confirmado: nfccardapio.svg, nfcinsta.svg, nfcwpp.svg e nfcgoogle.svg, todos em public/nfcs e no diretório de design.
 - Screenshots hero-320/390/768/1280/1440.png: quatro placas e nenhum overflow horizontal. O fundo manteve 29,6 FPS em emulação com CPU 6× mais lenta.

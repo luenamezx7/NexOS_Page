@@ -13,12 +13,12 @@ export const PLATE_USES = [
   {
     id: 'whatsapp', name: 'WhatsApp', caption: 'Uma conversa mais perto.',
     description: 'Abra uma conversa com seu negócio para tirar dúvidas, fazer pedidos ou agendar.',
-    demoUrl: 'https://wa.me/5564993289250?text=Ola%21%20Conheci%20a%20ezway%20pela%20placa%20e%20gostaria%20de%20saber%20mais.',
+    demoUrl: 'https://wa.me/5564993289250?text=Ola%21%20Conheci%20a%20crazyflow%20pela%20placa%20e%20gostaria%20de%20saber%20mais.',
   },
   {
     id: 'google', name: 'Google', caption: 'Seu negócio fácil de encontrar.',
     description: 'Direcione para seu Perfil da Empresa no Google, onde o cliente pode consultar localização, horários e avaliações.',
-    demoUrl: 'https://www.google.com/maps/search/?api=1&query=ezway',
+    demoUrl: 'https://www.google.com/maps/search/?api=1&query=CrazyFlow',
   },
 ] as const;
 

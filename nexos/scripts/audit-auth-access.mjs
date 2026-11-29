@@ -13,7 +13,7 @@ try {
     count(*) FILTER (WHERE NOT u."emailVerified")::int AS needs_identity_review
     FROM public."user" u`);
   const report = { checkedAt: new Date().toISOString(), counts: result.rows[0], action: 'Preserve users and account links; use verified mailbox recovery, manually review unverified identities before production cutover.' };
-  if (process.argv.includes('--save')) await writeFile('docs/nexos-lab/access-inventory.json', JSON.stringify(report, null, 2) + '\n');
+  if (process.argv.includes('--save')) await writeFile('docs/crazyflow/access-inventory.json', JSON.stringify(report, null, 2) + '\n');
   console.log(JSON.stringify(report));
 } catch (error) { console.error('Access inventory unavailable:', error.code ?? error.name); process.exitCode = 1; }
 finally { await pool.end(); }

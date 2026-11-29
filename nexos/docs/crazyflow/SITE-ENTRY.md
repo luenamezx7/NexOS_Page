@@ -38,7 +38,7 @@ avaliação. Isso não representa uma garantia de que nenhum bot consiga aprova�
 - `SITE_ENTRY_ENFORCED=false` é reservado para testes/prévias locais ou reversão
   administrativa explícita. Não usar para contornar falhas do serviço em produção.
 
-O cookie é da aplicação (`__Host-ezway-clearance`), não `cf_clearance`. WAF e
+O cookie é da aplicação (`__Host-crazyflow-clearance`), não `cf_clearance`. WAF e
 proteção da origem Cloudflare continuam sendo uma etapa de infraestrutura
 independente em `CLOUDFLARE.md`; esta entrega não altera regras da zona.
 
@@ -46,7 +46,7 @@ independente em `CLOUDFLARE.md`; esta entrega não altera regras da zona.
 
 - `npm run test:entry`: 7/7 cenários de segurança do servidor passaram.
 - `PLAYWRIGHT_CHANNEL=chrome npm run test:entry:browser`: 4/4 passaram.
-- `PLAYWRIGHT_BROWSERS_PATH=/tmp/nexos-playwright npm run test:entry:browser -- --browser=webkit`:
+- `PLAYWRIGHT_BROWSERS_PATH=/tmp/crazyflow-playwright npm run test:entry:browser -- --browser=webkit`:
   4/4 passaram. Inclui documento sem home/mídia, destino preservado, liberação válida,
   cookie falso, recusa do servidor, HTTP e RSC. Cloudflare é simulada apenas nos
   testes; a versão de produção usa exclusivamente o serviço real.
@@ -54,9 +54,9 @@ independente em `CLOUDFLARE.md`; esta entrega não altera regras da zona.
 
 ## Produção confirmada
 
-Publicado em 14/11/2026 no projeto `nex-os2/nexos`, com
+Publicado em 14/11/2026 no projeto `nex-os2/crazyflow`, com
 `SITE_ENTRY_ENFORCED=true` explícito. Deployment `dpl_3TE57YakHUsTfPoosv4f8NtebkgY`,
-estado `READY`, versão `https://nexos-mvassnxum-nex-os2.vercel.app`, domínio
+estado `READY`, versão `https://crazyflow-mvassnxum-nex-os2.vercel.app`, domínio
 `https://nexoslab.online`.
 
 Após publicar, a requisição limpa ao domínio retornou HTTP 303 com

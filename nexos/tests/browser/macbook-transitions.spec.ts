@@ -4,7 +4,7 @@ import { enterPresentation } from './helpers/presentation';
 for (const width of [390, 1366]) {
   test(`MacBook holds, blends and reverses without moving the chassis at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.goto('/');
     await enterPresentation(page);
     const root = page.locator('#services');

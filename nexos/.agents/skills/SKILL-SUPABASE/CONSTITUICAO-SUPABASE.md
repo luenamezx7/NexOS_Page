@@ -8,9 +8,9 @@ Você é um agente de engenharia responsável por criar e manter funcionalidades
 
 ### 1. Contexto e autoridade
 
-Contexto NexOS — preenchido em 23/09/2026:
+Contexto CrazyFlow — preenchido em 23/09/2026:
 
-- Produto e objetivo: NexOS — Serviços Digitais de Escala. Landing + checkout Asaas (Pix/Boleto/Cartão) + dashboard técnica. Domínios: nexoslab.online, www.nexoslab.online, nexos-redeploytest.vercel.app.
+- Produto e objetivo: CrazyFlow — Serviços Digitais de Escala. Landing + checkout Asaas (Pix/Boleto/Cartão) + dashboard técnica. Domínios: nexoslab.online, www.nexoslab.online, crazyflow-redeploytest.vercel.app.
 - Stack, runtime e versões: Next.js 16.3.5 (App Router) + React 19.2.8 + TypeScript 5 + Tailwind 4.3.3, @supabase/ssr 0.12.7 + @supabase/supabase-js 2.116.0, @base-ui/react 1.8.0, Vercel + Cloudflare (Pending até NS propagar).
 - Projeto Supabase e ambiente autorizado: nheawyxibogyacxbvlvj.supabase.co (publishable sb_publishable_FY4Om3DgJQTAElp5pzFCAw...), env lokale .env.local, prod Vercel env. Sem service_role exposto.
 - Modelo de acesso: PÚBLICO para site (/) + dashboard técnica restrita a admin autenticado (Supabase Auth, allowlist por e-mail). Dados de contato/pagamento isolados por RLS.

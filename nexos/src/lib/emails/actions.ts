@@ -41,7 +41,7 @@ export async function sendWelcomeEmail(
     const { data, error } = await getResend().emails.send({
       from: FROM_EMAIL,
       to: [email],
-      subject: 'Boas-vindas à ezway! 🚀',
+      subject: 'Boas-vindas à CrazyFlow! 🚀',
       react: WelcomeEmail({
         name,
         dashboardUrl: getDashboardUrl(userType),

@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { usePrefersReducedMotion as useReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import Image from 'next/image';
 
-const ROBOT_IMAGES = ['/nexosrobot-1.svg', '/nexosrobot-2.svg', '/nexosrobot-3.svg'] as const;
+const ROBOT_IMAGES = ['/crazyflowrobot-1.svg', '/crazyflowrobot-2.svg', '/crazyflowrobot-3.svg'] as const;
 
 const FLUID_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 

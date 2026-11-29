@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const consent = () => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+const consent = () => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
 async function openHome(page: import('@playwright/test').Page) {
   await page.goto('/');
   await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });

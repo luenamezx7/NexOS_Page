@@ -48,7 +48,7 @@ test('return destinations cannot redirect externally or recurse through the chal
 
 test('fresh visits, RSC/prefetch, forged cookies and private routes cannot receive page content', async () => {
   for (const path of ['/', '/placa-nfc?from=one', '/portal/acesso', '/conta']) {
-    for (const headers of [{}, { RSC: '1', 'Next-Router-Prefetch': '1', Accept: 'text/x-component' }, { Cookie: '__Host-ezway-clearance=forged' }]) {
+    for (const headers of [{}, { RSC: '1', 'Next-Router-Prefetch': '1', Accept: 'text/x-component' }, { Cookie: '__Host-crazyflow-clearance=forged' }]) {
       const response = await proxy(request(path, { headers }));
       assert.equal(response.status, 303, path);
       assert.equal(new URL(response.headers.get('location')).pathname, '/verificar');
@@ -57,9 +57,9 @@ test('fresh visits, RSC/prefetch, forged cookies and private routes cannot recei
     }
   }
   const { token } = createEntryToken('clearance', userAgent);
-  const response = await proxy(request('/', { headers: { Cookie: `__Host-ezway-clearance=${token}` } }));
+  const response = await proxy(request('/', { headers: { Cookie: `__Host-crazyflow-clearance=${token}` } }));
   assert.equal(response.headers.get('x-middleware-next'), '1');
-  const session = await proxy(request('/conta', { headers: { Cookie: `__Host-ezway-clearance=${token}` } }));
+  const session = await proxy(request('/conta', { headers: { Cookie: `__Host-crazyflow-clearance=${token}` } }));
   assert.equal(new URL(session.headers.get('location')).pathname, '/portal/acesso');
 });
 
@@ -105,7 +105,7 @@ test('only verified hostname, action and browser challenge can mint clearance; f
   const response = await POST(post('cloudflare-test-token', challenge.token));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { redirectTo: '/placa-nfc?from=entry' });
-  const cookie = response.cookies.get('__Host-ezway-clearance');
+  const cookie = response.cookies.get('__Host-crazyflow-clearance');
   assert.ok(readEntryToken(cookie.value, 'clearance', userAgent));
   assert.match(response.headers.get('set-cookie'), /HttpOnly/i);
   assert.match(response.headers.get('set-cookie'), /SameSite=lax/i);
@@ -140,7 +140,7 @@ test('o origin direto e recusado, mas preview (outro host) continua permitido', 
   assert.equal(new URL(direct.headers.get('location') ?? 'http://x/').pathname, '/');
 
   // preview: host diferente do canônico -> permitido mesmo sem cf-ray
-  const preview = await proxy(new NextRequest('https://nexos-git-branch.vercel.app/', {
+  const preview = await proxy(new NextRequest('https://crazyflow-git-branch.vercel.app/', {
     headers: { 'user-agent': userAgent },
   }));
   assert.equal(preview.status, 303, 'preview deve cair no gate, e nao em 403 de origin');

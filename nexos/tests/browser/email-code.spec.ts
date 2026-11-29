@@ -10,7 +10,7 @@ async function openChallenge(page: Page) {
 const cell = (page: Page, index: number) => page.getByRole('textbox', { name: `Código de verificação, dígito ${index} de 6`, exact: true });
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.route('**/api/security/config', route => route.fulfill({ json: { required: false, configured: false, siteKey: '' } }));
   await page.route('**/api/auth/email-otp/send-verification-otp', route => route.fulfill({ json: { success: true } }));
 });

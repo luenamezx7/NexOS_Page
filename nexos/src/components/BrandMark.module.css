@@ -1,8 +1,14 @@
 .mark { display: inline-flex; align-items: center; color: var(--color-ink); white-space: nowrap; }
 .lockup { display: inline-flex; align-items: center; gap: 0; white-space: nowrap; line-height: 1; }
-.wordmark, .way { display: block; font-family: 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; font-size: 34px; line-height: 1; font-synthesis: none; letter-spacing: -.045em; font-weight: 700; }
+.wordmark, .way { display: block; font-family: 'Satoshi', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif; font-size: 34px; line-height: 1; font-synthesis: none; letter-spacing: -.055em; font-weight: 900; }
 .wordmark { color: var(--color-ink); }
-.way { color: var(--brand-wordmark-accent); }
+.way { position: relative; color: var(--brand-wordmark-accent); transform: skewX(-9deg); transform-origin: 0 100%; margin-left: .03em; }
+.swoosh { position: absolute; left: .02em; right: -.04em; bottom: -.2em; width: calc(100% + .02em); height: .24em; overflow: visible; fill: none; stroke: currentColor; stroke-width: 2.6px; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; animation: swoosh-draw 900ms cubic-bezier(.22, 1, .36, 1) 500ms both; }
+.way::after { content: ''; position: absolute; right: -.1em; bottom: -.27em; width: .13em; height: .13em; border-radius: 50%; background: currentColor; animation: swoosh-dot 400ms ease-out 1250ms both; }
+.mark:hover .swoosh { animation: swoosh-draw 700ms cubic-bezier(.22, 1, .36, 1) both; }
+@keyframes swoosh-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes swoosh-dot { from { opacity: 0; scale: 0; } to { opacity: 1; scale: 1; } }
+@media (prefers-reduced-motion: reduce) { .swoosh, .way::after { animation: none; } }
 .registered { position: static; display: block; align-self: center; margin: 0 0 0 3px; color: var(--brand-wordmark-accent); font: 400 11px/1 Arial, Helvetica, sans-serif; letter-spacing: 0; }
 .mascot { display: block; width: 36px; height: 36px; flex-shrink: 0; object-fit: contain; margin-right: 7px; background: transparent; transition: scale 180ms ease; }
 :global(.dark) .mascot { filter: invert(1); }
@@ -12,4 +18,4 @@
 @media (max-width: 359px) { .wordmark, .way { font-size: 20px; } .mascot { width: 22px; height: 22px; margin-right: 4px; } }
 @media (max-width: 767px) { .registered { font-size: 10px; } }
 @media (max-width: 359px) { .registered { font-size: 9px; } }
-@media (forced-colors: active) { .way { color: CanvasText; } }
+@media (forced-colors: active) { .way { color: CanvasText; } .swoosh { stroke: CanvasText; } .way::after { background: CanvasText; } }

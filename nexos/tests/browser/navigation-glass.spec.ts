@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
 });
 
 test('desktop controls and portalled menus share glass while language selection works', async ({ page }) => {
@@ -31,7 +31,7 @@ for (const width of [320, 390, 768]) {
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });
     const trigger = page.getByRole('button', { name: 'Abrir menu', exact: true });
     await trigger.click();
-    const dialog = page.getByRole('dialog', { name: 'Explore a ezway' });
+    const dialog = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
     await expect(dialog).toBeVisible();
     const panel = dialog.locator('[data-navigation-glass="panel"]');
     expect(await panel.evaluate(el => { const r = el.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight; })).toBe(true);

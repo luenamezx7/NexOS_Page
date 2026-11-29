@@ -10,8 +10,8 @@ export interface NotificationPayload {
   detail: string;
 }
 const HEADINGS: Record<NotificationPayload['kind'], string> = {
-  welcome: 'Boas-vindas à ezway', login: 'Novo acesso à sua conta ezway',
-  security: 'Alerta de segurança da ezway', notice: 'Notificação da ezway',
+  welcome: 'Boas-vindas à CrazyFlow', login: 'Novo acesso à sua conta CrazyFlow',
+  security: 'Alerta de segurança da CrazyFlow', notice: 'Notificação da CrazyFlow',
 };
 
 export async function enqueueNotification(userId: string, eventKey: string, payload: NotificationPayload): Promise<void> {

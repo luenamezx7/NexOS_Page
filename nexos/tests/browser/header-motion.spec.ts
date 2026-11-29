@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('nexos-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.route('**/api/auth/get-session**', route => route.fulfill({ json: {
     session: { id: 'ui-session', userId: 'ui-user', expiresAt: new Date(Date.now() + 3600000).toISOString() },
     user: { id: 'ui-user', name: 'Visitante de teste', email: 'ui@example.com', emailVerified: true },

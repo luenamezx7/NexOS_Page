@@ -37,10 +37,10 @@ const run = randomUUID();
 const origin = 'http://localhost:3212';
 const password = `${randomUUID()}-Aa9!`;
 const newPassword = `${randomUUID()}-Zz8?`;
-const takenEmail = `nexos-signup-taken-${run}@example.com`;
-const pendingEmail = `nexos-signup-pending-${run}@example.com`;
-const unusedEmail = `nexos-signup-unused-${run}@example.com`;
-const recoverEmail = `nexos-recovery-${run}@example.com`;
+const takenEmail = `crazyflow-signup-taken-${run}@example.com`;
+const pendingEmail = `crazyflow-signup-pending-${run}@example.com`;
+const unusedEmail = `crazyflow-signup-unused-${run}@example.com`;
+const recoverEmail = `crazyflow-recovery-${run}@example.com`;
 const fixtures = [];
 let server;
 

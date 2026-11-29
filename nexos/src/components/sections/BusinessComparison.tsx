@@ -23,10 +23,10 @@ export function BusinessComparison() {
   const onScreen = useInView(root);
   return <section ref={root} id="comparacao" data-comparison-ready={visible} data-onscreen={onScreen || undefined} className={styles.section} aria-labelledby="comparison-title">
     <div className={styles.container}>
-      <header className={styles.header}><h2 id="comparison-title" data-heading-static>{t('Seu negócio,')}<br />{t('sem e com a EZWAY.')}</h2><p>{t('Da operação à presença digital. Veja o que cada solução pode organizar no seu negócio.')}</p></header>
+      <header className={styles.header}><h2 id="comparison-title" data-heading-static>{t('Seu negócio,')}<br />{t('sem e com a CrazyFlow.')}</h2><p>{t('Da operação à presença digital. Veja o que cada solução pode organizar no seu negócio.')}</p></header>
       <div className={styles.versus}>
         <div className={styles.without} aria-labelledby="comparison-without">
-          <p className={styles.sideLabel} id="comparison-without"><X size={16} aria-hidden="true" />{t('Sem EZWAY')}</p>
+          <p className={styles.sideLabel} id="comparison-without"><X size={16} aria-hidden="true" />{t('Sem CrazyFlow')}</p>
           <p className={styles.sideHint}>{t('Mais tarefas manuais')}</p>
           <ul className={styles.withoutList}>{comparisons.map(({ id, category, before }) => <li key={id}>
             <small>{t(category)}</small>
@@ -39,7 +39,7 @@ export function BusinessComparison() {
 
         <div className={styles.withSide}>
           <div className={styles.withCard} data-comparison-result aria-labelledby="comparison-with">
-            <p className={styles.sideLabel} id="comparison-with"><Sparkles size={16} aria-hidden="true" />{t('Com EZWAY')}</p>
+            <p className={styles.sideLabel} id="comparison-with"><Sparkles size={16} aria-hidden="true" />{t('Com CrazyFlow')}</p>
             <p className={styles.sideHint}>{t('Caminhos mais simples')}</p>
             <ul className={styles.withList}>{comparisons.map(({ id, after, detail, icon: Icon }, index) => <li key={id} style={{ '--pair-delay': `${index * 120}ms` } as React.CSSProperties}>
               <span className={styles.withIcon} data-tone={index}><Icon size={20} aria-hidden="true" /></span>
