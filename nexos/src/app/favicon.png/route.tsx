@@ -1,7 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
-import { frameMascotSvg } from '@/lib/mascot-svg';
 import { SITE_PALETTE } from '@/lib/brand-palette';
 
 export const dynamic = 'force-static';
@@ -9,8 +8,8 @@ export const dynamic = 'force-static';
 export async function GET() {
   // Rasterize the ghost in the pink/charcoal palette for a square favicon.
   // Google Search needs a square raster favicon at a stable, crawlable URL.
-  const svg = frameMascotSvg(await readFile(join(process.cwd(), 'design-', 'rebrand-crazyflow', 'crazyflowghostblack1animated.svg'), 'utf8'))
-    .replace(/fill="(#000|#fff)"/g, (_, color: string) => `fill="${color === '#000' ? SITE_PALETTE.cta : SITE_PALETTE.surface}"`);
+  const svg = (await readFile(join(process.cwd(), 'public', 'mascote', 'parado-clara.svg'), 'utf8'))
+    .replace('fill="#0B0B0C"', `fill="${SITE_PALETTE.cta}"`);
 
   return new ImageResponse(
     (

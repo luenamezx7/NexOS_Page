@@ -1,11 +1,11 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { frameMascotSvg } from '@/lib/mascot-svg';
 
 export const dynamic = 'force-static';
 
+/** Stable URL for the brand mark (header-less uses, crawlers, old links): the blinking mascot, dark body. */
 export async function GET() {
-  const svg = frameMascotSvg(await readFile(join(process.cwd(), 'design-', 'rebrand-crazyflow', 'crazyflowghostblack1animated.svg'), 'utf8'));
+  const svg = await readFile(join(process.cwd(), 'public', 'mascote', 'piscando-clara.svg'), 'utf8');
   return new Response(svg, {
     headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
   });
