@@ -331,3 +331,15 @@
 
 /* The delivery switch names what it changes. */
 .processLegend { display: block; margin: 0 auto 10px; color: var(--landing-muted); font: 500 13px/1.4 var(--font-sans); text-align: center; }
+
+/* "De ponta a ponta. Com você.": lime replaces the brand pink for every accent
+   in this chapter (switch, active step, progress line, highlights). */
+.processSection {
+  --palette-action: var(--brand-lime);
+  --palette-ink: var(--brand-lime-ink);
+  --detail-accent: var(--brand-lime);
+  --detail-ink: var(--brand-lime-ink);
+  --detail-text: var(--brand-lime);
+  --landing-accent: var(--brand-lime);
+  --display-rose: var(--brand-lime);
+}
