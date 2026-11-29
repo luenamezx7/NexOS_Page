@@ -345,8 +345,10 @@ export function TiltedGridHero({
                   key={k}
                   className={cn(
                     "absolute top-0 overflow-hidden bg-muted",
-                    k === 0 && "rounded-l-lg",
-                    k === slices - 1 && "rounded-r-lg",
+                    // Glued tiles (gap 0) read as one continuous band: no
+                    // rounded corners notching the seams between them.
+                    gap > 0 && k === 0 && "rounded-l-lg",
+                    gap > 0 && k === slices - 1 && "rounded-r-lg",
                   )}
                   style={{
                     // Every strip starts at the tile's centre and is turned
