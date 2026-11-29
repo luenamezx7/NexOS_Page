@@ -10,6 +10,10 @@ export function PortalGlassOptics() {
   useEffect(() => {
     const host = ref.current?.closest<HTMLElement>('[data-client-portal]');
     if (!host || !/(Chrome|Chromium|Edg)\//.test(navigator.userAgent) || /iPhone|iPad|iPod/.test(navigator.userAgent) || !CSS.supports('backdrop-filter', `url("#${id}")`)) return;
+    // The auth card hosts the Turnstile iframe. With an SVG url() in its
+    // backdrop-filter, Chromium blurs the card's own content too, so cards that
+    // hold forms keep the plain frosted glass (the shared CSS fallback).
+    if (host.querySelector('[data-auth-card]')) return;
     host.style.setProperty('--portal-filter', `blur(14px) url("#${id}") saturate(115%)`);
     return () => { host.style.removeProperty('--portal-filter'); };
   }, [id]);
