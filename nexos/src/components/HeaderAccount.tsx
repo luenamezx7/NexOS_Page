@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { UserRound, LogOut, RefreshCw, ShieldCheck } from 'lucide-react';
 import { authClient, signOutAccount } from '@/lib/auth/client';
-import { ProfileOrb } from './ProfileOrb';
+import { UserAvatar } from './UserAvatar';
 import { NavigationGlass } from './NavigationGlass';
 import { Skeleton } from './ui/skeleton';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from './ui/dropdown-menu';
@@ -27,7 +27,7 @@ export function HeaderAccount({ expanded = false, onNavigate, open, onOpenChange
     catch { setLogoutError(true); }
     finally { setBusy(false); }
   };
-  const avatar = <ProfileOrb className={styles.avatar} />;
+  const avatar = <UserAvatar name={user?.name} email={user?.email} />;
   const loginLink = <Link href="/portal/acesso" prefetch={false} className={styles.accountLink} data-navigation-glass="control" onClick={onNavigate}><NavigationGlass />{t('Entrar')}</Link>;
 
   return <div className={expanded ? styles.expandedAccount : styles.accountSlot} data-account-state={state}>
