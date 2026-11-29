@@ -88,7 +88,11 @@ export function AuthTransition({ phase = 'idle', onComplete, children, pendingLa
   return <>
     <motion.div ref={content} className={styles.content} data-auth-content data-auth-phase={phase}
       inert={active} aria-hidden={active || undefined} initial={false}
-      animate={{ opacity: active ? 0 : 1, filter: active && !reduced ? 'blur(4px)' : 'blur(0px)' }}
+      // At rest the content must carry no filter at all: even blur(0px) inside
+      // the card's backdrop-filter lens makes Chromium blur the form's text.
+      animate={active
+        ? { opacity: 0, filter: reduced ? 'blur(0px)' : 'blur(4px)' }
+        : { opacity: 1, filter: 'blur(0px)', transitionEnd: { filter: 'none' } }}
       transition={{ duration: reduced ? .12 : .18, ease }}>
       {children}
     </motion.div>
