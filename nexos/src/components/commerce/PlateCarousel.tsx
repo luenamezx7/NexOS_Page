@@ -12,8 +12,10 @@ export const PLATES = [
   { id: 'instagram', file: 'nfc-instagram', name: 'Instagram', use: 'Instagram', caption: 'Seu perfil a um toque.' },
   { id: 'azul', file: 'nfc-azul', name: 'Conecte-se · Azul', use: 'Conecte-se com a gente', caption: 'Todos os seus canais em uma placa.' },
   { id: 'google', file: 'nfc-google', name: 'Avaliações no Google', use: 'Google', caption: 'Mais avaliações, mais confiança.' },
+  { id: 'pix', file: 'nfc-pix', name: 'Pague com Pix', use: 'Pix', caption: 'Receba com um toque.' },
   { id: 'roxo', file: 'nfc-roxo', name: 'Conecte-se · Roxo', use: 'Conecte-se com a gente', caption: 'A identidade da sua marca no balcão.' },
   { id: 'whatsapp', file: 'nfc-whatsapp', name: 'WhatsApp', use: 'WhatsApp', caption: 'Uma conversa a um gesto.' },
+  { id: 'wifi', file: 'nfc-wifi', name: 'Acesse o Wi-Fi', use: 'Wi-Fi', caption: 'Conecte sem digitar a senha.' },
   { id: 'laranja', file: 'nfc-laranja', name: 'Conecte-se · Laranja', use: 'Conecte-se com a gente', caption: 'Destaque onde seu cliente olha.' },
 ] as const;
 
@@ -31,7 +33,7 @@ function ringOffset(index: number, active: number, length: number) {
 }
 
 /**
- * Six plates on a soft, looping stage. The plate in focus is larger and owns a
+ * Eight plates on a soft, looping stage. The plate in focus is larger and owns a
  * pointer-driven 3D tilt with a moving glare: mouse hover on desktop, finger
  * drag on touch screens. Clicking a side plate brings it to focus; the focused
  * plate has no click action.

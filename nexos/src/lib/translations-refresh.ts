@@ -268,6 +268,12 @@ const pairs: Record<string, Pair> = {
   'A identidade da sua marca no balcão.': ['Your brand identity on the counter.', 'La identidad de tu marca en el mostrador.'],
   'Uma conversa a um gesto.': ['A conversation, one gesture away.', 'Una conversación a un gesto.'],
   'Destaque onde seu cliente olha.': ['Stand out where your customer looks.', 'Destaca donde mira tu cliente.'],
+  'Pague com Pix': ['Pay with Pix', 'Paga con Pix'],
+  'Acesse o Wi-Fi': ['Connect to the Wi-Fi', 'Conéctate al Wi-Fi'],
+  'Receba com um toque.': ['Get paid with one tap.', 'Cobra con un toque.'],
+  'Conecte sem digitar a senha.': ['Connect without typing the password.', 'Conéctate sin escribir la contraseña.'],
+  'Placa NFC Pague com Pix': ['Pix payment NFC plate', 'Placa NFC para pagar con Pix'],
+  'Placa NFC Acesse o Wi-Fi': ['Wi-Fi access NFC plate', 'Placa NFC de acceso al Wi-Fi'],
   'Placa NFC Instagram': ['Instagram NFC plate', 'Placa NFC Instagram'],
   'Placa NFC Conecte-se · Azul': ['Connect NFC plate · Blue', 'Placa NFC Conéctate · Azul'],
   'Placa NFC Avaliações no Google': ['Google reviews NFC plate', 'Placa NFC de reseñas en Google'],
@@ -313,7 +319,7 @@ const pairs: Record<string, Pair> = {
 
   // FAQ
   'Quais modelos de placa existem?': ['Which plate models are there?', '¿Qué modelos de placa hay?'],
-  'Há modelos para avaliações no Google, Instagram e WhatsApp, além das placas “Conecte-se com a gente” em azul, roxo e laranja, que reúnem seus canais. Cor, texto e destino são personalizados com você.': ['There are models for Google reviews, Instagram and WhatsApp, plus “Connect with us” plates in blue, purple and orange that bring your channels together. Colour, text and destination are customised with you.', 'Hay modelos para reseñas en Google, Instagram y WhatsApp, además de las placas “Conéctate con nosotros” en azul, morado y naranja, que reúnen tus canales. Color, texto y destino se personalizan contigo.'],
+  'Há modelos para avaliações no Google, Instagram, WhatsApp, Pix e Wi-Fi, além das placas “Conecte-se com a gente” em azul, roxo e laranja, que reúnem seus canais. Cor, texto e destino são personalizados com você.': ['There are models for Google reviews, Instagram, WhatsApp, Pix and Wi-Fi, plus “Connect with us” plates in blue, purple and orange that bring your channels together. Colour, text and destination are customised with you.', 'Hay modelos para reseñas en Google, Instagram, WhatsApp, Pix y Wi-Fi, además de las placas “Conéctate con nosotros” en azul, morado y naranja, que reúnen tus canales. Color, texto y destino se personalizan contigo.'],
   'Posso trocar o link da placa depois?': ['Can I change the plate link later?', '¿Puedo cambiar el enlace de la placa después?'],
   'Sim, fale com a CrazyFlow pelo WhatsApp: a equipe confere as opções disponíveis para atualizar o destino da sua placa.': ['Yes, message CrazyFlow on WhatsApp: the team checks the options available to update your plate destination.', 'Sí, habla con CrazyFlow por WhatsApp: el equipo revisa las opciones disponibles para actualizar el destino de tu placa.'],
   'O que é um Mini-Site?': ['What is a Mini-Site?', '¿Qué es un Mini-Site?'],

@@ -37,7 +37,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     id: '05',
     question: 'Quais modelos de placa existem?',
-    answer: 'Há modelos para avaliações no Google, Instagram e WhatsApp, além das placas “Conecte-se com a gente” em azul, roxo e laranja, que reúnem seus canais. Cor, texto e destino são personalizados com você.',
+    answer: 'Há modelos para avaliações no Google, Instagram, WhatsApp, Pix e Wi-Fi, além das placas “Conecte-se com a gente” em azul, roxo e laranja, que reúnem seus canais. Cor, texto e destino são personalizados com você.',
   },
   {
     id: '06',
