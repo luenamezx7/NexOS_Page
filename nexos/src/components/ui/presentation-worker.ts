@@ -27,14 +27,14 @@ function silkPass(canvas: OffscreenCanvas) {
   gl.useProgram(program); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
   const pos = gl.getAttribLocation(program, 'p'); gl.enableVertexAttribArray(pos); gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
-  gl.uniform3fv(gl.getUniformLocation(program, 'u_colors[0]'), new Float32Array([.039,.059,0,.075,.208,.051,.851,.996,.604,.075,.094,.004,0,0,0,0,0,0,0,0,0,0,0,0]));
+  gl.uniform3fv(gl.getUniformLocation(program, 'u_colors[0]'), new Float32Array([.020,.027,.051,.078,.118,.239,.576,.647,.855,.839,.576,.757,.024,.031,.059,0,0,0,0,0,0,0,0,0]));
   for (const [name, values] of Object.entries({u_shape:[1.26,.09,.5,0],u_surface:[2.4,1.11,0,1],u_finish:[0,0,0,.22],u_transform:[1581,0,0,0],u_space:[-.23,0,0,0],u_cursor:[0,2,.65,.46]})) gl.uniform4fv(gl.getUniformLocation(program,name),values);
   const scene = gl.getUniformLocation(program,'u_scene');
   let prepared=false;
   return (size: Size, time: number) => {
     const dpr = Math.min(size.dpr,2), width=Math.max(1,Math.round(size.width*dpr)), height=Math.max(1,Math.round(size.height*dpr));
     if (canvas.width!==width || canvas.height!==height) { canvas.width=width; canvas.height=height; gl.viewport(0,0,width,height); }
-    gl.uniform4f(scene,width,height,time*.31,4); gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.uniform4f(scene,width,height,time*.31,5); gl.drawArrays(gl.TRIANGLES,0,3);
     if (!prepared) { gl.finish(); prepared=true; }
   };
 }

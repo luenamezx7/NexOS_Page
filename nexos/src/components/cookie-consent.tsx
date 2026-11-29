@@ -172,8 +172,16 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   // Banner com delay (setState dentro de timeout = subscription, permitido)
   useEffect(() => {
     if (storedInitial) return;
-    const t = window.setTimeout(() => setBannerVisible(true), 1200);
-    return () => window.clearTimeout(t);
+    // Never over the opening presentation: wait for it to close, then a beat.
+    let t = 0;
+    const schedule = () => {
+      window.clearTimeout(t);
+      if (document.querySelector('dialog[data-presentation][open]')) return;
+      t = window.setTimeout(() => setBannerVisible(true), 900);
+    };
+    document.addEventListener('nexos-entry-change', schedule);
+    schedule();
+    return () => { window.clearTimeout(t); document.removeEventListener('nexos-entry-change', schedule); };
   }, [storedInitial]);
 
   const acceptAll = useCallback(() => {

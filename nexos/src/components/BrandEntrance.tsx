@@ -3,11 +3,9 @@
 import { motionMedia } from '@/lib/motion-policy';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { GlassIconReveal } from './ui/liquid-glass-logo-reveal';
 import { presentationBootstrap } from './ui/presentation-bootstrap.generated';
 import { startPresentationRuntime } from './ui/presentation-runtime';
-import { mascotRevealArtwork } from './ui/mascot-reveal-artwork';
-import { SilkBackground } from './auth/SilkBackground';
+import Image from 'next/image';
 import { useScrollContext } from './SmoothScrollProvider';
 import styles from './BrandEntrance.module.css';
 import { useLocale } from '@/lib/locale';
@@ -39,6 +37,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     if (!dialog) return;
     // The intro plays once per browser session; the footer can replay it.
     if (motionMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.introSeen) {
+      dialog.dataset.dismissed = 'true';
       dialog.close();
       onComplete(true);
       return;
@@ -58,15 +57,15 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       if (!Number.isFinite(amount) || amount <= 0) return fallback;
       return value.endsWith('ms') ? amount : value.endsWith('s') ? amount * 1000 : fallback;
     };
-    const duration = durationInMs('--entry-duration', 4000);
+    const duration = durationInMs('--entry-duration', 2400);
     const exitDuration = durationInMs('--exit-duration', 900);
     // Wall-clock origin: the first paint of the cover, never the GPU-ready time.
     // A slow worker shortens the animated part instead of extending the wait.
     const openedAt = runtime?.startedAt ?? performance.now();
     // A late renderer still gets enough time to finish the reveal + blink…
-    const minimumAfterReady = 2600;
+    const minimumAfterReady = 1700;
     // …but the cover never outlives this hard ceiling.
-    const ceiling = duration + 1200;
+    const ceiling = duration + 700;
     const htmlOverflow = document.documentElement.style.overflow;
     const bodyOverflow = document.body.style.overflow;
     const notify = () => document.dispatchEvent(new Event('nexos-entry-change'));
@@ -96,7 +95,6 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     const beginExit = () => {
       if (disposed || completed || leaving) return;
       leaving = true;
-      warm();
       recordMotion('presentation', 'leaving');
       // Hand the page back as the fade starts: a modal dialog makes the document
       // inert, so reopen it non-modally and release the scroll lock right away.
@@ -104,8 +102,8 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       releaseScroll();
       later(complete, exitDuration + 500);
       // Give the hero two paints to settle before the opaque cover starts fading.
-      dialog.dataset.revealing = 'true';
-      notify();
+      warm();
+      reveal();
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           if (disposed) return;
@@ -116,6 +114,14 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     };
     let entryTimer: ReturnType<typeof setTimeout> | undefined;
     let warmTimer: ReturnType<typeof setTimeout> | undefined;
+    let revealTimer: ReturnType<typeof setTimeout> | undefined;
+    // Mounts the real hero (WebGL shaders, entrance choreography) while the cover is
+    // still opaque, so the fade that follows only has to dissolve.
+    const reveal = () => {
+      if (disposed || dialog.dataset.revealing) return;
+      dialog.dataset.revealing = 'true';
+      notify();
+    };
     const warm = () => {
       if (disposed || dialog.dataset.warm) return;
       dialog.dataset.warm = 'true';
@@ -124,12 +130,16 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     const scheduleEnd = () => {
       if (entryTimer) { clearTimeout(entryTimer); timers.delete(entryTimer); }
       if (warmTimer) { clearTimeout(warmTimer); timers.delete(warmTimer); }
+      if (revealTimer) { clearTimeout(revealTimer); timers.delete(revealTimer); }
       const now = performance.now();
       const readyAt = runtime && runtime.startedAt > openedAt ? runtime.startedAt : openedAt;
       const deadline = Math.min(openedAt + ceiling, Math.max(openedAt + duration, readyAt + minimumAfterReady));
       entryTimer = later(beginExit, Math.max(0, deadline - now));
-      // Let deferred scenes set up behind the opaque cover, never during the fade.
-      warmTimer = later(warm, Math.max(1200 - (now - openedAt), deadline - now - 1400));
+      // The mascot is an animated image (off the main thread), so the page may do its
+      // heavy setup behind the opaque cover: scroll scenes first, then the hero itself
+      // well before the fade (its WebGL setup takes over a second), leaving the fade nothing to compete with.
+      warmTimer = later(warm, 120);
+      revealTimer = later(reveal, Math.max(120, deadline - now - 1700));
     };
     dialog.addEventListener('nexos-presentation-ready', scheduleEnd);
     const start = () => {
@@ -198,11 +208,14 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
         if (phase === 'leaving' && event.target === event.currentTarget && event.propertyName === 'opacity') completeRef.current?.();
       }}
     >
-      <SilkBackground />
-      <div className={styles.shade} aria-hidden="true" />
       <div className={styles.stage}>
         <div className={styles.frame}>
-          <GlassIconReveal logo="/logo-ghost.svg" fallbackMarkup={mascotRevealArtwork} cutoutLightDetails label={t('Mascote ezway')} className={styles.reveal} />
+          <div role="img" aria-label={t('Mascote ezway')} className={styles.reveal}>
+            {/* The header mark's own animation (flame + blink), pre-rendered to an animated WebP
+                (public/mascot-intro.webp, 2.4s, plays once). The browser animates images off the
+                main thread, so it stays smooth while the page hydrates behind the cover. */}
+            <Image src="/mascot-intro.webp" alt="" width={420} height={420} priority unoptimized draggable={false} className={styles.mascot} />
+          </div>
         </div>
       </div>
       <button type="button" className={styles.skip} onClick={event => { event.stopPropagation(); exitRef.current?.(); }}>{t('Pular introdução')}</button>
