@@ -4,9 +4,9 @@
   width: fit-content;
   max-width: 100%;
   margin-inline: auto;
-  font: 700 22cqi/.95 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
+  font: 900 22cqi/.95 'Satoshi', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
   font-synthesis: none;
-  letter-spacing: -.045em;
+  letter-spacing: -.055em;
   text-align: center;
   white-space: nowrap;
   color: var(--color-ink);
