@@ -1,0 +1,23 @@
+.scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; min-height: calc(100svh - 260px); padding-block: 48px 64px; text-align: center; }
+
+.numbers { display: flex; align-items: center; justify-content: center; gap: clamp(2px, 1.5vw, 16px); margin-bottom: 8px; line-height: 1; user-select: none; }
+.digit { font: 900 clamp(130px, 26vw, 280px)/.8 'Satoshi', var(--font-display), sans-serif; letter-spacing: -.06em; color: #f4f3ee; padding: 0 .08em .06em 0; }
+/* The first 4 fades out and the last one fades in, so the pair reads as one drifting number. */
+.digit:first-child { -webkit-mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); }
+.digit:last-child { -webkit-mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); }
+.zero { display: grid; place-items: center; width: clamp(88px, 17vw, 190px); padding: 0; border: 0; background: none; cursor: pointer; transition: transform 260ms var(--ease-fluid, cubic-bezier(.22, 1, .36, 1)); }
+.zero > span { width: 100% !important; height: auto !important; aspect-ratio: 660 / 760; }
+.zero:hover { transform: translateY(-6px) rotate(-3deg); }
+
+.kicker { margin: 8px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #ff3f9f; }
+.title { margin: 14px 0 0; font: 900 clamp(30px, 5vw, 52px)/1.05 'Satoshi', var(--font-display), sans-serif; letter-spacing: -.035em; color: #f8f8fa; }
+.lead { max-width: 46ch; margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: #babac2; }
+.path { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 20px 0 0; font-size: 13px; color: #8d8d97; }
+.path code { max-width: min(100%, 38ch); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .12); border-radius: 999px; background: rgba(255, 255, 255, .04); font: 500 13px/1.4 ui-monospace, 'SF Mono', Menlo, monospace; color: #f4f3ee; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 24px; margin-top: 32px; }
+.shortcuts { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 20px; margin-top: 28px; font-size: 14px; color: #8d8d97; }
+.shortcuts a { color: #f4f3ee; text-underline-offset: 4px; }
+.shortcuts a:hover { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) { .zero { transition: none; } .zero:hover { transform: none; } }
+@media (max-width: 480px) { .scene { padding-block: 32px 48px; } }

@@ -1,5 +1,8 @@
-import { PageStatus } from '@/components/PageStatus';
+import type { Metadata } from 'next';
+import { NotFoundScene } from '@/components/NotFoundScene';
+
+export const metadata: Metadata = { title: 'Página não encontrada | CrazyFlow', robots: { index: false, follow: false } };
 
 export default function NotFound() {
-  return <PageStatus label="404" title="Página não encontrada." description="Este endereço não está disponível. Volte ao site para encontrar as soluções CrazyFlow." />;
+  return <NotFoundScene />;
 }
