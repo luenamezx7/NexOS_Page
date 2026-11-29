@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import type { ReactNode } from 'react';
-import { BrandMark } from './BrandMark';
+import { BrandLogo } from './BrandLogo';
 import { NavigationGlass } from './NavigationGlass';
 import { ProfileOrb } from './ProfileOrb';
 import { LanguageSwitch } from './LanguageSwitch';
@@ -24,7 +24,7 @@ export function PageHeader({ children, accountOnly = false }: { children?: React
     <header className="page-header" role="banner" data-page-header>
       <NavigationGlass />
       <a href="#main-content" className="page-skip-link">{t('Pular para o conteúdo')}</a>
-       <Link href="/" className="page-header-brand" aria-label={`CrazyFlow — ${t('página inicial')}`}><BrandMark registered /></Link>
+       <Link href="/" className="page-header-brand" aria-label={`CrazyFlow — ${t('página inicial')}`}><BrandLogo surface="page" /></Link>
        {!accountOnly && <nav className="page-header-nav" aria-label={t('Navegação de páginas')}>
          {PAGE_LINKS.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{href === '/portal/acesso' && <ProfileOrb />}{t(label)}</Link>)}
        </nav>}

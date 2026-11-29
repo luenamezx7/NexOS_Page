@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { AuthTransition, type AuthPhase } from './AuthTransition';
-import { BrandMark } from '../BrandMark';
+import { BrandLogo } from '../BrandLogo';
 import { Card, CardContent, CardFooter, CardHeader } from '../ui/card';
 import { ClientPortalSurface } from './ClientPortalSurface';
 import styles from './LoginForm.module.css';
@@ -17,7 +17,7 @@ export function CustomerAuthPanel({ title, titleId, description, children, phase
           <Card className={styles.panel} data-auth-card tabIndex={-1}>
             <AuthTransition phase={phase} onComplete={onConfirmed} pendingLabel="Salvando nova senha. Aguarde." successLabel="Senha atualizada.">
             <CardHeader className={styles.panelHeader}>
-              <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandMark registered /></Link>
+              <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandLogo surface="auto" /></Link>
               <h1 id={titleId} className={styles.heading}>{title}</h1>
               <p className={styles.description}>{description}</p>
             </CardHeader>

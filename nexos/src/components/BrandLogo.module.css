@@ -1,0 +1,23 @@
+.logo { display: block; height: 34px; width: auto; max-width: none; }
+@media (max-width: 767px) { .logo { height: 25px; } }
+@media (max-width: 359px) { .logo { height: 20px; } }
+
+/* clara = dark artwork for light surfaces, escura = cream artwork for dark surfaces. */
+.root { display: inline-flex; align-items: center; line-height: 0; }
+.onDark { display: none; }
+
+/* surface="dark": always on a dark surface (landing header, glass navigation). */
+.root[data-surface='dark'] .onLight { display: none; }
+.root[data-surface='dark'] .onDark { display: block; }
+
+/* surface="auto": follows the theme (footer, sign-in screens). */
+:global(.dark) .root[data-surface='auto'] .onLight,
+:global([data-portal-theme='dark']) .root[data-surface='auto'] .onLight { display: none; }
+:global(.dark) .root[data-surface='auto'] .onDark,
+:global([data-portal-theme='dark']) .root[data-surface='auto'] .onDark { display: block; }
+
+/* surface="page": the shared page header is dark, except inside a light client portal. */
+.root[data-surface='page'] .onLight { display: none; }
+.root[data-surface='page'] .onDark { display: block; }
+:global([data-client-portal]:not([data-portal-theme='dark'])) .root[data-surface='page'] .onLight { display: block; }
+:global([data-client-portal]:not([data-portal-theme='dark'])) .root[data-surface='page'] .onDark { display: none; }

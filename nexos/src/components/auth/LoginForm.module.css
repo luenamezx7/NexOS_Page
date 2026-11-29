@@ -365,7 +365,7 @@
     border-color: var(--night-material-border);
     box-shadow: var(--night-material-shadow);
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .loginBrand img { filter: invert(1); }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .loginBrand img:not([data-brand-lockup]) { filter: invert(1); }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot form label { color: #e6e9f2; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input) {
     background: rgb(4 6 12 / 82%);

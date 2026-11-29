@@ -145,8 +145,8 @@ test('favicon de busca usa o mascote em PNG quadrado e é servido aos crawlers s
     const svg = await request.get('/logo-ghost.svg');
     expect(svg.status()).toBe(200);
     const artwork = await svg.text();
-    expect(artwork).toContain('viewBox="240 215 770 770"');
-    expect(artwork).toContain('@keyframes blink');
+    expect(artwork).toContain('viewBox="300 200 660 760"');
+    expect(artwork).toContain('@keyframes cf-piscando-b');
     await page.goto('http://localhost:3100/favicon.png');
     const renderedIcon = page.locator('img');
     await expect(renderedIcon).toBeVisible();
@@ -193,24 +193,15 @@ test('favicon de busca usa o mascote em PNG quadrado e é servido aos crawlers s
 test('ghost mark is shared by headers and footer with pink way lettering', async ({ page, request }) => {
   await page.goto('/#hero');
   await page.evaluate(() => document.fonts.ready);
-  const animated = page.locator('header[role="banner"] img[src="/logo-ghost.svg"]');
-  await expect(animated).toHaveCSS('filter', /invert/);
-  await expect(animated).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  const wordmark = page.locator('header[role="banner"] [data-wordmark="crazy"]');
-  const logo = await animated.boundingBox();
-  const text = await wordmark.boundingBox();
-  const way = await page.locator('header[role="banner"] [data-brand-way]').boundingBox();
-  expect(logo!.width).toBeGreaterThan(35);
-  expect(logo!.width).toBeLessThan(text!.width + way!.width);
-  expect(Math.abs(logo!.y + logo!.height / 2 - (text!.y + text!.height / 2))).toBeLessThan(8);
-  expect(Math.abs(text!.y + text!.height - way!.y - way!.height)).toBeLessThan(2);
+  const lockup = page.locator('header[role="banner"] img[src="/crazyflow-header-escura.svg"]');
+  await expect(lockup).toBeVisible();
+  await expect(lockup).toHaveCSS('filter', 'none');
+  const svg = await request.get('/crazyflow-header-escura.svg');
+  expect(await svg.text()).toContain('prefers-reduced-motion');
   await expect(page.locator('header[role="banner"] [data-brand-registration]')).toHaveCount(0);
-  await expect(page.locator('footer img[src="/logo-ghost.svg"]')).toHaveCount(1);
-   await expect(page.locator('footer [data-brand-way]')).toHaveCSS('color', 'rgb(255, 22, 141)');
-  const animation = await request.get(await animated.getAttribute('src') as string);
-  expect(await animation.text()).toContain('@media (prefers-reduced-motion: reduce)');
+  await expect(page.locator('footer img[data-brand-lockup]:visible')).toHaveCount(1);
   await page.goto('/criacao-de-sites');
-  await expect(page.locator('[data-page-header] img[src="/logo-ghost.svg"]')).toHaveCount(1);
+  await expect(page.locator('[data-page-header] img[data-brand-lockup]:visible')).toHaveCount(1);
 });
 
 test('dados estruturados descrevem o produto sem publicar oferta ou preço', async ({ page }) => {

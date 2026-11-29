@@ -30,7 +30,7 @@ for (const path of ['/portal/acesso', '/admin-dashboard-su/secure-entry']) {
       await page.goto(path);
       await expect(page.getByRole('banner')).toHaveCount(0);
       const identity = page.locator(path === '/portal/acesso' ? 'section[aria-labelledby="login-title"]' : '[data-auth-identity]');
-      await expect(identity.locator('img[src="/logo-ghost.svg"]')).toBeVisible();
+      await expect(identity.locator('img[data-brand-lockup]:visible')).toHaveCount(1);
       await expect(identity.getByRole('link', { name: 'CrazyFlow — página inicial' })).toBeVisible();
       await expect(identity.getByRole('link', { name: 'Voltar ao site' })).toHaveAttribute('href', '/');
       await expect(identity.getByRole('link', { name: 'Voltar ao site' })).toBeVisible();

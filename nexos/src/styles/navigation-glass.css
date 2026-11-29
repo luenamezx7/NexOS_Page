@@ -59,8 +59,8 @@
   outline: 2px solid var(--ring);
   outline-offset: 3px;
 }
-:root .site-shell [data-header-state] a[href='#hero'] img,
-:root .site-shell [data-page-header] .page-header-brand img { filter: invert(1); }
+:root .site-shell [data-header-state] a[href='#hero'] img:not([data-brand-lockup]),
+:root .site-shell [data-page-header] .page-header-brand img:not([data-brand-lockup]) { filter: invert(1); }
 
 /* Override the shared recipe only for navigation: no scale or foreground filter. */
 :root .t-dropdown[data-navigation-glass='panel'] {

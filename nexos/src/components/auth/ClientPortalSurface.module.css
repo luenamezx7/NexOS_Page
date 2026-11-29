@@ -259,7 +259,7 @@
   .page[data-portal-theme='dark'] .foreground :is(:global([data-portal-glass]), :global(.page-footer), :global(.page-intro)) p,
   .page[data-portal-theme='dark'] .foreground :global(.page-footer) a { color: var(--portal-muted); }
   .page[data-portal-theme='dark'] .foreground :global([data-portal-glass])[role='alert'] p { color: var(--destructive); }
-  .page[data-portal-theme='dark'] .foreground :global(.page-header-brand) img { filter: invert(1); }
+  .page[data-portal-theme='dark'] .foreground :global(.page-header-brand) img:not([data-brand-lockup]) { filter: invert(1); }
   .page[data-portal-theme='dark'] .foreground :global(.page-tab) {
     background: rgb(8 10 18 / 78%);
     border-color: var(--portal-line);

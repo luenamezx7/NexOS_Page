@@ -20,7 +20,7 @@ import { MetallicButton } from '@/components/ui/metallic-button';
 import { AuthIdentity } from './AuthFrame';
 import { PageFooter } from '../PageChrome';
 import { ClientPortalSurface } from './ClientPortalSurface';
-import { BrandMark } from '../BrandMark';
+import { BrandLogo } from '../BrandLogo';
 import { AuthTransition, type AuthPhase } from './AuthTransition';
 import { EmailCodeChallenge } from './EmailCodeChallenge';
 import { OtpInput, type OtpInputHandle } from '@/components/ui/otp-input';
@@ -233,7 +233,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const panel = <Card className={styles.panel} data-auth-card tabIndex={-1}>
     <AuthTransition phase={userFlow ? authPhase : 'idle'} onComplete={() => window.location.replace(destination)}>
     <CardHeader className={styles.panelHeader}>
-      {userFlow && <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandMark registered /></Link>}
+      {userFlow && <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandLogo surface="auto" /></Link>}
       {!userFlow && <p className={styles.overline}>Acesso administrativo</p>}
       <div className={styles.title}>{!userFlow && <LockKeyhole size={20} />}<h1 id="login-title" className={styles.heading}>{step === 'totp' ? 'Verificação em duas etapas' : mode === 'forgot' ? resetSentTo ? 'Verifique seu e-mail' : 'Recuperar senha' : mode === 'email-code' ? codeEmail ? 'Confirme seu acesso' : 'Entrar com código por e-mail' : userFlow ? 'Entrar na sua conta' : 'Entrada do operador'}</h1></div>
       <p className={styles.description}>{step === 'totp' ? backup ? 'Digite um dos seus códigos de recuperação para concluir o acesso.' : 'Digite o código de 6 dígitos do seu aplicativo autenticador.' : !userFlow && mode === 'login' ? 'Área restrita a operadores autorizados.' : mode === 'forgot' && resetSentTo ? 'O link chega em alguns minutos e vale por 1 hora.' : mode === 'email-code' && codeEmail ? 'Digite o código de 6 dígitos para concluir o acesso.' : MODE_DESCRIPTION[mode]}</p>

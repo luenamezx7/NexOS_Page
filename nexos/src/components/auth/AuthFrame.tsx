@@ -1,6 +1,6 @@
 import { ArrowLeft, KeyRound, ShieldCheck, UserRound } from 'lucide-react';
 import Link from 'next/link';
-import { BrandMark } from '../BrandMark';
+import { BrandLogo } from '../BrandLogo';
 import styles from './LoginForm.module.css';
 import { PageHeader } from '../PageChrome';
 import { ScrollReveal } from '../ScrollReveal';
@@ -12,7 +12,7 @@ export function AuthHeader({ accountOnly = false }: { accountOnly?: boolean }) {
 /** Login identity stays in normal flow, without the site's navigation bar. */
 export function AuthIdentity() {
   return <div className={styles.identity} data-auth-identity>
-    <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.identityBrand}><BrandMark registered /></Link>
+    <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.identityBrand}><BrandLogo surface="auto" /></Link>
     <Link href="/" className={styles.identityBack}><ArrowLeft size={16} aria-hidden="true" /><span>Voltar ao site</span></Link>
   </div>;
 }

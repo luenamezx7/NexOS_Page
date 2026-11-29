@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { X, ArrowUpRight, MessageCircle } from 'lucide-react';
-import { BrandMark } from './BrandMark';
 import { NavigationGlass } from './NavigationGlass';
 import { Button } from './ui/cnippet-button';
 import { HeaderAccount } from './HeaderAccount';
+import { BrandLogo } from './BrandLogo';
 import { LanguageSwitch } from './LanguageSwitch';
 import { useLocale } from '@/lib/locale';
 import { useSectionScroll } from './SmoothScrollProvider';
@@ -121,7 +121,7 @@ export function Header() {
     <header ref={headerRef} role="banner" className={styles.header} data-managed-section-links data-scrolled={scrolled} data-header-state="assembled" data-nav-surface="dark">
       <div className={styles.surface} aria-hidden="true" /><div className={styles.ring} aria-hidden="true" />
       <div className={styles.bar}>
-        <a href="#hero" aria-label={t('CrazyFlow, início')} className={styles.brand} onClick={event => { event.preventDefault(); navigate('#hero'); }}><BrandMark registered /></a>
+        <a href="#hero" aria-label={t('CrazyFlow, início')} className={styles.brand} onClick={event => { event.preventDefault(); navigate('#hero'); }}><BrandLogo surface="dark" /></a>
         <nav className={styles.desktopNav} aria-label={t('Navegação principal')}>
           {NAV_ITEMS.map(item => <a key={item.href} href={item.href} className={styles.navLink} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
         </nav>

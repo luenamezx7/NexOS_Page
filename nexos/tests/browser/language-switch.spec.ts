@@ -89,9 +89,7 @@ test('keeps current brand accents and localized hero content in all three langua
   await page.goto('/');
   const intro = page.locator('dialog[data-presentation]');
   await expect(intro).toHaveCount(0, { timeout: 15000 });
-  await expect(page.getByRole('banner').locator('[data-brand-way]')).toHaveText('flow');
-  await expect(page.getByRole('banner').locator('[data-wordmark]')).toHaveText('crazy');
-  await expect(page.getByRole('banner').locator('[data-brand-way]')).toHaveCSS('color', 'rgb(255, 63, 159)');
+  await expect(page.getByRole('banner').locator('img[src="/crazyflow-header-escura.svg"]')).toBeVisible();
 
   for (const [locale, sentence, next] of [
     ['pt', 'Seu negócio conectado em uma aproximação', 'English'],

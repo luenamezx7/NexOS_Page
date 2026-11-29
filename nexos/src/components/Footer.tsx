@@ -9,7 +9,7 @@ import { useSyncExternalStore } from 'react';
 import { ArrowUpRight, GitBranch, MessageSquare } from 'lucide-react';
 import { config } from '@/config';
 import type { FooterLink } from '@/types';
-import { BrandMark } from './BrandMark';
+import { BrandLogo } from './BrandLogo';
 import { cn } from '@/lib/utils';
 import { openCookiePreferences } from './cookie-consent';
 import styles from './MidPage.module.css';
@@ -79,7 +79,7 @@ export function Footer({ onViewPresentation }: { onViewPresentation?: () => void
             className={styles.brandBlock}
           >
             <Link href="/" className={styles.brandLink} aria-label={`${config.brand.name} — ${t('Página inicial')}`}>
-              <BrandMark />
+              <BrandLogo surface="auto" />
             </Link>
             <p className={styles.brandTag}>{t(config.brand.tagline)}</p>
             <p className={styles.brandDesc}>
