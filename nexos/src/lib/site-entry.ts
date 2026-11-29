@@ -51,11 +51,14 @@ function isIPAddress(value: string): boolean {
 const netClaim = (address: string) =>
   createHmac('sha256', secret()).update(`ezway-site-entry-net-v1:${networkOf(address)}`).digest('base64url').slice(0, 22);
 
+/**
+ * The full-page entry challenge (/verificar) is opt-in. Visitors reach the
+ * site directly; the Turnstile check lives on the sign-in and account forms
+ * (see src/lib/turnstile.ts). Set SITE_ENTRY_ENFORCED=true to bring the
+ * entry gate back, e.g. during an attack.
+ */
 export function siteEntryEnforced() {
-  if (process.env.SITE_ENTRY_ENFORCED === 'true') return true;
-  if (process.env.SITE_ENTRY_ENFORCED === 'false') return false;
-  if (process.env.TURNSTILE_ENFORCED === 'false') return false;
-  return process.env.TURNSTILE_ENFORCED === 'true' || process.env.NODE_ENV === 'production';
+  return process.env.SITE_ENTRY_ENFORCED === 'true';
 }
 
 function secret() {
