@@ -3,28 +3,33 @@
 /**
  * Medidor de força de senha.
  * Avalia comprimento, maiúsculas, minúsculas, números e símbolos.
- * Exibe barra de progresso e rótulo de força.
+ * Cada nível acende uma barra a mais, todas na cor do nível:
+ * "Excelente" acende as cinco.
  */
 import { evaluatePassword } from '@/lib/auth/password-strength';
 
-const BAR_COLORS = [
-  'bg-red-500/30',
+const BAR_COUNT = 5;
+const LEVEL_COLORS = [
   'bg-red-500',
-  'bg-amber-500',
-  'bg-lime-500',
-  'bg-emerald-500',
+  'bg-orange-500',
+  'bg-amber-400',
+  'bg-lime-400',
+  'bg-emerald-400',
 ] as const;
 
 export function PasswordStrengthMeter({ password, id }: { password: string; id?: string }) {
   if (!password) return null;
   const { score, label, requirements } = evaluatePassword(password);
+  const lit = score + 1;
+  const color = LEVEL_COLORS[score];
   return (
-    <div id={id} className="space-y-2" aria-live="polite" data-password-strength>
+    <div id={id} className="space-y-2" aria-live="polite" data-password-strength data-score={score}>
       <div className="flex gap-1" role="presentation">
-        {BAR_COLORS.map((color, index) => (
+        {Array.from({ length: BAR_COUNT }, (_, index) => (
           <span
-            key={color}
-            className={`h-1.5 flex-1 rounded-full transition-colors ${index < score || (score === 4 && index < 4) ? color : 'bg-ink/10'}`}
+            key={index}
+            data-lit={index < lit}
+            className={`h-1.5 flex-1 rounded-full transition-colors ${index < lit ? color : 'bg-ink/10'}`}
           />
         ))}
       </div>

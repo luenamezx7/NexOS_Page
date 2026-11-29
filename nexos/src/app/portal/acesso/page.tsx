@@ -24,6 +24,7 @@ export default async function PortalAcessoPage({
       confirmationError={params.confirmation === 'error'}
       callbackUrl={sanitizeCallbackPath(params.callbackUrl)}
       initialStep={params.mfa === 'required' ? 'totp' : 'credentials'}
+      initialMode={params.mode === 'forgot' ? 'forgot' : 'login'}
       verified={params.verified === '1'}
     />
   );

@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpFromLine, Check, Eye, EyeOff, Fingerprint, LockKeyhole } from 'lucide-react';
+import { ArrowRight, ArrowUpFromLine, Check, CircleAlert, Eye, EyeOff, Fingerprint, LockKeyhole, MailCheck } from 'lucide-react';
 import { ScrollReveal } from '../ScrollReveal';
 import { Turnstile } from '@/components/Turnstile';
 import { sanitizeCallbackPath } from '@/lib/auth/callback';
@@ -23,25 +23,28 @@ import { ClientPortalSurface } from './ClientPortalSurface';
 import { BrandMark } from '../BrandMark';
 import { AuthTransition, type AuthPhase } from './AuthTransition';
 import { EmailCodeChallenge } from './EmailCodeChallenge';
+import { OtpInput, type OtpInputHandle } from '@/components/ui/otp-input';
 
 type Mode = 'login' | 'forgot' | 'email-code';
 const MODE_DESCRIPTION: Record<Mode, string> = {
   login: 'Entre com seu e-mail e senha ou escolha outra forma de acesso.',
   forgot: 'Receba um link para definir uma nova senha.',
-  'email-code': 'Receba um código de verificação no seu e-mail para confirmar o acesso.',
+  'email-code': 'Receba um código de 6 dígitos no seu e-mail para entrar sem senha.',
 };
+const RESEND_SECONDS = 60;
 interface LoginFormProps {
   audience?: 'admin' | 'user';
   confirmationError?: boolean;
   callbackUrl?: string | null;
   initialStep?: 'credentials' | 'totp';
+  initialMode?: 'login' | 'forgot';
   verified?: boolean;
 }
 function needsTwoFactor(data: unknown): boolean {
   return !!data && typeof data === 'object' && (data as { twoFactorRedirect?: unknown }).twoFactorRedirect === true;
 }
 
-export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, initialStep = 'credentials', verified }: LoginFormProps) {
+export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, initialStep = 'credentials', initialMode = 'login', verified }: LoginFormProps) {
   const userFlow = audience === 'user';
   const busyRef = useRef(false);
   const phaseRef = useRef<AuthPhase>('idle');
@@ -53,8 +56,9 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
   const codeRef = useRef<HTMLInputElement>(null);
+  const totpRef = useRef<OtpInputHandle>(null);
   const selection = useRef<{ start: number | null; end: number | null; direction: 'forward' | 'backward' | 'none' | null } | null>(null);
-  const previousInteraction = useRef({ mode: 'login' as Mode, step: initialStep, backup: false });
+  const previousInteraction = useRef({ mode: initialMode as Mode, step: initialStep, backup: false });
   const destination = sanitizeCallbackPath(callbackUrl) ?? (userFlow ? '/conta' : '/dashboard');
   const loginPath = userFlow ? '/portal/acesso' : '/admin-dashboard-su/secure-entry';
   const [busy, setBusy] = useState(false);
@@ -62,7 +66,10 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const [error, setError] = useState(confirmationError ? 'Não foi possível concluir o acesso. O link expirou, já foi usado ou a autorização foi cancelada. Tente novamente.' : '');
   const [message, setMessage] = useState(verified ? 'E-mail confirmado. Entre para continuar.' : '');
   const [codeEmail, setCodeEmail] = useState<string | null>(null);
-  const [mode, setMode] = useState<Mode>('login');
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [resetSentTo, setResetSentTo] = useState<string | null>(null);
+  const [resendIn, setResendIn] = useState(0);
+  const [totpCode, setTotpCode] = useState('');
   const [step, setStep] = useState(initialStep);
   const [backup, setBackup] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -89,8 +96,15 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
     const previous = previousInteraction.current;
     if (previous.mode === mode && previous.step === step && previous.backup === backup) return;
     previousInteraction.current = { mode, step, backup };
-    (step === 'totp' ? codeRef.current : emailRef.current)?.focus({ preventScroll: true });
+    if (step === 'totp') { if (backup) codeRef.current?.focus({ preventScroll: true }); else totpRef.current?.focus(); return; }
+    emailRef.current?.focus({ preventScroll: true });
   }, [mode, step, backup]);
+
+  useEffect(() => {
+    if (resendIn === 0) return;
+    const timer = setTimeout(() => setResendIn(value => Math.max(0, value - 1)), 1000);
+    return () => clearTimeout(timer);
+  }, [resendIn]);
 
   function togglePassword() {
     const input = passwordRef.current;
@@ -131,7 +145,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   }
   function goMode(next: Mode) {
     phase('idle');
-    setMode(next); setCodeEmail(null); setStep('credentials'); setError(''); setMessage(''); setPasswordRejected(false); setCapsLock(false); setShowPassword(false); setCaptcha(''); setCaptchaKey(value => value + 1);
+    setMode(next); setCodeEmail(null); setResetSentTo(null); setResendIn(0); setStep('credentials'); setError(''); setMessage(''); setPasswordRejected(false); setCapsLock(false); setShowPassword(false); setCaptcha(''); setCaptchaKey(value => value + 1);
     if (passwordRef.current) passwordRef.current.value = '';
   }
   async function submit(form: FormData) {
@@ -142,7 +156,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
       if (mode === 'forgot') {
         const result = await authClient.requestPasswordReset({ email, redirectTo: `${window.location.origin}/portal/redefinir`, fetchOptions });
         if (result.error) { setError(authErrorMessage(result.error, 'Não foi possível enviar o link.')); return; }
-        setMessage('Se houver uma conta ativa para este e-mail, você receberá um link para redefinir a senha. Confira também o spam.');
+        setResetSentTo(email); setResendIn(RESEND_SECONDS);
         return;
       }
       if (mode === 'email-code') {
@@ -167,6 +181,17 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
       finishLogin();
     });
   }
+  async function resendReset() {
+    if (!resetSentTo || resendIn > 0) return;
+    await guard(async () => {
+      if (captchaBlocked) throw new Error('Complete a verificação de segurança antes de continuar.');
+      const result = await authClient.requestPasswordReset({ email: resetSentTo, redirectTo: `${window.location.origin}/portal/redefinir`, fetchOptions });
+      if (result.error) { setError(authErrorMessage(result.error, 'Não foi possível reenviar o link.')); return; }
+      setResendIn(RESEND_SECONDS);
+      setMessage('Link reenviado. Confira a caixa de entrada e o spam.');
+    });
+  }
+  function toggleBackup() { setBackup(value => !value); setTotpCode(''); setError(''); }
   async function passkeyLogin() {
     await guard(async () => {
       if (!window.isSecureContext || !window.PublicKeyCredential) { setError('Chaves de acesso exigem um navegador compatível e HTTPS.'); return; }
@@ -181,7 +206,7 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
       beginConfirmation();
       const result = backup ? await authClient.twoFactor.verifyBackupCode({ code, trustDevice: false })
         : await authClient.twoFactor.verifyTotp({ code, trustDevice: false });
-      if (result.error) { setError(authErrorMessage(result.error, 'Código inválido, expirado ou já usado.')); return; }
+      if (result.error) { setError(authErrorMessage(result.error, 'Código inválido, expirado ou já usado.')); if (!backup) totpRef.current?.clear(); return; }
       finishLogin();
     });
   }
@@ -193,8 +218,11 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
   const submitControl = userFlow
     ? <Button type="submit" disabled={busy || captchaBlocked} loading={busy && !success && !animationActive} className={styles.primarySubmit} aria-label={submitLabel} aria-busy={busy} data-success={success}>{submitLabel}{success && !animationActive ? <Check size={18} aria-hidden="true" /> : <ArrowRight size={18} aria-hidden="true" />}</Button>
     : <MetallicButton type="submit" disabled={busy || captchaBlocked} className="w-full" aria-busy={busy}>{busy ? 'Aguarde…' : submitLabel}<ArrowRight size={16} aria-hidden="true" /></MetallicButton>;
+  // In the customer flow, errors from a form sit inside that form, next to its fields.
+  const errorInline = userFlow && !!feedbackError && !resetSentTo && (step === 'totp' || !codeEmail);
+  const inlineError = errorInline && <p id="login-feedback" role="alert" aria-atomic="true" className={styles.inlineError}><CircleAlert size={16} aria-hidden="true" />{feedbackError}</p>;
   const feedback = <div className={cn(userFlow && styles.feedback)} data-login-feedback>
-    {feedbackError && <Alert id="login-feedback" variant="destructive" className={cn(userFlow && styles.feedbackAlert)} aria-atomic="true"><AlertDescription>{feedbackError}</AlertDescription></Alert>}
+    {feedbackError && !errorInline && <Alert id="login-feedback" variant="destructive" className={cn(userFlow && styles.feedbackAlert)} aria-atomic="true"><AlertDescription>{feedbackError}</AlertDescription></Alert>}
     {!feedbackError && message && <p id="login-feedback" role="status" aria-live="polite" className={styles.feedbackMessage}>{message}</p>}
     {userFlow && !feedbackError && !message && step === 'credentials' && mode === 'login' && <FieldSeparator className={styles.alternateDivider} aria-hidden="true">ou</FieldSeparator>}
   </div>;
@@ -207,14 +235,14 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
     <CardHeader className={styles.panelHeader}>
       {userFlow && <Link href="/" aria-label="ezway — página inicial" className={styles.loginBrand}><BrandMark registered /></Link>}
       {!userFlow && <p className={styles.overline}>Acesso administrativo</p>}
-      <div className={styles.title}>{!userFlow && <LockKeyhole size={20} />}<h1 id="login-title" className={styles.heading}>{step === 'totp' ? 'Verificação em duas etapas' : mode === 'forgot' ? 'Recuperar senha' : mode === 'email-code' ? codeEmail ? 'Confirme seu acesso' : 'Entrar com código por e-mail' : userFlow ? 'Entrar na sua conta' : 'Entrada do operador'}</h1></div>
-      <p className={styles.description}>{step === 'totp' ? 'Confirme sua identidade para concluir o acesso.' : !userFlow && mode === 'login' ? 'Área restrita a operadores autorizados.' : MODE_DESCRIPTION[mode]}</p>
+      <div className={styles.title}>{!userFlow && <LockKeyhole size={20} />}<h1 id="login-title" className={styles.heading}>{step === 'totp' ? 'Verificação em duas etapas' : mode === 'forgot' ? resetSentTo ? 'Verifique seu e-mail' : 'Recuperar senha' : mode === 'email-code' ? codeEmail ? 'Confirme seu acesso' : 'Entrar com código por e-mail' : userFlow ? 'Entrar na sua conta' : 'Entrada do operador'}</h1></div>
+      <p className={styles.description}>{step === 'totp' ? backup ? 'Digite um dos seus códigos de recuperação para concluir o acesso.' : 'Digite o código de 6 dígitos do seu aplicativo autenticador.' : !userFlow && mode === 'login' ? 'Área restrita a operadores autorizados.' : mode === 'forgot' && resetSentTo ? 'O link chega em alguns minutos e vale por 1 hora.' : mode === 'email-code' && codeEmail ? 'Digite o código de 6 dígitos para concluir o acesso.' : MODE_DESCRIPTION[mode]}</p>
     </CardHeader>
     <CardContent className={styles.panelContent}>
       <div className={styles.formStack}>
         {!userFlow && feedback}
         {!userFlow && alternateAccess}
-        {step === 'credentials' && !codeEmail && <form className={cn(userFlow && styles.credentialForm, userFlow && passwordRejected && styles.credentialsRejected)} data-credential-rejected={passwordRejected} onSubmit={event => { event.preventDefault(); void submit(new FormData(event.currentTarget)); }}>
+        {step === 'credentials' && !codeEmail && !resetSentTo && <form className={cn(userFlow && styles.credentialForm, userFlow && passwordRejected && styles.credentialsRejected)} data-credential-rejected={passwordRejected} onSubmit={event => { event.preventDefault(); void submit(new FormData(event.currentTarget)); }}>
           <FieldGroup className={styles.formGroup}>
             <Field data-invalid={passwordRejected || undefined}>
               <div className={cn(userFlow && styles.fieldLabelRow)}><FieldLabel htmlFor="login-email">E-mail</FieldLabel></div>
@@ -228,11 +256,22 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
               </div>
               <div className={cn(userFlow && styles.passwordMeta)}><span id="login-caps-lock" className={styles.capsLockHint} role="status" aria-live="polite">{capsLock && <><ArrowUpFromLine size={13} aria-hidden="true" />Caps Lock ativado</>}</span><button type="button" onClick={() => goMode('forgot')} className={styles.forgotLink} disabled={busy}>Esqueceu a senha?</button></div>
             </Field>}
+            {inlineError}
             <Turnstile key={captchaKey} onVerify={setCaptcha} onExpire={() => setCaptcha('')} onError={() => setCaptcha('')} />
             {submitControl}
             {mode !== 'login' && <button type="button" disabled={busy} onClick={() => goMode('login')} className={cn('self-start text-sm underline underline-offset-4', userFlow && styles.returnLogin)}>Voltar ao login</button>}
           </FieldGroup>
         </form>}
+        {step === 'credentials' && mode === 'forgot' && resetSentTo && <div className={styles.sentState} data-reset-sent>
+          <span className={styles.sentIcon} aria-hidden="true"><MailCheck size={24} strokeWidth={1.5} /></span>
+          <p className={styles.sentText} role="status" aria-live="polite">Se houver uma conta ativa para <strong>{resetSentTo}</strong>, enviamos um link para redefinir a senha. Confira também o spam.</p>
+          <Turnstile key={captchaKey} onVerify={setCaptcha} onExpire={() => setCaptcha('')} onError={() => setCaptcha('')} />
+          <div className={styles.secondaryActions}>
+            <button type="button" disabled={busy || resendIn > 0 || captchaBlocked} onClick={() => void resendReset()}>{busy ? 'Enviando…' : resendIn > 0 ? `Reenviar em ${resendIn}s` : 'Reenviar link'}</button>
+            <button type="button" disabled={busy} onClick={() => goMode('forgot')}>Usar outro e-mail</button>
+          </div>
+          {userFlow && <Button type="button" disabled={busy} onClick={() => goMode('login')} className={styles.primarySubmit}>Voltar ao login<ArrowRight size={18} aria-hidden="true" /></Button>}
+        </div>}
         {step === 'credentials' && mode === 'email-code' && codeEmail && <EmailCodeChallenge
           email={codeEmail}
           onSuccess={finishLogin}
@@ -253,13 +292,18 @@ export function LoginForm({ audience = 'admin', confirmationError, callbackUrl, 
             return sent;
           }}
         />}
-        {step === 'totp' && <form onSubmit={event => { event.preventDefault(); void verify(String(new FormData(event.currentTarget).get('code') ?? '').trim()); }}>
+        {step === 'totp' && <form onSubmit={event => { event.preventDefault(); void verify(userFlow && !backup ? totpCode : String(new FormData(event.currentTarget).get('code') ?? '').trim()); }}>
           <FieldGroup className={cn(userFlow && styles.formGroup)}>
-            <p className={styles.mfaDescription}>Confirme o segundo fator para concluir o acesso. O desafio expira em 10 minutos.</p>
-            <Field><FieldLabel htmlFor="login-code">{backup ? 'Código de recuperação' : 'Código do autenticador'}</FieldLabel><Input ref={codeRef} key={String(backup)} id="login-code" name="code" inputMode={backup ? 'text' : 'numeric'} autoComplete="one-time-code" pattern={backup ? undefined : '[0-9]{6}'} minLength={backup ? 1 : 6} maxLength={backup ? 64 : 6} required className="field-input font-mono" readOnly={busy} /></Field>
-            {userFlow ? <Button type="submit" disabled={busy} loading={busy && !success && !animationActive} className={styles.primarySubmit}>{success && !animationActive ? 'Acesso confirmado' : 'Confirmar acesso'}<ArrowRight size={18} aria-hidden="true" /></Button> : <MetallicButton type="submit" disabled={busy} className="w-full">{busy ? 'Confirmando…' : 'Confirmar acesso'}</MetallicButton>}
-            <button type="button" disabled={busy} onClick={() => { setBackup(value => !value); setError(''); }} className={cn('self-start text-sm underline underline-offset-4', userFlow && styles.returnLogin)}>{backup ? 'Usar aplicativo autenticador' : 'Usar código de recuperação'}</button>
-            <button type="button" disabled={busy} onClick={() => void guard(async () => { await signOutAccount(); window.location.replace(loginPath); })} className={cn('self-start text-sm underline underline-offset-4', userFlow && styles.returnLogin)}>Sair e usar outra conta</button>
+            {!userFlow && <p className={styles.mfaDescription}>Confirme o segundo fator para concluir o acesso. O desafio expira em 10 minutos.</p>}
+            {userFlow && !backup
+              ? <Field data-invalid={!!feedbackError || undefined}><OtpInput key="totp" ref={totpRef} length={6} label="Código do autenticador" autoFocus disabled={busy} status={feedbackError ? 'error' : 'idle'} hint="Esta verificação expira em 10 minutos." onChange={value => { setTotpCode(value); if (value) setError(''); }} onComplete={value => void verify(value)} /></Field>
+              : <Field><FieldLabel htmlFor="login-code">{backup ? 'Código de recuperação' : 'Código do autenticador'}</FieldLabel><Input ref={codeRef} key={String(backup)} id="login-code" name="code" inputMode={backup ? 'text' : 'numeric'} autoComplete="one-time-code" pattern={backup ? undefined : '[0-9]{6}'} minLength={backup ? 1 : 6} maxLength={backup ? 64 : 6} required className="field-input font-mono" readOnly={busy} aria-invalid={(userFlow && !!feedbackError) || undefined} aria-describedby={errorInline ? 'login-feedback' : undefined} /></Field>}
+            {inlineError}
+            {userFlow ? <Button type="submit" disabled={busy || (!backup && totpCode.length !== 6)} loading={busy && !success && !animationActive} className={styles.primarySubmit}>{success && !animationActive ? 'Acesso confirmado' : 'Confirmar acesso'}<ArrowRight size={18} aria-hidden="true" /></Button> : <MetallicButton type="submit" disabled={busy} className="w-full">{busy ? 'Confirmando…' : 'Confirmar acesso'}</MetallicButton>}
+            <div className={cn(userFlow ? styles.secondaryActions : 'flex flex-col items-start gap-2')}>
+              <button type="button" disabled={busy} onClick={toggleBackup} className={cn(!userFlow && 'text-sm underline underline-offset-4')}>{backup ? 'Usar aplicativo autenticador' : 'Usar código de recuperação'}</button>
+              <button type="button" disabled={busy} onClick={() => void guard(async () => { await signOutAccount(); window.location.replace(loginPath); })} className={cn(!userFlow && 'text-sm underline underline-offset-4')}>Sair e usar outra conta</button>
+            </div>
           </FieldGroup>
         </form>}
         {userFlow && feedback}

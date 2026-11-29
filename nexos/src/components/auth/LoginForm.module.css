@@ -331,7 +331,7 @@
 .codeActions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
 .codeActions button { min-height: 44px; color: var(--text-secondary); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
 .codeActions button:disabled { opacity: .6; cursor: not-allowed; text-decoration: none; }
-.customer :global([data-email-code-challenge]) :global([data-otp-input]) { margin-inline: auto; }
+.customer :global(:is([data-email-code-challenge], form)) :global([data-otp-input]) { margin-inline: auto; }
 .resetPasswordControl { position: relative; }
 .premiumRoot .resetPasswordControl :global(.field-input) { padding-right: 52px; }
 .resetPasswordToggle { position: absolute; inset: 4px 4px 4px auto; display: grid; place-items: center; width: 44px; border-radius: 8px; color: var(--text-secondary); }
@@ -340,75 +340,75 @@
 
 @media (forced-colors: none) {
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot {
-    --color-ink: #f1f6ef;
-    --foreground: #f1f6ef;
-    --text-secondary: #b5c2b3;
-    --muted-foreground: #b5c2b3;
-    --ring: #c4dec1;
+    --color-ink: #f2f4f8;
+    --foreground: #f2f4f8;
+    --text-secondary: #b6bcc9;
+    --muted-foreground: #b6bcc9;
+    --ring: #c9d3ee;
     --destructive: #ffb8ad;
-    --surface-inset: #080e0b;
-    --surface-raised: #263329;
-    --background: #090f0b;
-    --card: #101912;
-    --card-foreground: #f1f6ef;
-    --border: #c5ddbf33;
-    --input: #c5ddbf38;
-    --field-surface: #090f0b;
+    --surface-inset: #070a12;
+    --surface-raised: #222a3c;
+    --background: #070a12;
+    --card: #0d111c;
+    --card-foreground: #f2f4f8;
+    --border: #d6e0ff2e;
+    --input: #d6e0ff33;
+    --field-surface: #070a12;
     --destructive-foreground: #ffb8ad;
     color-scheme: dark;
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot ::selection { background: #b6d0ab; color: #101b0e; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot ::selection { background: #f3c6dd; color: #0a0d16; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .capsLockHint { color: #e8c58c; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panel {
     background: var(--night-material-background);
-    color: #f1f6ef;
+    color: #f2f4f8;
     border-color: var(--night-material-border);
     box-shadow: var(--night-material-shadow);
   }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .loginBrand img { filter: invert(1); }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot form label { color: #e1ebdd; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot form label { color: #e6e9f2; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input) {
-    background: rgb(4 9 6 / 82%);
-    color: #f1f6ef;
-    caret-color: #e3eddf;
-    border-color: #c5ddbf38;
+    background: rgb(4 6 12 / 82%);
+    color: #f2f4f8;
+    caret-color: #ffffff;
+    border-color: #d6e0ff33;
     box-shadow: inset 0 1px 3px #0005, 0 1px 0 #ffffff08;
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input)::placeholder { color: #9bac98; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input)::placeholder { color: #6b7386; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input):is(:focus, :focus-visible) {
-    background: #0b140d;
-    border-color: #c4dec1;
-    outline-color: #c4dec1;
+    background: #0a0e18;
+    border-color: #c9d3ee;
+    outline-color: #c9d3ee;
     box-shadow: none;
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input):-webkit-autofill { -webkit-text-fill-color: #f1f6ef; caret-color: #e3eddf; -webkit-box-shadow: 0 0 0 1000px #0c150e inset; }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :is(.description, .forgotLink, .magicLink, .returnLogin, .passwordToggle, .loginBack) { color: #b5c2b3; }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .passwordToggle:is(:hover, [aria-pressed='true']) { color: #f1f6ef; background: #d3edc714; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input):-webkit-autofill { -webkit-text-fill-color: #f2f4f8; caret-color: #ffffff; -webkit-box-shadow: 0 0 0 1000px #0b0f1a inset; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :is(.description, .forgotLink, .magicLink, .returnLogin, .passwordToggle, .loginBack) { color: #b6bcc9; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .passwordToggle:is(:hover, [aria-pressed='true']) { color: #f2f4f8; background: #dfe6ff14; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .primarySubmit {
-    background: linear-gradient(145deg, #ffffff20, #ffffff00 60%), #e3eddf;
-    border-color: #e3eddf;
-    color: #0d160e;
+    background: linear-gradient(145deg, #ffffff20, #ffffff00 60%), #ffffff;
+    border-color: #ffffff;
+    color: #05070d;
     box-shadow: inset 0 1px 0 #fff8, 0 8px 20px -12px #000b;
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .primarySubmit:hover:not(:disabled) { background-color: #f0f6ec; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .primarySubmit:hover:not(:disabled) { background-color: #eef1f7; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .primarySubmit[data-loading] { color: transparent; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .passkeyButton {
-    background: linear-gradient(145deg, #ffffff0c, #ffffff00 70%), rgb(17 28 19 / 75%);
-    color: #e1ebdd;
-    border-color: #c5ddbf38;
+    background: linear-gradient(145deg, #ffffff0c, #ffffff00 70%), rgb(16 21 34 / 75%);
+    color: #e6e9f2;
+    border-color: #d6e0ff33;
     box-shadow: inset 0 1px 0 #ffffff14;
   }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .passkeyButton:hover:not(:disabled) { background-color: #213024; border-color: #c5ddbf66; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .passkeyButton:hover:not(:disabled) { background-color: #1b2234; border-color: #d6e0ff55; }
   :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panelFooter nav a,
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .alternateDivider { color: #a7b6a4; }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .alternateDivider :global([data-slot='separator']) { background: #c5ddbf29; }
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :is(button, a):focus-visible { outline-color: #c4dec1; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .alternateDivider { color: #9aa2b5; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .alternateDivider :global([data-slot='separator']) { background: #d6e0ff24; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :is(button, a):focus-visible { outline-color: #c9d3ee; }
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panel { background: #101912; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panel { background: #0d111c; }
 }
 @media (prefers-reduced-transparency: reduce) and (forced-colors: none) {
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panel { background: #101912; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .panel { background: #0d111c; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 
 /* Keep the existing card geometry while its contents authenticate. */
@@ -416,5 +416,57 @@
 .panel[data-auth-card]:focus { outline: none; }
 
 @media (forced-colors: none) {
-  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .resetPasswordToggle:hover { background: #d3edc714; color: #f1f6ef; }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .resetPasswordToggle:hover { background: #dfe6ff14; color: #f2f4f8; }
+  /* Unavailable, not loading: a quiet neutral instead of a dimmed bright fill. */
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot .primarySubmit:disabled:not([data-loading]):not([data-success='true']) {
+    opacity: 1;
+    cursor: not-allowed;
+    background: rgb(255 255 255 / 7%);
+    border-color: rgb(214 224 255 / 14%);
+    color: #8d95a8;
+    box-shadow: none;
+  }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input)[aria-invalid='true'] { border-color: var(--destructive); }
+  :global([data-client-portal][data-portal-theme='dark']) .premiumRoot :global(.field-input)[aria-invalid='true']:is(:focus, :focus-visible) { border-color: var(--destructive); outline-color: var(--destructive); }
+}
+
+/* Credential errors sit with the fields they describe. */
+.inlineError {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--destructive) 34%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--destructive) 9%, transparent);
+  color: var(--destructive);
+  font-size: 13px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  animation: auth-feedback-arrive 180ms ease-out both;
+}
+.inlineError svg { flex-shrink: 0; margin-top: 2px; }
+@media (prefers-reduced-motion: reduce) { .inlineError { animation: none; } }
+@media (forced-colors: active) { .inlineError { border-color: CanvasText; color: CanvasText; background: Canvas; } }
+
+/* Secondary routes grouped on one line under the primary action. */
+.secondaryActions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+.secondaryActions button, .secondaryActions a { min-height: 44px; color: var(--text-secondary); font-size: 12px; text-decoration: underline; text-underline-offset: 4px; }
+.secondaryActions button:disabled { opacity: .6; cursor: not-allowed; text-decoration: none; }
+.secondaryActions :is(button, a):hover:not(:disabled) { color: var(--color-ink); }
+
+/* Sent state: replaces the form so the request reads as done. */
+.sentState { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.sentIcon { display: grid; place-items: center; width: 52px; height: 52px; border: 1px solid var(--border); border-radius: 16px; color: var(--color-ink); background: rgb(255 255 255 / 5%); }
+.sentText { margin: 0; color: var(--text-secondary); font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; text-wrap: pretty; }
+.sentText strong { color: var(--color-ink); font-weight: 600; }
+.sentState .secondaryActions { width: 100%; }
+
+@media (max-width: 599px) {
+  :global([data-client-portal]) .premiumRoot { padding-block: 40px; }
+  :global([data-client-portal]) .premiumRoot .content { width: calc(100% - 48px); }
+}
+@media (max-width: 359px) {
+  :global([data-client-portal]) .premiumRoot .content { width: calc(100% - 24px); }
 }

@@ -52,9 +52,9 @@ export function EmailCodeChallenge({ email, onSuccess, onAuthenticating, onError
   }
   return <form onSubmit={event => { event.preventDefault(); void verify(code); }} data-email-code-challenge>
     <FieldGroup className={styles.formGroup}>
-      <p className={styles.codeRecipient}>Se este e-mail estiver apto para entrar, enviaremos um código para <strong>{email}</strong>. Ele expira em 10 minutos.</p>
+      <p className={styles.codeRecipient}>Se houver uma conta para <strong>{email}</strong>, o código chega em instantes e vale por 10 minutos.</p>
       <Field data-invalid={!!error || undefined}>
-        <OtpInput ref={input} length={6} label="Código de verificação" autoFocus disabled={busy || resending} status={error ? 'error' : 'idle'} errorMessage={error} hint="Digite os 6 dígitos recebidos por e-mail." onChange={value => { setCode(value); setError(''); }} onComplete={value => void verify(value)} />
+        <OtpInput ref={input} length={6} label="Código de verificação" autoFocus disabled={busy || resending} status={error ? 'error' : 'idle'} errorMessage={error} onChange={value => { setCode(value); setError(''); }} onComplete={value => void verify(value)} />
       </Field>
       <Button type="submit" className={styles.primarySubmit} loading={busy} disabled={busy || resending || code.length !== 6}>Confirmar código</Button>
       {captcha}

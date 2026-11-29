@@ -14,7 +14,7 @@ export default async function ResetPasswordPage({ searchParams }: { searchParams
   const raw = params.token;
   const token = (Array.isArray(raw) ? raw[0] : raw)?.trim() ?? '';
   if (token) return <ResetPasswordForm token={token} />;
-  return <CustomerAuthPanel title="Link necessário" titleId="reset-link-title" description="Para redefinir a senha, use o link enviado por e-mail. Ele é de uso único e expira em 1 hora. Peça um novo em “Esqueceu a senha”.">
-    <Button render={<Link href="/portal/acesso" />} className={styles.primarySubmit}>Pedir um novo link</Button>
+  return <CustomerAuthPanel title="Link necessário" titleId="reset-link-title" description="Para redefinir a senha, use o link enviado por e-mail. Ele é de uso único e expira em 1 hora. Se ele expirou, peça um novo.">
+    <Button render={<Link href="/portal/acesso?mode=forgot" />} className={styles.primarySubmit}>Pedir um novo link</Button>
   </CustomerAuthPanel>;
 }

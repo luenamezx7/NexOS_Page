@@ -1,10 +1,12 @@
 import { silkFragmentShader } from './silk-shader';
 
 const vertexSource = 'attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }';
+/* Night palette shared with the hero and header: deep navy, cool steel, a rose glint. */
 const colors = new Float32Array([
-  .039, .059, .000, .075, .208, .051, .851, .996, .604, .075, .094, .004,
-  0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+  .020, .027, .051, .078, .118, .239, .576, .647, .855, .839, .576, .757,
+  .024, .031, .059, 0, 0, 0, 0, 0, 0, 0, 0, 0,
 ]);
+const colorCount = 5;
 
 
 /** Shared by the parser-time opening and the login React wrapper. */
@@ -36,7 +38,7 @@ export function createSilkBackground(canvas: HTMLCanvasElement) {
     const render = () => {
       if (!gl || !program || lost || disposed || document.hidden || contrast.matches) return;
       gl.useProgram(program);
-      gl.uniform4f(scene, canvas.width, canvas.height, elapsed * .31, 4);
+      gl.uniform4f(scene, canvas.width, canvas.height, elapsed * .31, colorCount);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
     const frame = (now: number) => {

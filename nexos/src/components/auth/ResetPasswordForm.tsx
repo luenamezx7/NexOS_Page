@@ -1,6 +1,7 @@
 'use client';
 
 import { useRef, useState } from 'react';
+import Link from 'next/link';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 import { evaluatePassword } from '@/lib/auth/password-strength';
@@ -20,12 +21,13 @@ export function ResetPasswordForm({ token }: { token: string }) {
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [phase, setPhase] = useState<AuthPhase>('idle');
+  const [expired, setExpired] = useState(false);
 
   async function handleSubmit(form: FormData) {
     if (busyRef.current) return;
     const pass = String(form.get('password') ?? '');
     const confirm = String(form.get('confirmPassword') ?? '');
-    setError('');
+    setError(''); setExpired(false);
     if (pass !== confirm) {
       setError('As senhas precisam ser iguais.');
       return;
@@ -41,11 +43,9 @@ export function ResetPasswordForm({ token }: { token: string }) {
       const { error: err } = await authClient.resetPassword({ newPassword: pass, token });
       if (err) {
         const detail = String((err as { message?: unknown }).message ?? '');
-        setError(
-          /expired|invalid|token/i.test(detail)
-            ? 'Este link expirou ou já foi usado. Solicite um novo em “Esqueceu a senha”.'
-            : authErrorMessage(err, 'Não foi possível salvar a nova senha. Tente novamente.'),
-        );
+        const linkExpired = /expired|invalid|token/i.test(detail);
+        setExpired(linkExpired);
+        setError(linkExpired ? 'Este link expirou ou já foi usado. Peça um novo para continuar.' : authErrorMessage(err, 'Não foi possível salvar a nova senha. Tente novamente.'));
         return;
       }
       // Remove o token da barra de endereço: voltar não deve reenviar o formulário.
@@ -75,9 +75,10 @@ export function ResetPasswordForm({ token }: { token: string }) {
           <div className={styles.fieldLabelRow}><FieldLabel htmlFor="reset-confirm">Confirmar nova senha</FieldLabel></div>
           <Input id="reset-confirm" name="confirmPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={256} readOnly={busy} className="field-input" />
         </Field>
-        <Button type="submit" disabled={busy} loading={false} className={styles.primarySubmit}>Salvar nova senha<ArrowRight size={18} aria-hidden="true" /></Button>
+        <Button type="submit" disabled={busy || expired} loading={false} className={styles.primarySubmit}>Salvar nova senha<ArrowRight size={18} aria-hidden="true" /></Button>
       </FieldGroup>
     </form>
     {error && <Alert variant="destructive" className={styles.resetFeedback} aria-live="assertive"><AlertDescription>{error}</AlertDescription></Alert>}
+    {expired && <Button render={<Link href="/portal/acesso?mode=forgot" />} className={`${styles.primarySubmit} ${styles.resetFeedback}`}>Pedir novo link<ArrowRight size={18} aria-hidden="true" /></Button>}
   </CustomerAuthPanel>;
 }
