@@ -16,8 +16,8 @@
    ============================================================ */
 
 @theme {
-  --font-display: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heavy: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Satoshi", var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heavy: "Satoshi", var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-dirty: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-old-english: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
@@ -1840,4 +1840,20 @@ html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: n
   margin-inline: -0.06em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
+}
+
+/* Type hierarchy: section titles drifted between 44 and 60px with four different weights and trackings.
+   Standard sections share one title tier; statement moments (Mini-Sites, EasyChat, comparison, final CTA) stay larger. */
+:root {
+  --type-title: clamp(34px, 5.2vw, 56px);
+  --type-title-tracking: -0.04em;
+  --type-title-leading: 1.06;
+}
+@media (min-width: 768px) {
+  :is(#gestao, #ecossistema, #services, #showcase, #plate-management, #mascot-solutions, #testimonials, #faq) h2 {
+    font-size: var(--type-title);
+    font-weight: 700;
+    letter-spacing: var(--type-title-tracking);
+    line-height: var(--type-title-leading);
+  }
 }
