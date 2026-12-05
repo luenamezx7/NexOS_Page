@@ -92,7 +92,9 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
     let bounds = canvas.getBoundingClientRect();
 
     const updateMask = () => {
-      bounds = canvas.getBoundingClientRect();
+      // Layout boxes, not getBoundingClientRect: the mask shares the lettering's
+      // untransformed coordinates and the parent's rotation applies to both.
+      bounds = new DOMRect(canvas.offsetLeft, canvas.offsetTop, canvas.offsetWidth, canvas.offsetHeight);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const pixelScale = Math.min(1, Math.sqrt(2_000_000 / Math.max(1, bounds.width * bounds.height * dpr * dpr)));
       const ratio = dpr * pixelScale;
@@ -104,21 +106,15 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
       ctx.fillStyle = '#fff';
       if (textMask) {
         canvas.parentElement?.querySelectorAll<HTMLElement>('[data-shader-text]').forEach(element => {
-          const rect = element.getBoundingClientRect();
           const style = getComputedStyle(element);
           ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
           ctx.letterSpacing = style.letterSpacing === 'normal' ? '0px' : style.letterSpacing;
           const metrics = ctx.measureText(element.textContent || '');
           const ascent = metrics.fontBoundingBoxAscent ?? parseFloat(style.fontSize) * .8;
           const descent = metrics.fontBoundingBoxDescent ?? parseFloat(style.fontSize) * .2;
-          // The mask shares the lettering's transformed coordinate space. Keep
-          // editorial stretching on its parent, independent of entry motion.
-          const scaleX = bounds.width / Math.max(1, canvas.clientWidth);
-          const scaleY = bounds.height / Math.max(1, canvas.clientHeight);
-          const baseline = (rect.height / scaleY - ascent - descent) / 2 + ascent;
+          const baseline = (element.offsetHeight - ascent - descent) / 2 + ascent;
           ctx.save();
-          ctx.translate(rect.left - bounds.left, rect.top - bounds.top);
-          ctx.scale(scaleX, scaleY);
+          ctx.translate(element.offsetLeft - bounds.left, element.offsetTop - bounds.top);
           ctx.fillText(element.textContent || '', 0, baseline);
           ctx.restore();
         });

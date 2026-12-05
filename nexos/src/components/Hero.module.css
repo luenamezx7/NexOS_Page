@@ -111,7 +111,10 @@
 
 .presenceShape > [data-shader-text] { justify-self: center; }
 
-.presenceShader { position: absolute; inset: 0; }
+/* Rock Salt draws well outside its line box: give the mask room on every side.
+   The canvas is a replaced element, so it needs explicit size, not just inset. */
+.presenceShader { position: absolute; top: -.6em; left: -.4em; }
+.presenceShape > .presenceShader { width: calc(100% + .8em) !important; height: calc(100% + 1.2em) !important; }
 .presenceShape:has(> [data-shader-state='ready']) > [data-shader-text] { background-image: none; }
 
 @media (max-width: 767px) {

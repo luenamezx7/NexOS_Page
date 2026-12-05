@@ -14,7 +14,7 @@ for (const width of [390, 1440]) {
     await expect(page.locator('#hero-title')).toHaveText('Conectamos IA ao seu negócio e ampliamos seus resultados');
     await expect(shader).toHaveAttribute('data-shader-state', 'ready');
     await expect(shader).toHaveAttribute('data-shader-playing', 'true');
-    const pixels = await shader.evaluate(canvas => new Promise<{ colored: number; pink: number; clear: number; total: number; middleClear: boolean; error: number }>(resolve => {
+    const pixels = await shader.evaluate(canvas => new Promise<{ colored: number; pink: number; clear: number; total: number; edgeInk: number; error: number }>(resolve => {
       const element = canvas as HTMLCanvasElement;
       const gl = element.getContext('webgl')!;
       const original = gl.drawArrays;
@@ -22,7 +22,7 @@ for (const width of [390, 1440]) {
         original.apply(gl, args);
         const data = new Uint8Array(element.width * element.height * 4);
         gl.readPixels(0, 0, element.width, element.height, gl.RGBA, gl.UNSIGNED_BYTE, data);
-        let colored = 0, pink = 0, clear = 0, middleClear = true;
+        let colored = 0, pink = 0, clear = 0, edgeInk = 0;
         for (let i = 0; i < data.length; i += 4) {
           if (data[i + 3] === 0) clear++;
           if (data[i + 3] > 128 && Math.max(data[i], data[i + 1], data[i + 2]) - Math.min(data[i], data[i + 1], data[i + 2]) > 10) {
@@ -30,14 +30,17 @@ for (const width of [390, 1440]) {
             if (data[i] >= data[i + 2] && data[i + 2] >= data[i + 1]) pink++;
           }
         }
-        for (let y = 0; y < element.height; y++) {
-          if (data[(y * element.width + Math.floor(element.width / 2)) * 4 + 3] !== 0) middleClear = false;
+        // Ink touching the canvas border means a letter is being cut off.
+        for (let i = 0; i < data.length; i += 4) {
+          const x = (i / 4) % element.width, y = Math.floor(i / 4 / element.width);
+          if (data[i + 3] > 32 && (x === 0 || y === 0 || x === element.width - 1 || y === element.height - 1)) edgeInk++;
         }
         gl.drawArrays = original;
-        resolve({ colored, pink, clear, total: element.width * element.height, middleClear, error: gl.getError() });
+        resolve({ colored, pink, clear, total: element.width * element.height, edgeInk, error: gl.getError() });
       };
     }));
     expect(pixels.error).toBe(0);
+    expect(pixels.edgeInk).toBe(0);
     expect(pixels.colored).toBeGreaterThan(100);
     expect(pixels.pink / pixels.colored).toBeGreaterThan(.95);
     expect(pixels.clear / pixels.total).toBeGreaterThan(.5);
