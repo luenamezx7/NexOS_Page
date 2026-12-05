@@ -55,7 +55,7 @@ export const organizationData = {
         postalCode: '75643-242',
         addressCountry: 'BR',
       },
-      sameAs: ['https://www.instagram.com/_nexoslab/'],
+      sameAs: ['https://www.instagram.com/b2wide/'],
     },
     {
       '@type': 'WebSite',

@@ -895,10 +895,7 @@ button {
 }
 
 .gradient-accent-text {
-  background: var(--visor-text-gradient);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--pink-text);
 }
 
 .gradient-accent-border {
@@ -1094,37 +1091,14 @@ select.field-input option {
 }
 .dark .landing-page { --landing-accent: var(--palette-ink); --landing-edge-tint: #00000025; --gradient-heading: linear-gradient(105deg, #ffffff, #d9d8dc); background-color: var(--bg-base); }
 .landing-page :where(h1, h2, h3), .service-page :where(h1, h2, h3) { font-family: var(--font-display); text-wrap: balance; overflow-wrap: break-word; }
-/* One continuous ramp across each marketing title, even when the text wraps. */
-:is(.landing-page, .service-page) :is(h1, h2):not([data-blur-reveal]):not(.sr-only) {
-  background-image: var(--gradient-heading);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
-}
-:is(.landing-page, .service-page) :is(h1, h2):not([data-blur-reveal]) :where(span, a) {
-  -webkit-text-fill-color: transparent;
-}
-/* A positioned highlight paints on its own layer: the parent's clipped gradient
-   cannot paint through it on narrow lines. Give the foreground its own ink. */
-:is(.landing-page, .service-page) :is(h1, h2) [data-highlight-ink] {
-  background: var(--gradient-heading);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-/* WideChat uses solid ink so its secondary line can stay quietly grey. */
-.landing-page #widechat-title { background-image: none; color: var(--color-ink); -webkit-text-fill-color: var(--color-ink); }
 /* BlurReveal renders each glyph separately, so each letter samples the same title-wide ramp. */
 :is(.landing-page, .service-page) :is(h1, h2)[data-blur-reveal] [data-blur-letter] {
   color: var(--heading-letter-color);
   -webkit-text-fill-color: var(--heading-letter-color);
 }
 @media (forced-colors: active) {
-  :is(.landing-page, .service-page) :is(h1, h2):not([data-blur-reveal]):not(.sr-only) { background-image: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
   :is(.landing-page, .service-page) :is(h1, h2):not([data-blur-reveal]) :where(span, a),
   :is(.landing-page, .service-page) :is(h1, h2)[data-blur-reveal] [data-blur-letter] { color: CanvasText; -webkit-text-fill-color: CanvasText; }
-  :is(.landing-page, .service-page) :is(h1, h2) [data-highlight-ink] { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; }
 }
 .landing-page footer { background: var(--color-canvas); }
 .landing-page .btn-primary-nex, .landing-page .btn-primary-glow { font-family: var(--font-sans); letter-spacing: 0; font-weight: 600; }
@@ -1200,13 +1174,13 @@ select.field-input option {
 .hero-text-link:hover { color: var(--color-ink); text-decoration: underline; }
 .hero-text-link:focus-visible { outline: 2px solid var(--ring); outline-offset: 5px; border-radius: 4px; }
 .hero-text-link svg { transition: transform 300ms var(--ease-fluid); }
-.hero-accent { background: var(--visor-text-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.hero-accent { color: var(--pink-text); }
 .hero-text-link:hover svg { transform: translate(3px, -3px); }
 .hero-coordinate { position: absolute; right: 40px; bottom: 40px; font: 11px var(--font-mono); letter-spacing: 0.12em; color: var(--muted-foreground); writing-mode: vertical-rl; }
 .landing-hero .tech-badge { padding: 0; border: none; background: none; color: var(--muted-foreground); letter-spacing: 0.1em; }
 .landing-hero .tech-badge-dot { background: var(--display-rose); box-shadow: 0 0 8px color-mix(in srgb, var(--display-rose) 30%, transparent); border-radius: 1px; }
 .intro-flow { opacity: 0.65; mask-image: radial-gradient(ellipse at center, #00000033 18%, black 78%); }
-.intro-accent, .intro-brand-name { background: var(--visor-text-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.intro-accent, .intro-brand-name { color: var(--pink-text); }
 .intro-copy { text-align: center; }
 .intro-brand { display: inline-flex; gap: 8px; align-items: flex-start; margin-bottom: 32px; font-family: var(--font-display); font-size: clamp(32px, 3.4vw, 48px); font-weight: 700; letter-spacing: -0.05em; }
 .intro-brand > .intro-registration { font: 12px var(--font-mono); margin-top: 8px; color: var(--display-purple); }
@@ -1378,7 +1352,7 @@ html:not(.dark) .waves-entry-stars { opacity: 0.28; }
 .sky-cloud-three { top: 2%; right: -5%; width: 45%; height: 28%; opacity: 0.4; }
 .site-shell { position: relative; z-index: 1; min-height: 100dvh; padding-bottom: var(--cookie-banner-space, 0px); }
 .site-shell :where(.page-surface, .landing-page) { background-color: transparent; }
-.brand-heading { background: var(--visor-text-gradient); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.brand-heading { color: var(--pink-text); }
 .digital-label { font-family: var(--font-mono); letter-spacing: 0.04em; }
 .font-mono { font-family: var(--font-mono); }
 .page-title { font-size: clamp(30px, 4vw, 48px); font-weight: 800; font-stretch: 85%; line-height: 1.12; }
@@ -1574,7 +1548,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 /* The hero is the exception to the page-wide heading gradient: only its changing word glows. */
 .landing-page .hero-heading { background: none !important; color: #fff !important; -webkit-text-fill-color: #fff !important; }
 .landing-page .hero-heading .hero-title-line { color: #fff; -webkit-text-fill-color: #fff; }
-.landing-page .hero-heading [data-typing-word] > span:first-child { background: linear-gradient(105deg, #ff3f9f 0%, #ffaad8 55%, #ffffff 100%); background-clip: text; -webkit-background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+.landing-page .hero-heading [data-typing-word] > span:first-child { color: #ff67b4; -webkit-text-fill-color: #ff67b4; }
 .landing-page .hero-heading [data-typing-word] .cursor { -webkit-text-fill-color: initial; }
 /* White highlights stay readable on the hero's dark background. */
 .hero-heading [data-accent-word] [data-blur-letter] { color: var(--heading-letter-color); }
@@ -1816,8 +1790,6 @@ html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: n
 .landing-hero .hero-heading .hero-title-line {
   width: fit-content;
   margin-inline: auto;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.32) 100%);
-  mask-image: linear-gradient(90deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.32) 100%);
 }
 @media (forced-colors: active) {
   .landing-hero .hero-heading .hero-title-line { -webkit-mask-image: none; mask-image: none; }
@@ -1857,3 +1829,11 @@ html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: n
     line-height: var(--type-title-leading);
   }
 }
+
+/* Fluid drawers: every <details> animates open and closed (FluidDetails covers other browsers). */
+@supports (interpolate-size: allow-keywords) {
+  details { interpolate-size: allow-keywords; }
+  details::details-content { block-size: 0; overflow: clip; transition: block-size 260ms cubic-bezier(.22, 1, .36, 1), content-visibility 260ms allow-discrete; }
+  details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) { details::details-content { transition: none; } }

@@ -8,7 +8,7 @@ export const PLATE_USES = [
   {
     id: 'instagram', name: 'Instagram', caption: 'Seu perfil a um gesto.',
     description: 'Leve quem está no seu espaço ao Instagram da marca para conhecer seu trabalho e acompanhar as novidades.',
-    demoUrl: 'https://www.instagram.com/_nexoslab/',
+    demoUrl: 'https://www.instagram.com/b2wide/',
   },
   {
     id: 'whatsapp', name: 'WhatsApp', caption: 'Uma conversa mais perto.',

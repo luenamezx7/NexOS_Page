@@ -60,40 +60,53 @@
 @media(prefers-reduced-motion: reduce) { .plan { transition: none; }.plan:hover { transform: none; } }
 
 /* One floating card holds both the invitation and the questions. */
-.quizSection { --color-canvas: var(--bg-surface); --color-ink: var(--palette-ink); --text-secondary: var(--palette-muted); --surface-raised: var(--bg-card); --surface-line: var(--palette-border); --detail-text: var(--palette-ink); --field-surface: var(--bg-surface); z-index: 1; width: min(1200px, calc(100% - 80px)); margin: -144px auto 0; overflow: hidden; overflow-anchor: none; border: 0; border-radius: 32px; background: var(--bg-card); color-scheme: dark; }
+.quizSection { --color-canvas: var(--bg-surface); --color-ink: var(--palette-ink); --text-secondary: var(--palette-muted); --surface-raised: var(--bg-card); --surface-line: var(--palette-border); --detail-text: var(--palette-ink); --field-surface: var(--bg-surface); width: 100%; margin: 0; overflow: hidden; overflow-anchor: none; border: 0; border-radius: 0; background: transparent; color-scheme: dark; }
 .quizSection::before { display: none; }
-.quizInner { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: start; gap: clamp(32px, 5vw, 80px); padding: clamp(32px, 4vw, 48px); }
-.quizIntro { max-width: 520px; }
 .quizCard { width: 100%; color: var(--palette-ink); }
 .quizCard > p:not(.stepCount) { line-height: 1.6; }
 .quizCard h3 { outline: none; }
 .quizCard h3:focus-visible { outline: 2px solid var(--detail-text); outline-offset: 5px; }
-.quizCard .quizOptions button { color: var(--palette-ink); background: var(--bg-surface); }
-.quizCard .quizOptions button:hover { background: var(--bg-elevated); }
-.quizCard .quizOptions button[aria-pressed='true'] { background: color-mix(in srgb, var(--palette-cta) 22%, var(--bg-surface)); border-color: var(--palette-highlight); }
 .quizCard .back:disabled { opacity: .35; }
 .quizCard { gap: 16px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
-.quizProgress { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.quizProgress span { display: block; width: 100%; height: 100%; background: var(--palette-ink); transform-origin: left center; transition: transform 260ms cubic-bezier(.22, 1, .36, 1); }
-.quizStepLabel { margin: 4px 0 0; color: var(--text-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
-.quizCard .quizOptions { gap: 4px; }
-.quizCard .quizOptions button { border: 0; border-radius: 8px; background: color-mix(in srgb, var(--palette-ink) 4%, transparent); transition: background-color 200ms ease; }
-.quizCard .quizOptions button[aria-pressed='true'] { background: color-mix(in srgb, var(--palette-ink) 15%, transparent); }
-.quizCard .quizOptions button:hover { background: color-mix(in srgb, var(--palette-ink) 8%, transparent); }
 .quizCard .quizActions { justify-content: flex-start; }
-.quizCard .quizActions .back:disabled { display: none; }
 .contactFields { display: grid; gap: 18px; }
 .contactFields label { display: grid; gap: 8px; font-size: 15px; font-weight: 650; }
 .contactFields input { min-height: 48px; background: var(--bg-surface); color: var(--palette-ink); border-color: var(--palette-border); }
 .contactFields .privacyNote a { text-decoration: underline; text-underline-offset: 3px; }
 .quizCard button:focus-visible, .contactFields a:focus-visible { outline: 2px solid var(--palette-highlight); outline-offset: 3px; }
+.quizInner { width: 100%; padding: 0; }
+.quizCard { align-content: start; padding: clamp(32px, 4vw, 52px); }
+.quizProgress { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.quizProgress span { height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--palette-ink) 14%, transparent); transition: background-color 260ms ease; }
+.quizProgress span[data-state='done'] { background: var(--palette-cta); }
+.quizProgress span[data-state='current'] { background: color-mix(in srgb, var(--palette-cta) 45%, transparent); }
+.quizStepLabel { color: var(--text-secondary); font-size: 13px; font-variant-numeric: tabular-nums; }
+.quizStep { display: grid; gap: 24px; animation: quizIn 320ms cubic-bezier(.22, 1, .36, 1); }
+.quizStep h3 { min-height: 2.5em; }
+@keyframes quizIn { from { opacity: 0; transform: translateX(16px); } }
+.quizCard .quizOptions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.quizCard .quizOptions button { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr; align-content: space-between; align-items: start; gap: 18px 8px; min-height: 148px; padding: 18px; border: 1px solid color-mix(in srgb, var(--palette-ink) 14%, transparent); border-radius: 18px; background: color-mix(in srgb, var(--palette-ink) 4%, transparent); font-size: 16px; line-height: 1.4; transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease; }
+.quizCard .quizOptions button > span:nth-child(2) { grid-column: 1 / -1; align-self: end; }
+.quizKey { grid-area: 1 / 1; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: color-mix(in srgb, var(--palette-ink) 10%, transparent); font-size: 13px; font-weight: 700; }
+.quizArrow { grid-area: 1 / 2; justify-self: end; opacity: .35; transition: opacity 200ms ease, transform 200ms ease; }
+.quizCard .quizOptions button:hover { border-color: var(--palette-cta); background: color-mix(in srgb, var(--palette-cta) 12%, transparent); transform: translateY(-2px); }
+.quizCard .quizOptions button:hover .quizArrow { opacity: 1; transform: translateX(3px); }
+.quizCard .quizOptions button[aria-pressed='true'] { border-color: var(--palette-cta); background: color-mix(in srgb, var(--palette-cta) 20%, transparent); }
+.quizCard .quizOptions button:is(:hover, [aria-pressed='true']) .quizKey { background: var(--palette-cta); color: var(--palette-cta-ink); }
+.quizCard .quizActions .back:disabled { display: none; }
 @media (max-width: 767px) {
-  .quizSection { width: calc(100% - 40px); margin-top: -100px; border-radius: 24px; }
-  .quizInner { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
   .quizCard { min-height: 440px; }
-  .quizIntro .kicker, .quizIntro .explainer { display: none; }
-  .quizIntro h2 { font-size: clamp(24px, 7vw, 30px); line-height: 1.15; }
+  .quizCard .quizOptions { grid-template-columns: 1fr; gap: 8px; }
+  .quizCard .quizOptions button { grid-template-columns: auto 1fr auto; grid-template-rows: auto; align-items: center; align-content: center; gap: 12px; min-height: 64px; padding: 12px 14px; font-size: 15px; }
+  .quizCard .quizOptions button > span:nth-child(2) { grid-column: 2; align-self: center; }
+  .quizKey { grid-area: auto; }
+  .quizArrow { grid-area: auto; }
 }
 @media (forced-colors: active) { .quizSection { background: Canvas; color: CanvasText; } .quizSection::before { display: none; } }
-@media (prefers-reduced-motion: reduce) { .quizProgress span, .quizCard .quizOptions button { transition: none; } }
-@media (forced-colors: active) { .quizProgress { border: 1px solid CanvasText; } .quizProgress span { background: Highlight; } }
+@media (prefers-reduced-motion: reduce) { .quizProgress span, .quizCard .quizOptions button, .quizArrow { transition: none; } .quizStep { animation: none; } }
+@media (forced-colors: active) { .quizProgress { border: 1px solid CanvasText; } .quizProgress span[data-state='done'] { background: Highlight; } }
+/* Beat the global pill button style inside the quiz. */
+.quizSection .quizCard .quizOptions button { border-radius: 18px !important; }
+.quizSection .quizCard .submit { margin-top: 0; border-radius: 12px !important; background: #fff !important; color: #111 !important; }
+.quizSection .success a.submit { margin: 0 16px 0 0; text-decoration: none; }
+.quizSection .error a { text-decoration: underline; }

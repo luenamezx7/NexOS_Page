@@ -52,10 +52,7 @@
   font-weight: 750;
   letter-spacing: -0.02em;
    line-height: 1.2;
-   background: var(--visor-text-gradient);
-   background-clip: text;
-   -webkit-background-clip: text;
-   color: transparent;
+   color: var(--pink-text);
 }
 .meta {
   margin-top: 2px;

@@ -59,7 +59,7 @@ export const config: SiteConfig = {
       { label: 'Política de Cookies', href: '/cookies' },
     ],
     social: [
-      { label: 'Instagram', href: 'https://www.instagram.com/_nexoslab?stkn=ODZob2M2azAwYTFz&utm_source=qr', icon: 'Instagram' },
+      { label: 'Instagram', href: 'https://www.instagram.com/b2wide/', icon: 'Instagram' },
     ],
   },
   whatsapp,

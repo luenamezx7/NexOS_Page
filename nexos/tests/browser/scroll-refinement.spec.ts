@@ -85,7 +85,7 @@ for (const theme of ['light', 'dark']) {
         }
       }
       const instagram = page.getByRole('region', { name: 'Visite nosso Instagram.' });
-      await expect(instagram.getByRole('link', { name: 'Visitar Instagram' })).toHaveAttribute('href', /^https:\/\/www.instagram.com\/_nexoslab/);
+      await expect(instagram.getByRole('link', { name: 'Visitar Instagram' })).toHaveAttribute('href', /^https:\/\/www.instagram.com\/b2wide/);
       await expect(instagram.getByRole('link', { name: 'Visitar Instagram' })).toHaveAttribute('target', '_blank');
       await instagram.scrollIntoViewIfNeeded();
       await page.screenshot({ path: testInfo.outputPath(`instagram-${theme}-${width}.png`) });

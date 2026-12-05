@@ -12,6 +12,7 @@ import { useSectionScroll } from './SmoothScrollProvider';
 import { useLocale } from '@/lib/locale';
 import Image from 'next/image';
 import styles from './Hero.module.css';
+import { rockSalt } from '@/lib/site-fonts';
 import { useHeroChoreography } from './use-hero-choreography';
 import { GlowingBadge } from './unlumen-ui/primitives/glowing-badge';
 import { ShaderBackground } from './ui/simplex-noise-bubblegum';
@@ -94,7 +95,7 @@ export const Hero = forwardRef<HTMLElement, { className?: string }>(function Her
             role="img"
             aria-label={avatarWord[locale].join('')}
             data-reduced-motion={reducedMotion}
-          ><span className={styles.presenceShape} data-presence-shape><span data-shader-text data-presence-half="left" aria-hidden="true">{avatarWord[locale][0]}</span><span data-shader-text data-presence-half="right" aria-hidden="true">{avatarWord[locale][1]}</span>
+          ><span className={`${styles.presenceShape} ${rockSalt.className}`} data-presence-shape><span data-shader-text data-presence-half="left" aria-hidden="true">{avatarWord[locale][0]}</span><span data-shader-text data-presence-half="right" aria-hidden="true">{avatarWord[locale][1]}</span>
             <ShaderBackground key={locale} className={styles.presenceShader} colors={presenceColors} textMask paused={!showHero} />
             </span>
           </span>

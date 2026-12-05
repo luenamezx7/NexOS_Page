@@ -4,11 +4,8 @@
 }
 
 .titleAccent {
-  background: var(--gradient-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  -webkit-text-fill-color: transparent;
+  color: #ff67b4;
+  -webkit-text-fill-color: #ff67b4;
 }
 
 .eyebrow {
@@ -185,3 +182,9 @@
 .hero:global(.landing-hero.oceanic-surface) {
   background: var(--hero-handoff-surface, #f5f3f1);
 }
+
+/* Handwritten "presença": no vertical stretch or tight tracking. */
+.avatarWord .presenceShape { font-weight: 400; font-size: .74em; line-height: 1.8; letter-spacing: 0; transform: rotate(-4deg); }
+/* Keep both halves clear of the character. */
+.avatarWord .presenceShape { font-size: .6em; gap: 210px; }
+@media (max-width: 767px) { .avatarWord .presenceShape { font-size: .54em; gap: 34vw; } }

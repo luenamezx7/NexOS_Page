@@ -13,6 +13,7 @@ import { googleSans } from '@/lib/site-fonts';
 import { LocaleProvider } from '@/lib/locale';
 import { RouteLoadingProgress } from '@/components/RouteLoadingProgress';
 import { ScrollProgress } from '@/components/ScrollProgress';
+import { FluidDetails } from '@/components/FluidDetails';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -73,6 +74,7 @@ export default function RootLayout({
         </noscript>
           <LocaleProvider><RouteLoadingProgress /><ScrollProgress /><SmoothScrollProvider>
             <SiteAtmosphere />
+            <FluidDetails />
             <div className="site-shell"><CookieConsentProvider>{children}</CookieConsentProvider></div>
           </SmoothScrollProvider></LocaleProvider>
       </body>
