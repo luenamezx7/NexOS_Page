@@ -15,6 +15,8 @@
      (anchored at the top) lowers the horizon glow behind the character and
      leaves dark sky behind the headline. */
   filter: saturate(.55) hue-rotate(24deg) contrast(1.15) brightness(.82);
+  /* Set on scroll by HeroBackground: the landscape trails the page. */
+  translate: 0 var(--hero-parallax, 0px);
   transform: scale(1.22);
   transform-origin: 50% 0%;
 }

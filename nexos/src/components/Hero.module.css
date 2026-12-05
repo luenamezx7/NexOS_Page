@@ -97,8 +97,7 @@
 .presenceShape {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 84px;
+  grid-template-columns: auto;
   transform: scale(.96, 1.4);
   transform-origin: center;
 }
@@ -110,14 +109,7 @@
   background-clip: text;
 }
 
-.presenceShape > [data-presence-half='left'] {
-  justify-self: end;
-}
-
-.presenceShape > [data-presence-half='right'] {
-  justify-self: start;
-  background-position: right center;
-}
+.presenceShape > [data-shader-text] { justify-self: center; }
 
 .presenceShader { position: absolute; inset: 0; }
 .presenceShape:has(> [data-shader-state='ready']) > [data-shader-text] { background-image: none; }
@@ -127,7 +119,6 @@
     font-size: clamp(46px, 13.5vw, 80px);
     top: 29%;
   }
-  .presenceShape { gap: clamp(72px, 23vw, 112px); transform: scale(.94, 1.55); }
   .avatarFrame { width: min(100%, 326px); }
 }
 .avatarWord[data-reduced-motion='true'] { opacity: 1 !important; }
@@ -185,6 +176,7 @@
 
 /* Handwritten "presença": no vertical stretch or tight tracking. */
 .avatarWord .presenceShape { font-weight: 400; font-size: .74em; line-height: 1.8; letter-spacing: 0; transform: rotate(-4deg); }
-/* Keep both halves clear of the character. */
-.avatarWord .presenceShape { font-size: .6em; gap: 210px; }
-@media (max-width: 767px) { .avatarWord .presenceShape { font-size: .54em; gap: 34vw; } }
+/* "Presença" over "Digital", behind the character at shoulder height. */
+.avatarWord { z-index: 0; top: 27%; }
+.avatarWord .presenceShape { grid-template-columns: auto; gap: 0; font-size: .74em; line-height: 1.15; }
+@media (max-width: 767px) { .avatarWord .presenceShape { font-size: 1.14em; } }

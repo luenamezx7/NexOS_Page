@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-11-28T17:54:43.492Z",
         "reason": "Claude: line 28 sets background:none and solid #fff fill; overrides an older gradient, renders as solid white (verified in critique browser pass)"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/Hero.module.css"
+        ],
+        "createdAt": "2026-12-05T21:08:07.421Z",
+        "reason": "Intentional: fallback fill of the hero 'Presença' shader word, which the user asked to keep"
       }
     ]
   }

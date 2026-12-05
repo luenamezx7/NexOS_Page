@@ -41,7 +41,6 @@ for (const width of [390, 1440]) {
     expect(pixels.colored).toBeGreaterThan(100);
     expect(pixels.pink / pixels.colored).toBeGreaterThan(.95);
     expect(pixels.clear / pixels.total).toBeGreaterThan(.5);
-    expect(pixels.middleClear).toBe(true);
     const frame = Number(await shader.getAttribute('data-shader-frame'));
     await expect.poll(async () => Number(await shader.getAttribute('data-shader-frame'))).toBeGreaterThan(frame + 2);
     await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
@@ -85,5 +84,5 @@ test('missing WebGL retains the original gradient and readable text', async ({ p
   const shader = await openWord(page);
   await expect(shader).toHaveAttribute('data-shader-state', 'fallback');
   await expect(page.locator('[data-shader-text]').first()).not.toHaveCSS('background-image', 'none');
-  await expect(page.locator('[data-avatar-word]')).toHaveAttribute('aria-label', 'Presença');
+  await expect(page.locator('[data-avatar-word]')).toHaveAttribute('aria-label', 'Presença Digital');
 });
