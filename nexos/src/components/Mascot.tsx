@@ -8,7 +8,7 @@ export type MascotState = (typeof MASCOT_STATES)[number];
 const RATIO = 760 / 660;
 
 /**
- * The CrazyFlow mascot in one of its animated states. `clara` artwork (dark body) is shown on light
+ * The B2WIDE mascot in one of its animated states. `clara` artwork (dark body) is shown on light
  * themes and `escura` (cream body) when `.dark` is active, so no filter tricks are needed.
  */
 export function Mascot({ state = 'parado', size = 96, className, label }: { state?: MascotState; size?: number; className?: string; label?: string }) {

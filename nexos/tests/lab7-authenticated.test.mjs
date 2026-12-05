@@ -42,7 +42,7 @@ test('LAB 7: header reflects a real persisted session, image, mobile actions and
       return { name: pair.slice(0, equals), value: pair.slice(equals + 1), url: SITE, httpOnly: true, sameSite: 'Lax' };
     }));
     const page = await context.newPage();
-    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.goto(SITE);
     await expect(page.locator('[data-presentation]')).toHaveCount(0, { timeout: 15000 });
     await expect(page.locator('header [data-account-state]')).toHaveAttribute('data-account-state', 'authenticated');
@@ -58,7 +58,7 @@ test('LAB 7: header reflects a real persisted session, image, mobile actions and
     await expect(profile.locator('img')).toHaveAttribute('src', `${SITE}/favicon.png`);
     await page.setViewportSize({ width: 375, height: 844 });
     await page.getByRole('button', { name: 'Abrir menu' }).click();
-    const menu = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
+    const menu = page.getByRole('dialog', { name: 'Explore a B2WIDE' });
     await expect(menu.getByRole('link', { name: 'Segurança da conta' })).toHaveAttribute('href', '/portal/seguranca');
     await menu.getByRole('button', { name: 'Sair da conta' }).click();
     await page.waitForURL(`${SITE}/portal/acesso`);

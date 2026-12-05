@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-const site = new URL(process.env.AUTH_SMOKE_URL || 'https://nexoslab.online');
+const site = new URL(process.env.AUTH_SMOKE_URL || 'https://b2wide.com.br');
 assert.equal(site.protocol, 'https:', 'A homologação remota exige HTTPS.');
 const origin = site.origin;
 const request = (path, options = {}) => fetch(new URL(path, origin), {
@@ -41,7 +41,7 @@ test('produção: cookies forjados não contornam a entrada nem autenticam APIs'
     assert.equal(response.status, 303);
     assert.equal(new URL(response.headers.get('location'), origin).searchParams.get('next'), path);
   }
-  const forged = await request('/conta', { headers: { Cookie: '__Secure-crazyflow.session_token=forged; __Host-crazyflow-clearance=forged' } });
+  const forged = await request('/conta', { headers: { Cookie: '__Secure-b2wide.session_token=forged; __Host-b2wide-clearance=forged' } });
   assert.equal(forged.status, 303);
   assert.equal((await request('/api/account/profile')).status, 401);
   assert.equal((await request('/api/auth/session')).status, 401);
@@ -52,7 +52,7 @@ test('produção: um desafio válido com token Cloudflare falso é recusado sem 
   const challenge = await request('/verificar');
   assert.equal(challenge.status, 200);
   const cookie = challenge.headers.getSetCookie().map(value => value.split(';')[0]).join('; ');
-  assert.ok(cookie.includes('__Host-crazyflow-entry='));
+  assert.ok(cookie.includes('__Host-b2wide-entry='));
   const response = await request('/api/security/entry', {
     method: 'POST', headers: { Origin: origin, 'Content-Type': 'application/json', Cookie: cookie },
     body: JSON.stringify({ token: 'invalid-entry-smoke-token', next: '/' }),

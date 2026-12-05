@@ -9,7 +9,7 @@ export function GET() {
     (
       <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between', width: '100%', height: '100%', padding: '64px 72px', background: SITE_PALETTE.background, color: SITE_PALETTE.ink }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 28 }}>
-          <span style={{ fontSize: 58, fontWeight: 700 }}>CrazyFlow</span>
+          <span style={{ fontSize: 58, fontWeight: 700 }}>B2WIDE</span>
           <span style={{ color: SITE_PALETTE.highlight }}>Performance e Escala</span>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', fontSize: 68, fontWeight: 700, lineHeight: 1.1 }}>

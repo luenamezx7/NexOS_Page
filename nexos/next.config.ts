@@ -35,8 +35,8 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/:path*',
-        has: [{ type: 'host', value: 'www.nexoslab.online' }],
-        destination: 'https://nexoslab.online/:path*',
+        has: [{ type: 'host', value: 'www.b2wide.com.br' }],
+        destination: 'https://b2wide.com.br/:path*',
         permanent: true,
       },
       { source: '/entrar', destination: '/portal/acesso', permanent: true },

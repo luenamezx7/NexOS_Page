@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
 test('www preserves callback path and query', async ({ request }) => {
-  const response = await request.get('/portal/acesso?callbackUrl=%2Fconta', { headers: { Host: 'www.nexoslab.online' }, maxRedirects: 0 });
+  const response = await request.get('/portal/acesso?callbackUrl=%2Fconta', { headers: { Host: 'www.b2wide.com.br' }, maxRedirects: 0 });
   expect(response.status()).toBe(308);
-  expect(response.headers().location).toBe('https://nexoslab.online/portal/acesso?callbackUrl=%2Fconta');
+  expect(response.headers().location).toBe('https://b2wide.com.br/portal/acesso?callbackUrl=%2Fconta');
 });
 
 test('public registration and social options stay absent, including the old signup URL', async ({ page }) => {
@@ -52,7 +52,7 @@ for (const width of [390, 1280]) {
   test(`login remains accessible when session verification fails at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     await page.route('**/api/auth/get-session', route => route.fulfill({ status: 503, json: { message: 'Unavailable' } }));
     await page.goto('/');
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0);

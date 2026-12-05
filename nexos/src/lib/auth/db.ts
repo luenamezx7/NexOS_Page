@@ -24,7 +24,7 @@ import { SUPABASE_CA } from './supabase-ca';
  * O `PostgresDialect` do Kysely aceita `pool` como função justamente para isso,
  * então não é preciso nenhum truque de proxy: o pool nasce na primeira consulta.
  */
-const globalForPool = globalThis as unknown as { __crazyflowPgPool?: Pool };
+const globalForPool = globalThis as unknown as { __b2widePgPool?: Pool };
 
 function connectionString(): string {
   const url = process.env.DATABASE_URL?.trim();
@@ -46,8 +46,8 @@ function secureConnectionString(): string {
 
 /** Cria (ou reaproveita, em dev) o pool. Chamado pelo Kysely na 1ª consulta. */
 export function createPool(): Pool {
-  if (!globalForPool.__crazyflowPgPool) {
-    globalForPool.__crazyflowPgPool = new Pool({
+  if (!globalForPool.__b2widePgPool) {
+    globalForPool.__b2widePgPool = new Pool({
       connectionString: secureConnectionString(),
       // Serverless: uma função = poucas requisições concorrentes.
       max: Number(process.env.DATABASE_POOL_MAX ?? 2),
@@ -60,7 +60,7 @@ export function createPool(): Pool {
       },
     });
   }
-  return globalForPool.__crazyflowPgPool;
+  return globalForPool.__b2widePgPool;
 }
 
 export function isDatabaseConfigured(): boolean {

@@ -56,7 +56,7 @@ export function ContactForm() {
   return <section id="contact" className={`${styles.section} ${styles.quizSection}`} aria-labelledby="contact-title" tabIndex={-1}>
     <div className={`${styles.inner} ${styles.quizInner}`}>
       <div className={styles.quizIntro}>
-        <p className={styles.kicker}>{t('Quiz CrazyFlow')}</p>
+        <p className={styles.kicker}>{t('Quiz B2WIDE')}</p>
         <h2 id="contact-title">{t('Vamos entender o que seu negócio precisa?')}</h2>
         <p className={styles.explainer}>{t('Responda a oito perguntas e veja uma sugestão inicial. Você decide depois se quer conversar com a equipe.')}</p>
       </div>

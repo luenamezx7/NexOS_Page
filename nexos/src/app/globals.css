@@ -9,7 +9,7 @@
 @tailwind utilities;
 
 /* ============================================================
-   CrazyFlow — Digital / OLED identity
+   B2WIDE — Digital / OLED identity
    Base: charcoal · OLED black · electric pink and white
    Layers: stars 0, content 1, navigation 40–50, dialogs top layer.
    Perf rule: animate ONLY transform + opacity. No giant blurs.
@@ -40,7 +40,7 @@
 }
 
 :root {
-  /* CrazyFlow brand tokens. Legacy palette aliases below keep existing components in sync. */
+  /* B2WIDE brand tokens. Legacy palette aliases below keep existing components in sync. */
   --bg-base: #000000;
   --bg-surface: #000000;
   --bg-card: #000000;
@@ -1628,7 +1628,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
   .hero-heading [data-accent-word] [data-blur-letter] { color: CanvasText; }
 }
 
-/* CrazyFlow: one reading column, with the catalogue below the primary action. */
+/* B2WIDE: one reading column, with the catalogue below the primary action. */
 .landing-hero .hero-container { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; justify-items: center; max-width: 848px; gap: 48px; padding: 132px 40px 80px; }
 .landing-hero .hero-copy { min-width: 0; width: 100%; margin: 0; text-align: center; }
 .landing-hero .hero-heading { font-size: clamp(40px, 4.6vw, 68px); max-width: 20ch; margin: 0 auto; text-align: center; }

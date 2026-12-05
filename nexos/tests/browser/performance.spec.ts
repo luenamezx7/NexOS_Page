@@ -107,5 +107,5 @@ test('header público não consulta sessão durante a carga inicial', async ({ p
 test('CTA final oferece contato comercial por e-mail', async ({ page }) => {
   await page.goto('/');
   await enterPresentation(page);
-  await expect(page.locator('#cta-final a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:nexosperformance@gmail.com');
+  await expect(page.locator('#cta-final a[href^="mailto:"]')).toHaveAttribute('href', 'mailto:suporte@b2wide.com.br');
 });

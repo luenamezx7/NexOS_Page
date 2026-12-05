@@ -7,7 +7,7 @@ import { proxy } from '../src/proxy.ts';
 import { GET } from '../src/app/verificar/route.ts';
 import { POST } from '../src/app/api/security/entry/route.ts';
 
-const site = 'https://nexoslab.online';
+const site = 'https://b2wide.com.br';
 const userAgent = 'Entry security test';
 const keys = ['SITE_ENTRY_ENFORCED', 'SITE_URL', 'BETTER_AUTH_SECRET', 'TURNSTILE_SECRET_KEY', 'NEXT_PUBLIC_TURNSTILE_SITE_KEY', 'DATABASE_URL'];
 let original;
@@ -48,7 +48,7 @@ test('return destinations cannot redirect externally or recurse through the chal
 
 test('fresh visits, RSC/prefetch, forged cookies and private routes cannot receive page content', async () => {
   for (const path of ['/', '/placa-nfc?from=one', '/portal/acesso', '/conta']) {
-    for (const headers of [{}, { RSC: '1', 'Next-Router-Prefetch': '1', Accept: 'text/x-component' }, { Cookie: '__Host-crazyflow-clearance=forged' }]) {
+    for (const headers of [{}, { RSC: '1', 'Next-Router-Prefetch': '1', Accept: 'text/x-component' }, { Cookie: '__Host-b2wide-clearance=forged' }]) {
       const response = await proxy(request(path, { headers }));
       assert.equal(response.status, 303, path);
       assert.equal(new URL(response.headers.get('location')).pathname, '/verificar');
@@ -57,9 +57,9 @@ test('fresh visits, RSC/prefetch, forged cookies and private routes cannot recei
     }
   }
   const { token } = createEntryToken('clearance', userAgent);
-  const response = await proxy(request('/', { headers: { Cookie: `__Host-crazyflow-clearance=${token}` } }));
+  const response = await proxy(request('/', { headers: { Cookie: `__Host-b2wide-clearance=${token}` } }));
   assert.equal(response.headers.get('x-middleware-next'), '1');
-  const session = await proxy(request('/conta', { headers: { Cookie: `__Host-crazyflow-clearance=${token}` } }));
+  const session = await proxy(request('/conta', { headers: { Cookie: `__Host-b2wide-clearance=${token}` } }));
   assert.equal(new URL(session.headers.get('location')).pathname, '/portal/acesso');
 });
 
@@ -88,7 +88,7 @@ test('verification requires same origin and a valid challenge before contacting 
 test('only verified hostname, action and browser challenge can mint clearance; failures stay closed', async t => {
   const challenge = createEntryToken('challenge', userAgent);
   t.mock.method(pg.Pool.prototype, 'query', async () => ({ rows: [{ count: 1, lastRequest: String(Date.now()) }] }));
-  let result = { success: true, hostname: 'nexoslab.online', action: ENTRY_ACTION, cdata: challenge.claims.nonce };
+  let result = { success: true, hostname: 'b2wide.com.br', action: ENTRY_ACTION, cdata: challenge.claims.nonce };
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify');
     assert.equal(options.body.get('response'), 'cloudflare-test-token');
@@ -105,7 +105,7 @@ test('only verified hostname, action and browser challenge can mint clearance; f
   const response = await POST(post('cloudflare-test-token', challenge.token));
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { redirectTo: '/placa-nfc?from=entry' });
-  const cookie = response.cookies.get('__Host-crazyflow-clearance');
+  const cookie = response.cookies.get('__Host-b2wide-clearance');
   assert.ok(readEntryToken(cookie.value, 'clearance', userAgent));
   assert.match(response.headers.get('set-cookie'), /HttpOnly/i);
   assert.match(response.headers.get('set-cookie'), /SameSite=lax/i);
@@ -140,7 +140,7 @@ test('o origin direto e recusado, mas preview (outro host) continua permitido', 
   assert.equal(new URL(direct.headers.get('location') ?? 'http://x/').pathname, '/');
 
   // preview: host diferente do canônico -> permitido mesmo sem cf-ray
-  const preview = await proxy(new NextRequest('https://crazyflow-git-branch.vercel.app/', {
+  const preview = await proxy(new NextRequest('https://b2wide-git-branch.vercel.app/', {
     headers: { 'user-agent': userAgent },
   }));
   assert.equal(preview.status, 303, 'preview deve cair no gate, e nao em 403 de origin');

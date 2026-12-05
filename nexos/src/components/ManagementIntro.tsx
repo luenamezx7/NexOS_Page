@@ -27,7 +27,7 @@ export function ManagementIntro() {
   }, [active]);
 
   const example = heroSolutionExamples[current];
-  return <ul ref={list} className={styles.popups} aria-label={t('SOLUÇÕES CrazyFlow')} aria-live="off" data-hero-solution-popups data-reveal={active}>
+  return <ul ref={list} className={styles.popups} aria-label={t('SOLUÇÕES B2WIDE')} aria-live="off" data-hero-solution-popups data-reveal={active}>
     <li className={styles.popup} data-solution-popup>
       <span key={example.id} className={styles.itemText} data-popup-copy>
         <span className={styles.label}>{t(example.label).split('/').map((part, index) => <span key={index}>{index > 0 && <><span>/</span><wbr /></>}{part}</span>)}</span>

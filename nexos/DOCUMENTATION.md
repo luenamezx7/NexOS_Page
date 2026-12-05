@@ -1,4 +1,4 @@
-# CrazyFlow — Documentação Técnica Focada no Funcionamento
+# B2WIDE — Documentação Técnica Focada no Funcionamento
 
 > Stack: **Next.js 16 App Router + React 19 + TypeScript + Tailwind v4 + Framer Motion + Asaas (Pix/Boleto/Cartão) + Notion + Supabase Auth + Resend**.
 
@@ -18,7 +18,7 @@ Autenticação:
 ```
 
 - **Estágios** `src/app/home-client.tsx:17`: `loading (2.2s orb) → intro (role/scroll para entrar) → main`. O `main` só monta após `stage==='main'`, evitando flash de conteúdo.
-- **Tema** `src/components/ThemeProvider.tsx:19`: `documentElement.classList.toggle('dark')` + `localStorage crazyflow-theme`. Default `dark`. Todo CSS usa `var(--color-canvas/ink)` que troca no `.dark`.
+- **Tema** `src/components/ThemeProvider.tsx:19`: `documentElement.classList.toggle('dark')` + `localStorage b2wide-theme`. Default `dark`. Todo CSS usa `var(--color-canvas/ink)` que troca no `.dark`.
 
 ---
 
@@ -233,7 +233,7 @@ SUPABASE_JWKS_URL=https://xxx.supabase.co/auth/v1/.well-known/jwks.json
 
 # Resend (e-mail transacional: boas-vindas, notificações)
 RESEND_API_KEY=re_...
-RESEND_FROM_EMAIL=CrazyFlow <noreply@nexoslab.online>
+RESEND_FROM_EMAIL=B2WIDE <noreply@b2wide.com.br>
 
 # Cloudflare Turnstile (proteção anti-bot)
 NEXT_PUBLIC_TURNSTILE_SITE_KEY=0x4...
@@ -284,7 +284,7 @@ supabase/migrations/20260928000003_orders_and_trigger.sql
 - [ ] Webhook Asaas cadastrado (opcional mas recomendado) para `PAYMENT_CONFIRMED`/`PAYMENT_RECEIVED`
 - [ ] `RESEND_API_KEY` configurada (Vercel + local) — para e-mails de boas-vindas
 - [ ] SMTP do Supabase configurado com a mesma key — para e-mails de auth
-- [ ] Domínio `nexoslab.online` verificado no Resend (SPF, DKIM, DMARC)
+- [ ] Domínio `b2wide.com.br` verificado no Resend (SPF, DKIM, DMARC)
 - [ ] `TURNSTILE_ENFORCED=true` em produção
 - [ ] `DASHBOARD_ADMIN_USER_IDS` preenchido com UUIDs dos admins
 - [ ] Teste: `GET /api/contact` → `{ok:true}` e `GET /api/checkout` → `{ok:true, hasKey:true}`
@@ -333,10 +333,10 @@ supabase/migrations/20260928000003_orders_and_trigger.sql
 - **Falha:** não impede login; próximo acesso tenta novamente
 
 ### Configuração do Resend
-- **Domínio:** `nexoslab.online` (verificado com SPF, DKIM, DMARC)
+- **Domínio:** `b2wide.com.br` (verificado com SPF, DKIM, DMARC)
 - **SMTP:** `smtp.resend.com:587` (username: `resend`, password: API key)
 - **API:** key com permissão de envio
-- **Remetente:** `CrazyFlow <noreply@nexoslab.online>`
+- **Remetente:** `B2WIDE <noreply@b2wide.com.br>`
 
 ---
 

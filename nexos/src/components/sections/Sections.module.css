@@ -25,8 +25,8 @@
 .contours { position: absolute; inset: 0; opacity: .42; mask-image: linear-gradient(90deg, #00000099, transparent 38%, transparent 62%, #000000bb); }
 .scene[data-scene="waves"] .scenery { background: radial-gradient(ellipse at 85% 45%, color-mix(in srgb, var(--visor-lilac) 12%, transparent), transparent 65%), radial-gradient(ellipse at 15% 70%, color-mix(in srgb, var(--visor-violet) 10%, transparent), transparent 60%); }
 :global(.dark) .scene[data-scene="waves"] .scenery { background: none; }
-.fieldImage { position: absolute; inset: -24px; background: url('/crazyflow-field.svg') center / cover no-repeat; opacity: .24; mask-image: linear-gradient(90deg, #00000099, transparent 26%, transparent 72%, #000000cc); }
-:global(.dark) .fieldImage { background-image: url('/crazyflow-field-dark.svg'); opacity: .3; }
+.fieldImage { position: absolute; inset: -24px; background: url('/b2wide-field.svg') center / cover no-repeat; opacity: .24; mask-image: linear-gradient(90deg, #00000099, transparent 26%, transparent 72%, #000000cc); }
+:global(.dark) .fieldImage { background-image: url('/b2wide-field-dark.svg'); opacity: .3; }
 .scene[data-scene="product"] .fieldImage { opacity: .32; mask-image: linear-gradient(90deg, transparent, #000000 12%, #000000 30%, transparent 49%); }
 .scene[data-scene="product"] .scenery { background: radial-gradient(ellipse at 12% 22%, rgba(var(--brand-accent-rgb), .16), transparent 45%), radial-gradient(ellipse at 95% 85%, rgba(var(--brand-secondary-rgb), .1), transparent 38%); }
 :global(.dark) .scene[data-scene="product"] .scenery { background: none; }

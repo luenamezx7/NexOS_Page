@@ -8,7 +8,7 @@ for (const profile of [
     test.setTimeout(180000);
     const context = await browser.newContext({ baseURL, viewport: { width: profile.width, height: profile.height }, hasTouch: profile.touch, reducedMotion: 'reduce' });
     await context.addInitScript(() => {
-      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { configurable: true, get: () => 1 });
       Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => 1 });
       const getContext = HTMLCanvasElement.prototype.getContext;

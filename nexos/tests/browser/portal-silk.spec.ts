@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.route('**/api/security/config', route => route.fulfill({ json: { required: false, configured: false, siteKey: '' } }));
 });
 
@@ -21,7 +21,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     const alignment = await page.locator('section[aria-labelledby="login-title"]').evaluate(section => {
       const panel = section.getBoundingClientRect();
       const frame = document.querySelector('[data-silk-frame]')!.getBoundingClientRect();
-      const brand = section.querySelector('a[aria-label="CrazyFlow — página inicial"]')!.getBoundingClientRect();
+      const brand = section.querySelector('a[aria-label="B2WIDE — página inicial"]')!.getBoundingClientRect();
       return { panel: panel.x + panel.width / 2, frame: frame.x + frame.width / 2, brand: brand.x + brand.width / 2, y: panel.y + panel.height / 2, frameY: frame.y + frame.height / 2 };
     });
     expect(Math.abs(alignment.panel - alignment.frame)).toBeLessThan(1);
@@ -135,7 +135,7 @@ test('high contrast and MFA retain usable controls; operator entry stays outside
 test('high-DPR and enlarged layout keep the canvas sharp and the panel centered', async ({ browser, baseURL }, info) => {
   const context = await browser.newContext({ viewport: { width: 720, height: 900 }, deviceScaleFactor: 3, reducedMotion: 'reduce' });
   try {
-    await context.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await context.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     const page = await context.newPage();
     await page.goto(`${baseURL}/portal/acesso`);
     const canvas = page.locator('[data-silk-background]');

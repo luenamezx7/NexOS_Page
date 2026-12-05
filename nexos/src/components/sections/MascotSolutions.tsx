@@ -10,13 +10,13 @@ import styles from './MascotSolutions.module.css';
 import { useLocale } from '@/lib/locale';
 
 const SUPPORT_CARDS = [
-  { id: 'conversation', bg: '#ff168d', ink: '#000000', muted: '#4a0026', kicker: 'Primeira conversa', title: 'Vamos entender seu negócio.', description: 'Converse com a CrazyFlow para escolher o que faz sentido para você.' },
-  { id: 'human', bg: '#ffffff', ink: '#111111', muted: '#5c5c63', kicker: 'Atendimento', title: 'Gente de verdade do outro lado.', description: 'Você fala com a equipe da CrazyFlow pelo WhatsApp, sem fila de robô.' },
+  { id: 'conversation', bg: '#ff168d', ink: '#000000', muted: '#4a0026', kicker: 'Primeira conversa', title: 'Vamos entender seu negócio.', description: 'Converse com a B2WIDE para escolher o que faz sentido para você.' },
+  { id: 'human', bg: '#ffffff', ink: '#111111', muted: '#5c5c63', kicker: 'Atendimento', title: 'Gente de verdade do outro lado.', description: 'Você fala com a equipe da B2WIDE pelo WhatsApp, sem fila de robô.' },
   { id: 'guidance', bg: '#000000', ink: '#ffffff', muted: '#b3b3b8', kicker: 'Placas', title: 'Orientação para usar sua placa.', description: 'Conte com a equipe para entender o acesso pelo NFC e QR Code.' },
   { id: 'scope', bg: '#7c3aed', ink: '#ffffff', muted: '#e3d6ff', kicker: 'Clareza', title: 'Tudo combinado antes de começar.', description: 'Escopo, etapas e valores alinhados com você, sem surpresa no caminho.' },
   { id: 'destination', bg: '#b9ef75', ink: '#000000', muted: '#344a1c', kicker: 'Destino da placa', title: 'Mudou o link? Fale com a gente.', description: 'A equipe confere as opções disponíveis para o destino da sua placa.' },
   { id: 'mobile', bg: '#ff7a1a', ink: '#1f0b00', muted: '#4d2300', kicker: 'Celular primeiro', title: 'Pensado para quem chega pelo celular.', description: 'Páginas leves para quem vem do Instagram, do WhatsApp ou da placa.' },
-  { id: 'project', bg: '#141414', ink: '#ffffff', muted: '#b3b3b8', kicker: 'Seu projeto', title: 'Dúvidas sobre o seu projeto?', description: 'Converse com a CrazyFlow para alinhar os próximos passos.' },
+  { id: 'project', bg: '#141414', ink: '#ffffff', muted: '#b3b3b8', kicker: 'Seu projeto', title: 'Dúvidas sobre o seu projeto?', description: 'Converse com a B2WIDE para alinhar os próximos passos.' },
   { id: 'after', bg: '#d7ecff', ink: '#06203a', muted: '#2d4a66', kicker: 'Depois da entrega', title: 'Seguimos juntos depois da entrega.', description: 'Ajustes e próximos passos combinados com você, no seu ritmo.' },
 ] as const;
 
@@ -118,13 +118,13 @@ export function MascotSolutions() {
       <div className={styles.guide} aria-hidden="true"><Image src="/images/avatars/Avatar_making_inviting_gesture_ecaa89cd_2K.png" alt="" width={1084} height={1451} sizes="(max-width: 767px) 120px, 200px" className={styles.guideImage} /></div>
       <div className={styles.headCopy}>
       <h2 id="mascot-solutions-title" data-heading-static data-scroll-fill-heading className={styles.title}><ScrollFillText lines={[t('Suporte para o próximo passo.')]} /></h2>
-      <ScrollReveal><p className={styles.intro}>{t('Da escolha da placa às dúvidas sobre o projeto, fale com a equipe da CrazyFlow.')}</p></ScrollReveal>
+      <ScrollReveal><p className={styles.intro}>{t('Da escolha da placa às dúvidas sobre o projeto, fale com a equipe da B2WIDE.')}</p></ScrollReveal>
       </div>
     </div>
     <TiltedGridHero
       images={items.map(item => ({ src: item.src, alt: `${item.title} ${item.description}` }))}
       manualStep={manualStep} className={styles.band} tileHeight={65} aspectRatio={1.45} gap={0} facets={1} axis={50} curve={34} fade={12} speed={6}
-      role="region" aria-label={t('Suporte da CrazyFlow')} aria-roledescription={t('Carrossel')}
+      role="region" aria-label={t('Suporte da B2WIDE')} aria-roledescription={t('Carrossel')}
     />
     <div className={styles.controls}>
       <button type="button" aria-label={t('Suporte anterior')} onClick={() => setManualStep(value => value - 1)}><ArrowLeft size={18} aria-hidden="true" /></button>

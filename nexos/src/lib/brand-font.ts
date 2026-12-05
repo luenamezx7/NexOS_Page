@@ -10,7 +10,7 @@ export const raithonRealm = localFont({
   preload: false,
 });
 
-/** Shared variable family for the CrazyFlow logo lockup. */
+/** Shared variable family for the B2WIDE logo lockup. */
 export const unbounded = localFont({
   src: '../../design-/FONTES/unbounded/Unbounded-VariableFont_wght.ttf',
   variable: '--font-header-logo',

@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 async function openHome(page: Page) {
   await page.addInitScript(() => {
-    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   });
   await page.goto('/#hero');
   const presentation = page.locator('dialog[data-presentation][open]');
@@ -272,7 +272,7 @@ test('EasyChat shows the iPhone 15 Pro mockup with the chat inside the screen', 
   expect(asset.ok()).toBe(true);
   const markup = await asset.text();
   expect(markup).not.toContain('base64');
-  expect(markup).toContain('crazyflowScreen');
+  expect(markup).toContain('b2wideScreen');
   const conversation = device.locator('[class*="messageMeta"]').first();
   await expect(conversation).toBeVisible();
   const inside = await page.evaluate(() => {

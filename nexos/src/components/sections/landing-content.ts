@@ -7,7 +7,7 @@ export const DEMO_METRICS = {
 export const DELIVERY_STEPS = {
   product: [
     { title: 'Conversa', body: 'Entendemos seu negócio, onde a placa será usada e o que seu cliente precisa encontrar.', detail: 'Uso + quantidade' },
-    { title: 'Personalização', body: 'Alinhamos a identidade da placa e o endereço de destino, que pode ser seu ou desenvolvido à parte pela CrazyFlow.', detail: 'Sua marca + seu endereço' },
+    { title: 'Personalização', body: 'Alinhamos a identidade da placa e o endereço de destino, que pode ser seu ou desenvolvido à parte pela B2WIDE.', detail: 'Sua marca + seu endereço' },
     { title: 'Preparação', body: 'Conferimos a arte e o acesso ao endereço configurado antes de finalizar a placa.', detail: 'Arte + acesso' },
     { title: 'Entrega', body: 'Combinamos o envio e orientamos a utilização no seu ponto de atendimento.', detail: 'Produto + orientação' },
   ],

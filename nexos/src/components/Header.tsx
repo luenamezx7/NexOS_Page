@@ -121,15 +121,15 @@ export function Header() {
     <header ref={headerRef} role="banner" className={styles.header} data-managed-section-links data-scrolled={scrolled} data-header-state="assembled" data-nav-surface="dark">
       <div className={styles.surface} aria-hidden="true" /><div className={styles.ring} aria-hidden="true" />
       <div className={styles.bar}>
-        <a href="#hero" aria-label={t('CrazyFlow, início')} className={styles.brand} onClick={event => { event.preventDefault(); navigate('#hero'); }}><BrandLogo surface="dark" /></a>
+        <a href="#hero" aria-label={t('B2WIDE, início')} className={styles.brand} onClick={event => { event.preventDefault(); navigate('#hero'); }}><BrandLogo surface="dark" /></a>
         <nav className={styles.desktopNav} aria-label={t('Navegação principal')}>
           {NAV_ITEMS.map(item => <a key={item.href} href={item.href} className={styles.navLink} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
         </nav>
         <div className={styles.actions}>
           <HeaderAccount open={dropdown === 'account'} onOpenChange={open => setDropdown(open ? 'account' : null)} />
           <LanguageSwitch open={dropdown === 'language'} onOpenChange={open => setDropdown(open ? 'language' : null)} />
-           <Button className={styles.contactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da CrazyFlow.'))} target="_blank" rel="noopener noreferrer" />}><NavigationGlass />{t('Conversar no WhatsApp')}</Button>
-           <a className={styles.quickContact} href={commercialHref(t('Olá! Quero conversar sobre as soluções da CrazyFlow.'))} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><NavigationGlass /><MessageCircle size={20} aria-hidden="true" /></a>
+           <Button className={styles.contactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" />}><NavigationGlass />{t('Conversar no WhatsApp')}</Button>
+           <a className={styles.quickContact} href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" aria-label={t('Conversar no WhatsApp')}><NavigationGlass /><MessageCircle size={20} aria-hidden="true" /></a>
            <button ref={triggerRef} type="button" className={styles.menuButton} data-navigation-glass="control" aria-label={t('Abrir menu')} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => { setDropdown(null); setMobileOpen(true); }}><span className={styles.menuGlyph} aria-hidden="true"><span /><span /></span></button>
         </div>
       </div>
@@ -143,11 +143,11 @@ export function Header() {
     }}>
       <div ref={panelRef} className={styles.mobilePanel} data-navigation-glass="panel">
          <NavigationGlass variant="panel" />
-         <div className={styles.mobileHeading}><span id="mobile-menu-title">{t('Explore a CrazyFlow')}</span><button type="button" className={styles.closeButton} data-navigation-glass="control" aria-label={t('Fechar menu')} onClick={closeMenu}><NavigationGlass /><X size={22} /></button></div>
+         <div className={styles.mobileHeading}><span id="mobile-menu-title">{t('Explore a B2WIDE')}</span><button type="button" className={styles.closeButton} data-navigation-glass="control" aria-label={t('Fechar menu')} onClick={closeMenu}><NavigationGlass /><X size={22} /></button></div>
          <div className={styles.mobileContent} data-mobile-menu-scroll>
           <nav aria-label={t('Navegação móvel')} className={styles.mobileNav}>
             {NAV_ITEMS.map(item => <a key={item.href} href={item.href} onClick={event => { event.preventDefault(); navigate(item.href); }}>{t(item.label)}</a>)}
-            <Button className={styles.mobileContactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da CrazyFlow.'))} target="_blank" rel="noopener noreferrer" />} onClick={closeMenu}><NavigationGlass />{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></Button>
+            <Button className={styles.mobileContactAction} render={<a href={commercialHref(t('Olá! Quero conversar sobre as soluções da B2WIDE.'))} target="_blank" rel="noopener noreferrer" />} onClick={closeMenu}><NavigationGlass />{t('Conversar no WhatsApp')} <ArrowUpRight size={18} aria-hidden="true" /></Button>
          </nav>
          <HeaderAccount expanded onNavigate={closeMenu} />
          </div>

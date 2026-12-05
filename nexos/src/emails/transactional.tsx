@@ -9,6 +9,6 @@ export function TransactionalEmail({ heading, message, actionLabel, url }: Trans
     <EmailAction href={url}>{actionLabel}</EmailAction>
     <Text style={emailStyles.small}>Se o botão não abrir, use este endereço:</Text>
     <Link href={url} style={emailStyles.link}>{url}</Link>
-    <Text style={emailStyles.small}>Se você não reconhece esta atividade, acesse a segurança da conta ou fale com nexosperformance@gmail.com.</Text>
+    <Text style={emailStyles.small}>Se você não reconhece esta atividade, acesse a segurança da conta ou fale com suporte@b2wide.com.br.</Text>
   </EmailLayout>;
 }

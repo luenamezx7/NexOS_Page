@@ -2,8 +2,8 @@ import { test, expect, type Page } from '@playwright/test';
 
 async function openHome(page: Page, theme?: 'dark' | 'light') {
   await page.addInitScript(theme => {
-    if (theme) localStorage.setItem('crazyflow-theme', theme);
-    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    if (theme) localStorage.setItem('b2wide-theme', theme);
+    localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
   }, theme);
   await page.goto('/');
   await expect(page.locator('[data-presentation]')).toHaveCount(0, { timeout: 15000 });
@@ -42,7 +42,7 @@ test('session loading, authenticated image/fallback, keyboard menu and logout er
   let release!: () => void;
   const wait = new Promise<void>(resolve => { release = resolve; });
   let signedOut = false;
-  const fixture = { user: { id: 'ui-fixture', name: 'Cliente CrazyFlow', email: 'ui@example.test', emailVerified: true, image: '/favicon.png', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }, session: { id: 'ui-session', userId: 'ui-fixture', token: 'ui-only', expiresAt: '2099-01-01T00:00:00.000Z', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } };
+  const fixture = { user: { id: 'ui-fixture', name: 'Cliente B2WIDE', email: 'ui@example.test', emailVerified: true, image: '/favicon.png', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }, session: { id: 'ui-session', userId: 'ui-fixture', token: 'ui-only', expiresAt: '2099-01-01T00:00:00.000Z', createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() } };
   await page.route('**/api/auth/get-session', async route => { await wait; await route.fulfill({ json: signedOut ? null : fixture }); });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
@@ -69,7 +69,7 @@ test('mobile modal traps focus, exposes guest text and restores scroll before an
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  const menu = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
+  const menu = page.getByRole('dialog', { name: 'Explore a B2WIDE' });
   await expect(menu).toBeVisible();
   await expect(menu.getByRole('link', { name: 'Minha conta', exact: true })).toHaveAttribute('href', '/portal/acesso');
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).toBe('hidden');

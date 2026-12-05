@@ -17,13 +17,13 @@ export function CustomerAuthPanel({ title, titleId, description, children, phase
           <Card className={styles.panel} data-auth-card tabIndex={-1}>
             <AuthTransition phase={phase} onComplete={onConfirmed} pendingLabel="Salvando nova senha. Aguarde." successLabel="Senha atualizada.">
             <CardHeader className={styles.panelHeader}>
-              <Link href="/" aria-label="CrazyFlow — página inicial" className={styles.loginBrand}><BrandLogo surface="auto" /></Link>
+              <Link href="/" aria-label="B2WIDE — página inicial" className={styles.loginBrand}><BrandLogo surface="auto" /></Link>
               <h1 id={titleId} className={styles.heading}>{title}</h1>
               <p className={styles.description}>{description}</p>
             </CardHeader>
             <CardContent className={styles.panelContent}>{children}</CardContent>
             <CardFooter className={styles.panelFooter}>
-              <p className={styles.mfaDescription}>Precisa de ajuda? <a href="mailto:nexosperformance@gmail.com" className="underline underline-offset-4">Fale com a CrazyFlow</a></p>
+              <p className={styles.mfaDescription}>Precisa de ajuda? <a href="mailto:suporte@b2wide.com.br" className="underline underline-offset-4">Fale com a B2WIDE</a></p>
               <Link href="/portal/acesso" className={styles.loginBack}>Voltar ao login</Link>
             </CardFooter>
             </AuthTransition>

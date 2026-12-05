@@ -26,14 +26,14 @@ export function ErrorScene({ digest, onRetry }: { digest?: string; onRetry: () =
           </button>
           <span className={styles.digit}>0</span>
         </div>
-        <p className={styles.kicker}>CrazyFlow / 500</p>
+        <p className={styles.kicker}>B2WIDE / 500</p>
         <h1 className={styles.title}>{t('Algo saiu do eixo.')}</h1>
         <p className={styles.lead} role="alert">{t('Tivemos um problema ao carregar esta página. Tente de novo; se continuar, fale com a gente.')}</p>
         {digest && <p className={styles.path}><span>{t('Código do erro')}</span> <code>{digest}</code></p>}
         <div className={styles.actions}>
           <button type="button" className="btn-primary-nex" onClick={onRetry}><RotateCcw size={16} aria-hidden="true" /> {t('Tentar novamente')}</button>
           <Link href="/" className="page-text-link">{t('Voltar ao site')}</Link>
-          <a href="mailto:nexosperformance@gmail.com" className="page-text-link">{t('Falar com a CrazyFlow')} <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a href="mailto:suporte@b2wide.com.br" className="page-text-link">{t('Falar com a B2WIDE')} <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
       </main>
       <PageFooter />

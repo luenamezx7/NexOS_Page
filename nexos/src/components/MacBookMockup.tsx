@@ -5,7 +5,7 @@ import { motion } from 'motion/react';
 import { usePrefersReducedMotion as useReducedMotion } from '@/lib/use-prefers-reduced-motion';
 
 // ============================================================
-// CrazyFlow — MacBook Air 13 — Figma ORIGINAL
+// B2WIDE — MacBook Air 13 — Figma ORIGINAL
 // Fonte: Figma Community "MacBook Air 13 Free Figma Mockups (99% Vector)"
 // URL: https://www.figma.com/design/JIvK9di4d5ZMSaA1xGcp2S/...?node-id=4-4
 // Arquivo: public/mackbook_1.svg (export direto do Figma, viewBox 2180x1324)

@@ -37,10 +37,10 @@ const run = randomUUID();
 const origin = 'http://localhost:3212';
 const password = `${randomUUID()}-Aa9!`;
 const newPassword = `${randomUUID()}-Zz8?`;
-const takenEmail = `crazyflow-signup-taken-${run}@example.com`;
-const pendingEmail = `crazyflow-signup-pending-${run}@example.com`;
-const unusedEmail = `crazyflow-signup-unused-${run}@example.com`;
-const recoverEmail = `crazyflow-recovery-${run}@example.com`;
+const takenEmail = `b2wide-signup-taken-${run}@example.com`;
+const pendingEmail = `b2wide-signup-pending-${run}@example.com`;
+const unusedEmail = `b2wide-signup-unused-${run}@example.com`;
+const recoverEmail = `b2wide-recovery-${run}@example.com`;
 const fixtures = [];
 let server;
 

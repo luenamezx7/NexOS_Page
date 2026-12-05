@@ -38,7 +38,7 @@ test('local customer portal renders glass with an authorized disposable session'
       const pair = cookie.split(';')[0], index = pair.indexOf('=');
       return { name: pair.slice(0, index), value: pair.slice(index + 1), url: site.origin, httpOnly: true, secure: false, sameSite: 'Lax' };
     }));
-    await context.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await context.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     const page = await context.newPage();
     const failures = [];
     page.on('pageerror', error => failures.push(error.message));

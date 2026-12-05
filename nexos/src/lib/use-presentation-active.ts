@@ -5,8 +5,8 @@ import { useSyncExternalStore } from 'react';
 export const PRESENTATION_SELECTOR = 'dialog[data-presentation][open]';
 
 function subscribe(callback: () => void) {
-  document.addEventListener('crazyflow-entry-change', callback);
-  return () => document.removeEventListener('crazyflow-entry-change', callback);
+  document.addEventListener('b2wide-entry-change', callback);
+  return () => document.removeEventListener('b2wide-entry-change', callback);
 }
 
 export function usePresentationActive() {

@@ -8,13 +8,13 @@ async function main() {
   const key = process.env.RESEND_API_KEY?.trim();
   if (!key) throw new Error('RESEND_API_KEY ausente.');
   const resend = new Resend(key);
-  const from = process.env.RESEND_FROM_EMAIL || 'CrazyFlow <noreply@nexoslab.online>';
+  const from = process.env.RESEND_FROM_EMAIL || 'B2WIDE <noreply@b2wide.com.br>';
   const templates = ['Boas-vindas', 'Confirmação de e-mail', 'Novo login', 'Código de verificação', 'Redefinição de senha', 'Alerta 2FA', 'Notificação geral'];
   let passed = 0;
   for (const heading of templates) {
     try {
-      const { data, error } = await resend.emails.send({ from, to: ['delivered@resend.dev'], subject: `[Teste CrazyFlow] ${heading}`,
-        react: createElement(TransactionalEmail, { heading, message: 'Teste de template e transporte. Este e-mail não contém um token de autenticação válido.', actionLabel: 'Abrir CrazyFlow', url: 'https://nexoslab.online' }),
+      const { data, error } = await resend.emails.send({ from, to: ['delivered@resend.dev'], subject: `[Teste B2WIDE] ${heading}`,
+        react: createElement(TransactionalEmail, { heading, message: 'Teste de template e transporte. Este e-mail não contém um token de autenticação válido.', actionLabel: 'Abrir B2WIDE', url: 'https://b2wide.com.br' }),
         text: `${heading}\n\nTeste de template e transporte, sem token válido.`,
       });
       console.log(`${heading}: ${!error && data?.id ? 'aceito pelo Resend' : 'falha de envio'}`);

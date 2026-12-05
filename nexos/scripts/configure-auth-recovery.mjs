@@ -23,7 +23,7 @@ async function getConfig() {
 const before = await getConfig();
 const changes = {
   mailer_templates_recovery_content: template,
-  mailer_subjects_recovery: 'Redefina sua senha no CrazyFlow',
+  mailer_subjects_recovery: 'Redefina sua senha no B2WIDE',
 };
 if (process.argv.includes('--check')) {
   assert.equal(before.mailer_templates_recovery_content, template, 'Recovery template body is not configured');

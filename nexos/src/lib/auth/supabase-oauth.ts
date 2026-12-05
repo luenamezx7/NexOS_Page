@@ -30,7 +30,7 @@ export function supabaseOAuth(options: SupabaseOAuthOptions) {
     signal: AbortSignal.timeout(15000), cache: 'no-store', redirect: 'error',
   });
   return {
-    id: 'crazyflow-supabase-oauth',
+    id: 'b2wide-supabase-oauth',
     endpoints: {
       signInSupabase: createAuthEndpoint('/sign-in/supabase', {
         method: 'POST', body: z.object({ provider: z.enum(['google', 'github']),
@@ -125,7 +125,7 @@ export function supabaseOAuth(options: SupabaseOAuthOptions) {
         }
         if (!result?.data) throw ctx.redirect(errorURL);
         await setSessionCookie(ctx, result.data);
-        // O hook crazyflow-security intercepta este redirect e exige TOTP quando ativo.
+        // O hook b2wide-security intercepta este redirect e exige TOTP quando ativo.
         throw ctx.redirect(new URL(destination, origin).href);
       }),
     },

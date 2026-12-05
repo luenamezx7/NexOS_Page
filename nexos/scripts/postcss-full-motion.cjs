@@ -1,6 +1,6 @@
 /** Apply the site's explicit full-motion policy while retaining responsive/contrast rules. */
 module.exports = () => ({
-  postcssPlugin: 'crazyflow-full-motion',
+  postcssPlugin: 'b2wide-full-motion',
   OnceExit(root, { list }) {
     root.walkAtRules('media', rule => {
       if (!/prefers-reduced-motion/.test(rule.params)) return;

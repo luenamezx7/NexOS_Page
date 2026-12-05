@@ -10,8 +10,8 @@ export interface NotificationPayload {
   detail: string;
 }
 const HEADINGS: Record<NotificationPayload['kind'], string> = {
-  welcome: 'Boas-vindas à CrazyFlow', login: 'Novo acesso à sua conta CrazyFlow',
-  security: 'Alerta de segurança da CrazyFlow', notice: 'Notificação da CrazyFlow',
+  welcome: 'Boas-vindas à B2WIDE', login: 'Novo acesso à sua conta B2WIDE',
+  security: 'Alerta de segurança da B2WIDE', notice: 'Notificação da B2WIDE',
 };
 
 export async function enqueueNotification(userId: string, eventKey: string, payload: NotificationPayload): Promise<void> {

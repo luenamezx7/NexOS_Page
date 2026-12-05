@@ -7,7 +7,7 @@ for (const theme of ['light', 'dark']) {
   for (const width of [390, 1366]) {
     test(`${theme} / ${width}px: only fibers appear behind the hero content`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
-      await page.addInitScript(theme => localStorage.setItem('crazyflow-theme', theme), theme);
+      await page.addInitScript(theme => localStorage.setItem('b2wide-theme', theme), theme);
       await page.goto('/');
       const intro = page.locator('dialog[data-presentation]');
       if (await intro.isVisible()) await dismissPresentation(page);

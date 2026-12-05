@@ -43,7 +43,7 @@ export function EasyWayIntegrations() {
     return () => io.disconnect();
   }, []);
 
-  return <figure className={styles.figure} aria-label={t('Pontos do negócio conectados pela CrazyFlow')}>
+  return <figure className={styles.figure} aria-label={t('Pontos do negócio conectados pela B2WIDE')}>
     <div ref={ref} className={styles.diagram} data-integrations data-active={active || undefined} data-hot={hot ?? undefined}>
       <svg className={styles.web} viewBox="0 0 400 400" aria-hidden="true">
         <defs>
@@ -68,7 +68,7 @@ export function EasyWayIntegrations() {
 
       <div className={styles.center} data-integration-center>
         <span className={styles.ring} aria-hidden="true" /><span className={`${styles.ring} ${styles.ring2}`} aria-hidden="true" />
-        <span role="img" aria-label="Logo CrazyFlow" className={styles.wordmark}>crazy<span className={styles.way} data-brand-way>flow</span></span>
+        <span role="img" aria-label="Logo B2WIDE" className={styles.wordmark}>B2<span className={styles.way} data-brand-way>WIDE</span></span>
       </div>
 
       <ul className={styles.apps} aria-label={t('Pontos do seu negócio')}>

@@ -56,16 +56,16 @@ test('JSON limits count UTF-8 bytes and reject malformed JSON', async () => {
 
 test('same-origin protection rejects missing, foreign and cross-site origins', () => {
   const previous = process.env.NEXT_PUBLIC_SITE_URL;
-  process.env.NEXT_PUBLIC_SITE_URL = 'https://crazyflow.example';
+  process.env.NEXT_PUBLIC_SITE_URL = 'https://b2wide.example';
   try {
-    const make = headers => new Request('https://crazyflow.example/api/auth/login', { headers });
-    assert.equal(isSameOrigin(make({ Origin: 'https://crazyflow.example' })), true);
-    assert.equal(isSameOrigin(make({ Origin: 'https://www.crazyflow.example' })), true);
+    const make = headers => new Request('https://b2wide.example/api/auth/login', { headers });
+    assert.equal(isSameOrigin(make({ Origin: 'https://b2wide.example' })), true);
+    assert.equal(isSameOrigin(make({ Origin: 'https://www.b2wide.example' })), true);
     assert.equal(isSameOrigin(make({})), false);
     assert.equal(isSameOrigin(make({ Origin: null })), false);
     assert.equal(isSameOrigin(make({ Origin: 'https://attacker.example' })), false);
-    assert.equal(isSameOrigin(make({ Origin: 'https://crazyflow.example', 'Sec-Fetch-Site': 'cross-site' })), false);
-    assert.equal(isSameOrigin(make({ Origin: 'http://crazyflow.example' })), false);
+    assert.equal(isSameOrigin(make({ Origin: 'https://b2wide.example', 'Sec-Fetch-Site': 'cross-site' })), false);
+    assert.equal(isSameOrigin(make({ Origin: 'http://b2wide.example' })), false);
   } finally {
     if (previous === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
     else process.env.NEXT_PUBLIC_SITE_URL = previous;

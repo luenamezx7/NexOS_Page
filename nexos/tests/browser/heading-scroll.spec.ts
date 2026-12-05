@@ -4,7 +4,7 @@ import { enterPresentation } from './helpers/presentation';
 test.setTimeout(60000);
 
 async function openHome(page: Page) {
-  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.goto('/');
   await enterPresentation(page);
   await expect(page.locator('#hero-title')).toHaveCSS('opacity', '1');
@@ -61,7 +61,7 @@ test('language changes and route navigation rebuild heading motion without hidin
   page.on('pageerror', error => errors.push(error.message));
   await openHome(page);
   for (const locale of ['en', 'es', 'pt']) {
-    await page.evaluate(value => { localStorage.setItem('easyway-language', value); window.dispatchEvent(new Event('easyway-language-change')); }, locale);
+    await page.evaluate(value => { localStorage.setItem('b2wide-language', value); window.dispatchEvent(new Event('b2wide-language-change')); }, locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale === 'pt' ? 'pt-BR' : locale);
     await expect(page.locator('#cta-title')).toHaveAttribute('data-scroll-fill-heading');
     await expect(page.locator('#cta-title')).not.toHaveAttribute('data-heading-scroll');

@@ -5,7 +5,7 @@ declare global { interface Window { waveProbe: WaveProbe } }
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
     window.waveProbe = { draws: 0, programs: 0 };
     const draw = WebGLRenderingContext.prototype.drawElements;
     WebGLRenderingContext.prototype.drawElements = function (...args) {

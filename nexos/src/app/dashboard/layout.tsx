@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Dashboard Técnica — CrazyFlow',
+  title: 'Dashboard Técnica — B2WIDE',
   robots: { index: false, follow: false },
 };
 

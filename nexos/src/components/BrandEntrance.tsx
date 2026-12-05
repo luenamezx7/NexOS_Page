@@ -17,7 +17,7 @@ interface BrandEntranceProps {
 }
 
 /** Server-rendered cover prevents the hero flashing before the opening fade. */
-export const INTRO_SEEN_KEY = 'crazyflow-intro-seen';
+export const INTRO_SEEN_KEY = 'b2wide-intro-seen';
 // Runs before the cover paints so a returning visitor never sees it flash.
 const introSeenBootstrap = `try{if(sessionStorage.getItem('${INTRO_SEEN_KEY}'))document.documentElement.dataset.introSeen='1'}catch(e){}`;
 
@@ -68,7 +68,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     const ceiling = duration + 700;
     const htmlOverflow = document.documentElement.style.overflow;
     const bodyOverflow = document.body.style.overflow;
-    const notify = () => document.dispatchEvent(new Event('crazyflow-entry-change'));
+    const notify = () => document.dispatchEvent(new Event('b2wide-entry-change'));
     const later = (callback: () => void, ms: number) => {
       const timer = setTimeout(() => { timers.delete(timer); callback(); }, ms);
       timers.add(timer);
@@ -141,7 +141,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       warmTimer = later(warm, 120);
       revealTimer = later(reveal, Math.max(120, deadline - now - 1700));
     };
-    dialog.addEventListener('crazyflow-presentation-ready', scheduleEnd);
+    dialog.addEventListener('b2wide-presentation-ready', scheduleEnd);
     const start = () => {
       if (disposed || completed || leaving || started) return;
       started = true;
@@ -170,7 +170,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       disposed = true;
       cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
-      dialog.removeEventListener('crazyflow-presentation-ready', scheduleEnd);
+      dialog.removeEventListener('b2wide-presentation-ready', scheduleEnd);
       exitRef.current = null;
       completeRef.current = null;
       // Strict Mode replays effects while retaining the same DOM. Keep that
@@ -200,7 +200,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       suppressHydrationWarning
       data-phase={phase}
       data-lenis-prevent
-       aria-label={t('Apresentação CrazyFlow')}
+       aria-label={t('Apresentação B2WIDE')}
       className={styles.dialog}
       onCancel={event => { event.preventDefault(); exitRef.current?.(); }}
       onClick={() => exitRef.current?.()}
@@ -210,7 +210,7 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
     >
       <div className={styles.stage}>
         <div className={styles.frame}>
-          <div role="img" aria-label={t('Mascote CrazyFlow')} className={styles.reveal}>
+          <div role="img" aria-label={t('Mascote B2WIDE')} className={styles.reveal}>
             {/* The header mark's own animation (flame + blink), pre-rendered to an animated WebP
                 (public/mascot-intro.webp, 2.4s, plays once). The browser animates images off the
                 main thread, so it stays smooth while the page hydrates behind the cover. */}

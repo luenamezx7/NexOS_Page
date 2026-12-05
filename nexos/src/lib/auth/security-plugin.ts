@@ -9,7 +9,7 @@ import { enqueueNotification, retryNotifications } from '@/lib/emails/notificati
 /** Após twoFactor: estende o desafio nativo a OAuth, Magic Link e Passkeys. */
 export function securityPlugin(notifications = true): BetterAuthPlugin {
   return {
-    id: 'crazyflow-security',
+    id: 'b2wide-security',
     hooks: { after: [{
       matcher: () => true,
       handler: createAuthMiddleware(async ctx => {

@@ -14,7 +14,7 @@ import { createPool } from '../src/lib/auth/db.ts';
 import { createAuth } from '../src/lib/auth/instance.ts';
 
 nextEnv.loadEnvConfig(process.cwd());
-const schema = `crazyflow_auth_test_${randomBytes(8).toString('hex')}`;
+const schema = `b2wide_auth_test_${randomBytes(8).toString('hex')}`;
 const SITE = 'http://localhost:3199';
 const PASSWORD = 'Test-Password-12345!';
 const messages = [];
@@ -35,7 +35,7 @@ class Jar {
 async function request(path, body, jar = new Jar(), options = {}) {
   const response = await (options.auth ?? auth).handler(new Request(`${SITE}/api/auth${path}`, {
     method: body === undefined ? 'GET' : 'POST',
-    headers: { Origin: SITE, 'Content-Type': 'application/json', 'User-Agent': 'CrazyFlow Integration',
+    headers: { Origin: SITE, 'Content-Type': 'application/json', 'User-Agent': 'B2WIDE Integration',
       'x-forwarded-for': options.ip ?? `192.0.2.${++ip}`, Cookie: jar.header(), ...options.headers },
     ...(body === undefined ? {} : { body: JSON.stringify(body) }),
   }));
@@ -194,7 +194,7 @@ test('OAuth GitHub simulado mantém callback, exige MFA e trata consentimento ca
     const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
     if (url.includes('github.com/login/oauth/access_token')) return Response.json({ access_token: 'test-only-token', token_type: 'bearer', scope: 'user:email' });
     if (url.includes('api.github.com/user/emails')) return Response.json([{ email: 'customer@example.test', verified: true, primary: true }]);
-    if (url.includes('api.github.com/user')) return Response.json({ id: 998877, login: 'crazyflow-test', name: 'Cliente', email: 'customer@example.test', avatar_url: null });
+    if (url.includes('api.github.com/user')) return Response.json({ id: 998877, login: 'b2wide-test', name: 'Cliente', email: 'customer@example.test', avatar_url: null });
     throw new Error('Unexpected external request in isolated OAuth test');
   });
   const oauthJar = new Jar();
@@ -483,7 +483,7 @@ test('distributed rate limits atomically enforce bursts and recover after expiry
   const outcomes = await Promise.all(Array.from({ length: 12 }, () => consumeLimit('integration', identity, 3, 60, scoped)));
   assert.equal(outcomes.filter(result => result.allowed).length, 3);
   assert.ok(outcomes.filter(result => !result.allowed).every(result => result.retryAfter > 0 && result.retryAfter <= 60));
-  await pool.query('update "rateLimit" set "lastRequest" = $1 where key like $2', [Date.now() - 61000, 'crazyflow:integration:%']);
+  await pool.query('update "rateLimit" set "lastRequest" = $1 where key like $2', [Date.now() - 61000, 'b2wide:integration:%']);
   assert.equal((await consumeLimit('integration', identity, 3, 60, scoped)).allowed, true);
 });
 
@@ -545,7 +545,7 @@ test('email code sign-in preserves MFA and bans', async () => {
   const id = (await signup.json()).user.id;
   await pool.query('update "user" set "emailVerified" = true where id = $1', [id]);
   const existing = await login(new Jar(), email);
-  const setup = await (await request('/two-factor/enable', { password: PASSWORD, issuer: 'CrazyFlow' }, existing)).json();
+  const setup = await (await request('/two-factor/enable', { password: PASSWORD, issuer: 'B2WIDE' }, existing)).json();
   const secret = new TextDecoder().decode(base32.decode(new URL(setup.totpURI).searchParams.get('secret')));
   assert.equal((await request('/two-factor/verify-totp', { code: await createOTP(secret).totp() }, existing)).status, 200);
   await request('/email-otp/send-verification-otp', { email, type: 'sign-in' }, new Jar(), { auth: restricted });

@@ -24,7 +24,7 @@ export function PageHeader({ children, accountOnly = false }: { children?: React
     <header className="page-header" role="banner" data-page-header>
       <NavigationGlass />
       <a href="#main-content" className="page-skip-link">{t('Pular para o conteúdo')}</a>
-       <Link href="/" className="page-header-brand" aria-label={`CrazyFlow — ${t('página inicial')}`}><BrandLogo surface="page" /></Link>
+       <Link href="/" className="page-header-brand" aria-label={`B2WIDE — ${t('página inicial')}`}><BrandLogo surface="page" /></Link>
        {!accountOnly && <nav className="page-header-nav" aria-label={t('Navegação de páginas')}>
          {PAGE_LINKS.map(({ href, label }) => <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{href === '/portal/acesso' && <ProfileOrb />}{t(label)}</Link>)}
        </nav>}
@@ -41,12 +41,12 @@ export function PageFooter() {
   const { t } = useLocale();
   return (
     <footer className="page-footer">
-      <p>© {new Date().getFullYear()} CrazyFlow.</p>
+      <p>© {new Date().getFullYear()} B2WIDE.</p>
        <nav aria-label={t('Links institucionais')}>
         <Link href="/privacidade">{t('Privacidade')}</Link>
         <Link href="/termos">{t('Termos')}</Link>
         <Link href="/cookies">Cookies</Link>
-        <a href="mailto:nexosperformance@gmail.com">{t('Fale com a CrazyFlow')} <ArrowUpRight size={13} aria-hidden="true" /></a>
+        <a href="mailto:suporte@b2wide.com.br">{t('Fale com a B2WIDE')} <ArrowUpRight size={13} aria-hidden="true" /></a>
       </nav>
     </footer>
   );

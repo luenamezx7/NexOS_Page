@@ -10,7 +10,7 @@ for (const profile of [
     test.setTimeout(120000);
     const context = await browser.newContext({ baseURL, hasTouch: profile.touch, isMobile: profile.touch, viewport: profile.touch ? { width: 390, height: 844 } : { width: 1280, height: 800 }, reducedMotion: 'reduce', ...(profile.embedded ? { userAgent: 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/130.0.0.0 Mobile Safari/537.36 Instagram' } : {}) });
     await context.addInitScript(() => {
-      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       Object.defineProperty(Navigator.prototype, 'hardwareConcurrency', { configurable: true, get: () => 1 });
       Object.defineProperty(Navigator.prototype, 'deviceMemory', { configurable: true, get: () => 1 });
     });

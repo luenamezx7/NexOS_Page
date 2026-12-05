@@ -1,4 +1,4 @@
-# CrazyFlow
+# B2WIDE
 
 ## Identidade
 
@@ -27,7 +27,7 @@ Google Sans, preto, branco e o rosa do logotipo formam a base. A navegação usa
 ## Motion
 
 - Usar 160 ms no feedback de controles e 250–400 ms nas transições de conteúdo. O conteúdo continua legível com movimento reduzido. As preferências já aprovadas para as cenas da home e os pop-ups seguem o documento mestre.
-- GSAP coordena as cenas de scroll existentes. Motion continua responsável por transições locais onde já é usado. Priorizar transform e opacidade, manter o gradiente na divisa do hero. A antiga seção de vídeo foi substituída pela comparação Sem CrazyFlow × Com CrazyFlow, com pares por necessidade e CTA de diagnóstico.
+- GSAP coordena as cenas de scroll existentes. Motion continua responsável por transições locais onde já é usado. Priorizar transform e opacidade, manter o gradiente na divisa do hero. A antiga seção de vídeo foi substituída pela comparação Sem B2WIDE × Com B2WIDE, com pares por necessidade e CTA de diagnóstico.
 
 ## Referências e evidência
 
@@ -37,7 +37,7 @@ Google Sans, preto, branco e o rosa do logotipo formam a base. A navegação usa
 
 ## Revisão OLED
 
-- A leitura do Inspo destacou o preto monocromático do KVS Studio. O Awwwards mostrou a Exo Ape usando fotografia em escala com navegação discreta. A CrazyFlow aplica o contraste ao próprio vídeo e mantém rosa, lima e Google Sans. [KVS Studio](https://kvs.services/) · [Exo Ape](https://www.exoape.com/)
+- A leitura do Inspo destacou o preto monocromático do KVS Studio. O Awwwards mostrou a Exo Ape usando fotografia em escala com navegação discreta. A B2WIDE aplica o contraste ao próprio vídeo e mantém rosa, lima e Google Sans. [KVS Studio](https://kvs.services/) · [Exo Ape](https://www.exoape.com/)
 - Magic UI Animated Beam conecta os nós do diagrama institucional. A versão local suspende o feixe fora de vista e mantém o traçado em movimento reduzido. A adaptação React Bits TextType dá ritmo ao título do hero. Os menus shadcn/Base UI preservam navegação por teclado.
 - No Chrome DevTools, a home renderizou sem overflow horizontal a 320, 390, 768, 1440 e 1920 px. A revisão OLED anterior verificou a borda branca de 1 px. O refinamento atual usa vidro noturno com tonalidade fria. A revisão de telas estreitas ajustou a quebra dos seletores de Mini-Sites e afastou os rótulos do diagrama das bordas. O painel de cookies continua sobreposto à parte inferior do hero no primeiro acesso.
 

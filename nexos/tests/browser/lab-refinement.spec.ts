@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
 });
 
 for (const width of [320, 390, 600, 767, 768, 1280, 1440]) {
@@ -58,7 +58,7 @@ test('support band pauses manually and offscreen and preserves messages with sys
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.locator('#mascot-solutions').scrollIntoViewIfNeeded();
   await expect(band).toHaveAttribute('data-running', 'false');
-  await expect(page.getByRole('region', { name: 'Suporte da CrazyFlow', exact: true })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Suporte da B2WIDE', exact: true })).toBeVisible();
   await expect(page.locator('#mascot-solutions li')).toHaveCount(4);
   await expect(page.locator('#mascot-solutions li').first()).toContainText('Vamos entender seu negócio.');
   await page.getByRole('button', { name: 'Pausar animação', exact: true }).click();
@@ -93,8 +93,8 @@ test('support card text fits the artwork in Portuguese, English and Spanish', as
   await section.scrollIntoViewIfNeeded();
   for (const locale of ['pt', 'en', 'es']) {
     await page.evaluate(value => {
-      localStorage.setItem('easyway-language', value);
-      window.dispatchEvent(new Event('easyway-language-change'));
+      localStorage.setItem('b2wide-language', value);
+      window.dispatchEvent(new Event('b2wide-language-change'));
     }, locale);
     await expect(page.locator('html')).toHaveAttribute('lang', locale === 'pt' ? 'pt-BR' : locale);
     await expect(section.locator('li')).toHaveCount(4);

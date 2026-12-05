@@ -4,7 +4,7 @@ for (const width of [320, 390, 932, 1440]) {
   test(`Silk recovery keeps one centered panel across form, success and missing link at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+    await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     let submissions = 0;
     await page.route('**/api/auth/reset-password', async route => {
       expect(route.request().postDataJSON().token).toBe('layout-fixture');
@@ -21,7 +21,7 @@ for (const width of [320, 390, 932, 1440]) {
       const geometry = await page.locator('section[aria-labelledby] > div').evaluate(element => {
         const bounds = element.getBoundingClientRect();
         const frame = document.querySelector('[data-silk-frame]')!.getBoundingClientRect();
-        const logo = element.querySelector('a[aria-label="CrazyFlow — página inicial"]')!.getBoundingClientRect();
+        const logo = element.querySelector('a[aria-label="B2WIDE — página inicial"]')!.getBoundingClientRect();
         return { center: bounds.x + bounds.width / 2, frameCenter: frame.x + frame.width / 2, logoCenter: logo.x + logo.width / 2, vertical: bounds.y + bounds.height / 2, frameVertical: frame.y + frame.height / 2, inset: parseFloat(getComputedStyle(element).paddingLeft), width: bounds.width, overflow: document.documentElement.scrollWidth > innerWidth };
       });
       expect(geometry.overflow).toBe(false);
@@ -50,7 +50,7 @@ for (const width of [320, 390, 932, 1440]) {
 
 test('invalid recovery links retain the same glass panel and allow returning to login', async ({ page }, info) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.addInitScript(() => localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
+  await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
   await page.route('**/api/auth/reset-password', route => route.fulfill({ status: 400, json: { code: 'INVALID_TOKEN', message: 'Invalid token' } }));
   await page.goto('/portal/redefinir?token=expired-fixture');
   await page.getByLabel('Nova senha', { exact: true }).fill('Test-Password-12345!');

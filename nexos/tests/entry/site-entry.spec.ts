@@ -4,7 +4,7 @@ import { createEntryToken } from '../../src/lib/site-entry';
 import { entryFixtureSecret } from '../../playwright.entry.config';
 
 test.beforeEach(async ({ page }) => {
-  await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'application/javascript', body: `window.turnstile={render:function(target,options){window.entryOptions=options;document.querySelector(target).innerHTML='<button type="button" id="test-verify">Verificação de teste</button>';document.querySelector('#test-verify').onclick=function(){options.callback('browser-fixture-token')};return 'fixture';}};window.crazyflowEntryReady();` }));
+  await page.route('https://challenges.cloudflare.com/**', route => route.fulfill({ contentType: 'application/javascript', body: `window.turnstile={render:function(target,options){window.entryOptions=options;document.querySelector(target).innerHTML='<button type="button" id="test-verify">Verificação de teste</button>';document.querySelector('#test-verify').onclick=function(){options.callback('browser-fixture-token')};return 'fixture';}};window.b2wideEntryReady();` }));
 });
 
 function clearance(userAgent: string) {
@@ -34,7 +34,7 @@ test('successful server confirmation opens the original page, and later navigati
   await page.route('**/api/security/entry', async route => {
     expect(route.request().postDataJSON()).toEqual({ token: 'browser-fixture-token', next: '/placa-nfc?campaign=test' });
     const userAgent = route.request().headers()['user-agent'];
-    await context.addCookies([{ name: 'crazyflow-clearance', value: clearance(userAgent), domain: 'localhost', path: '/', httpOnly: true, sameSite: 'Lax' }]);
+    await context.addCookies([{ name: 'b2wide-clearance', value: clearance(userAgent), domain: 'localhost', path: '/', httpOnly: true, sameSite: 'Lax' }]);
     await route.fulfill({ json: { redirectTo: '/placa-nfc?campaign=test' } });
   });
   await page.goto('/placa-nfc?campaign=test');
@@ -47,7 +47,7 @@ test('successful server confirmation opens the original page, and later navigati
 });
 
 test('rejected confirmation and forged clearance keep the visitor outside the application', async ({ page, context }) => {
-  await context.addCookies([{ name: 'crazyflow-clearance', value: createHmac('sha256', 'attacker').update('forged').digest('hex'), domain: 'localhost', path: '/' }]);
+  await context.addCookies([{ name: 'b2wide-clearance', value: createHmac('sha256', 'attacker').update('forged').digest('hex'), domain: 'localhost', path: '/' }]);
   await page.route('**/api/security/entry', route => route.fulfill({ status: 403, json: { error: 'Verificação recusada.' } }));
   await page.goto('/');
   await page.getByRole('button', { name: 'Verificação de teste' }).click();

@@ -69,11 +69,11 @@ test('first popup remains readable without JavaScript', async ({ browser }) => {
 });
 
 for (const [locale, heading, lastItem] of [
-  ['en', 'CrazyFlow SOLUTIONS', 'EasyChat | AI Chatbot', 'Explore solutions'],
-  ['es', 'SOLUCIONES CrazyFlow', 'EasyChat | Chatbot IA', 'Explorar soluciones'],
+  ['en', 'B2WIDE SOLUTIONS', 'EasyChat | AI Chatbot', 'Explore solutions'],
+  ['es', 'SOLUCIONES B2WIDE', 'EasyChat | Chatbot IA', 'Explorar soluciones'],
 ]) {
   test(`popups use ${locale} translations`, async ({ page }) => {
-    await page.addInitScript(language => localStorage.setItem('easyway-language', language), locale);
+    await page.addInitScript(language => localStorage.setItem('b2wide-language', language), locale);
     await page.goto('/');
     const panel = page.locator(panelSelector);
     await expect(panel).toHaveAttribute('aria-label', heading);

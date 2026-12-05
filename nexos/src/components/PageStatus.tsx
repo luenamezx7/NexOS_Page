@@ -14,12 +14,12 @@ export function PageStatus({ label, title, description, alert = false, mascot }:
       <main className="page-narrow page-status" id="main-content">
         <ScrollReveal preset="card" className="page-panel page-status-panel">
           <Mascot state={mascot ?? (alert ? 'pensando' : 'parado')} size={72} />
-          <p className="page-kicker">CrazyFlow / {label}</p>
+          <p className="page-kicker">B2WIDE / {label}</p>
           <h1 className="page-title">{title}</h1>
           <p role={alert ? 'alert' : undefined}>{description}</p>
           <div className="page-status-actions">
             <Link href="/" className="btn-primary-nex"><ArrowLeft size={16} aria-hidden="true" /> Voltar ao site</Link>
-            <a href="mailto:nexosperformance@gmail.com" className="page-text-link">Falar com a CrazyFlow <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <a href="mailto:suporte@b2wide.com.br" className="page-text-link">Falar com a B2WIDE <ArrowUpRight size={16} aria-hidden="true" /></a>
           </div>
         </ScrollReveal>
       </main>

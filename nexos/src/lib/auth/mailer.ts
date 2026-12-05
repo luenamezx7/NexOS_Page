@@ -22,19 +22,19 @@ async function sendAuthEmail({ to, url }: AuthEmailParams, heading: string, mess
 }
 
 export const sendVerificationEmail = (params: AuthEmailParams) => sendAuthEmail(params,
-  'Confirme seu e-mail na CrazyFlow', 'Confirme seu endereço para ativar a conta. O link expira em 1 hora.', 'Confirmar e-mail');
+  'Confirme seu e-mail na B2WIDE', 'Confirme seu endereço para ativar a conta. O link expira em 1 hora.', 'Confirmar e-mail');
 export const sendResetPasswordEmail = (params: AuthEmailParams) => sendAuthEmail(params,
-  'Redefina sua senha na CrazyFlow', 'Recebemos um pedido de redefinição de senha. Este link é de uso único e expira em 1 hora.', 'Criar nova senha');
+  'Redefina sua senha na B2WIDE', 'Recebemos um pedido de redefinição de senha. Este link é de uso único e expira em 1 hora.', 'Criar nova senha');
 export const sendMagicLinkEmail = (params: AuthEmailParams) => sendAuthEmail(params,
-  'Seu link de acesso à CrazyFlow', 'Use este link para entrar com segurança. Ele pode ser usado uma única vez e expira em 10 minutos.', 'Entrar na CrazyFlow');
+  'Seu link de acesso à B2WIDE', 'Use este link para entrar com segurança. Ele pode ser usado uma única vez e expira em 10 minutos.', 'Entrar na B2WIDE');
 
 export interface LoginCodeEmailParams { to: string; code: string }
 export async function sendLoginCodeEmail({ to, code }: LoginCodeEmailParams) {
   try {
     const { LoginCodeEmail } = await import('@/emails/login-code');
     const { data, error } = await getResend().emails.send({
-      from: FROM_EMAIL, to: [to], subject: 'Seu código de acesso à CrazyFlow',
-      text: `Seu código de acesso à CrazyFlow: ${code}\n\nDigite o código no painel de login. Ele expira em 10 minutos e é de uso único. Não compartilhe este código. Se você não solicitou o acesso, ignore este e-mail.`,
+      from: FROM_EMAIL, to: [to], subject: 'Seu código de acesso à B2WIDE',
+      text: `Seu código de acesso à B2WIDE: ${code}\n\nDigite o código no painel de login. Ele expira em 10 minutos e é de uso único. Não compartilhe este código. Se você não solicitou o acesso, ignore este e-mail.`,
       react: createElement(LoginCodeEmail, { code }),
     });
     if (error || !data?.id) throw new Error('EMAIL_DELIVERY_FAILED');

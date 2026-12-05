@@ -35,13 +35,13 @@ export function NotFoundScene() {
           </button>
           <span className={styles.digit}>4</span>
         </div>
-        <p className={styles.kicker}>CrazyFlow / 404</p>
+        <p className={styles.kicker}>B2WIDE / 404</p>
         <h1 className={styles.title}>{t('Esta página saiu do fluxo.')}</h1>
         <p className={styles.lead}>{t('O endereço não existe ou mudou de lugar. Volte ao site e continue de onde parou.')}</p>
         {attempted && <p className={styles.path}><span>{t('Você tentou abrir')}</span> <code>{attempted}</code></p>}
         <div className={styles.actions}>
           <Link href="/" className="btn-primary-nex"><ArrowLeft size={16} aria-hidden="true" /> {t('Voltar ao site')}</Link>
-          <a href="mailto:nexosperformance@gmail.com" className="page-text-link">{t('Falar com a CrazyFlow')} <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <a href="mailto:suporte@b2wide.com.br" className="page-text-link">{t('Falar com a B2WIDE')} <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
         <nav className={styles.shortcuts} aria-label={t('Atalhos')}>
           <span>{t('Ou vá direto para')}</span>

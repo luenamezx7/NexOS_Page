@@ -6,8 +6,8 @@ for (const theme of ['light', 'dark'] as const) {
       await page.setViewportSize({ width, height: 844 });
       await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.addInitScript(theme => {
-        localStorage.setItem('crazyflow-theme', theme);
-        localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+        localStorage.setItem('b2wide-theme', theme);
+        localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       }, theme);
       const errors: string[] = [];
       page.on('pageerror', error => errors.push(error.message));

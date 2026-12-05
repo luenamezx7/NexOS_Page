@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { chromium, expect } from '@playwright/test';
 
-const SITE = 'https://nexoslab.online';
+const SITE = 'https://b2wide.com.br';
 
 test('LAB 7 production: published palette, centered hero, guest account, mobile menu and marquee', { timeout: 90000 }, async () => {
   const browser = await chromium.launch();
@@ -12,7 +12,7 @@ test('LAB 7 production: published palette, centered hero, guest account, mobile 
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.addInitScript(() => {
-      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
       window.__lab7Vitals = { lcp: null, cls: 0 };
       new PerformanceObserver(list => { window.__lab7Vitals.lcp = list.getEntries().at(-1)?.startTime ?? null; }).observe({ type: 'largest-contentful-paint', buffered: true });
       new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.__lab7Vitals.cls += entry.value; }).observe({ type: 'layout-shift', buffered: true });
@@ -41,14 +41,14 @@ test('LAB 7 production: published palette, centered hero, guest account, mobile 
     await page.setViewportSize({ width: 375, height: 844 });
     await page.screenshot({ path: 'test-results/lab7-production-mobile.png' });
     await page.getByRole('button', { name: 'Abrir menu' }).click();
-    const menu = page.getByRole('dialog', { name: 'Explore a CrazyFlow' });
+    const menu = page.getByRole('dialog', { name: 'Explore a B2WIDE' });
     await expect(menu.getByRole('link', { name: 'Minha conta', exact: true })).toBeVisible();
     await menu.getByRole('link', { name: 'EasyChat', exact: true }).click();
     await expect(menu).not.toBeVisible();
     await expect(page).toHaveURL(/#easychat$/);
     await expect(page.locator('#easychat')).toContainText('Nome provisório. Interface conceitual.');
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.getByRole('link', { name: 'CrazyFlow, início' }).click();
+    await page.getByRole('link', { name: 'B2WIDE, início' }).click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);
     await page.screenshot({ path: 'test-results/lab7-production-desktop.png' });
     assert.deepEqual(errors, []);

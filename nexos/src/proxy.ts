@@ -16,7 +16,7 @@ function getNonce(): string {
 
 /**
  * F-13 — O origin da Vercel é alcançável DIRETO (216.198.79.1), sem o
- * Cloudflare. Verificado: GET https://nexoslab.online/ com --resolve para o
+ * Cloudflare. Verificado: GET https://b2wide.com.br/ com --resolve para o
  * IP da Vercel devolve `server: Vercel` (sem `server: cloudflare`) e 303 para
  * /verificar.
  *
@@ -77,12 +77,12 @@ export async function proxy(req: NextRequest) {
     }
     if (entryNetworkMoved(clearance, address)) {
       const moved = NextResponse.next({ request: req });
-      moved.headers.set('X-Crazyflow-Session-Moved', '1');
+      moved.headers.set('X-B2wide-Session-Moved', '1');
       return moved;
     }
   }
   // Filtro otimista: os RSC/handlers validam a sessão no banco.
-  if (isPrivatePage(pathname) && !getSessionCookie(req, { cookiePrefix: 'crazyflow' })) {
+  if (isPrivatePage(pathname) && !getSessionCookie(req, { cookiePrefix: 'b2wide' })) {
     const login = new URL(loginPathFor(pathname), req.url);
     login.searchParams.set('callbackUrl', `${pathname}${req.nextUrl.search}`);
     const response = NextResponse.redirect(login);

@@ -4,9 +4,9 @@ import { expect, test } from '@playwright/test';
 for (const locale of ['pt', 'en', 'es'] as const) {
   test(`${locale}: removed quiz leaves the contact path available`, async ({ page }) => {
     await page.addInitScript(language => {
-      localStorage.setItem('easyway-language', language);
-      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
-      sessionStorage.setItem('crazyflow-boot-seen', '1');
+      localStorage.setItem('b2wide-language', language);
+      localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      sessionStorage.setItem('b2wide-boot-seen', '1');
     }, locale);
     await page.goto('/#contact');
     const presentation = page.locator('dialog[data-presentation][open]');
@@ -20,8 +20,8 @@ for (const locale of ['pt', 'en', 'es'] as const) {
 
 test('contact link from an internal page reaches the final CTA instead of the removed quiz', async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
-    sessionStorage.setItem('crazyflow-boot-seen', '1');
+    localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+    sessionStorage.setItem('b2wide-boot-seen', '1');
   });
   await page.goto('/criacao-de-sites');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Contato', exact: true }).click();

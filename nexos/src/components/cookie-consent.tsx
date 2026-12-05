@@ -22,19 +22,19 @@ import { useLocale } from '@/lib/locale';
 import styles from './CookieConsent.module.css';
 
 // ============================================================
-// CrazyFlow — Consentimento de Cookies (LGPD)
+// B2WIDE — Consentimento de Cookies (LGPD)
 // - Banner inferior (sem body lock: não bloqueia navegação)
 // - Central de preferências em modal
 //   com backdrop, body lock, ESC e scroll isolado
-// - Persistência: localStorage `crazyflow-cookie-consent-v1` (12 meses)
+// - Persistência: localStorage `b2wide-cookie-consent-v1` (12 meses)
 // - Categorias: necessary (sempre on) + functional + analytics + marketing
-// - Hook de gating: window.__crazyflowConsent + evento `crazyflow:consent-updated`
+// - Hook de gating: window.__b2wideConsent + evento `b2wide:consent-updated`
 //   (use para só carregar GA4/pixels após aceite de analytics/marketing)
 // ============================================================
 
-export const COOKIE_CONSENT_KEY = 'crazyflow-cookie-consent-v1';
-export const OPEN_PREFS_EVENT = 'crazyflow:open-cookie-preferences';
-export const CONSENT_UPDATED_EVENT = 'crazyflow:consent-updated';
+export const COOKIE_CONSENT_KEY = 'b2wide-cookie-consent-v1';
+export const OPEN_PREFS_EVENT = 'b2wide:open-cookie-preferences';
+export const CONSENT_UPDATED_EVENT = 'b2wide:consent-updated';
 
 export interface CookieConsent {
   necessary: true;
@@ -81,7 +81,7 @@ function persistConsent(value: Omit<CookieConsent, 'necessary' | 'updatedAt'>): 
     /* storage indisponível (privado) — mantém só em memória */
   }
   try {
-    (window as unknown as { __crazyflowConsent?: CookieConsent }).__crazyflowConsent = next;
+    (window as unknown as { __b2wideConsent?: CookieConsent }).__b2wideConsent = next;
     window.dispatchEvent(new CustomEvent<CookieConsent>(CONSENT_UPDATED_EVENT, { detail: next }));
   } catch {
     /* silencioso */
@@ -163,7 +163,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!storedInitial) return;
     try {
-      (window as unknown as { __crazyflowConsent?: CookieConsent }).__crazyflowConsent = storedInitial;
+      (window as unknown as { __b2wideConsent?: CookieConsent }).__b2wideConsent = storedInitial;
     } catch {
       /* silencioso */
     }
@@ -179,9 +179,9 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
       if (document.querySelector('dialog[data-presentation][open]')) return;
       t = window.setTimeout(() => setBannerVisible(true), 900);
     };
-    document.addEventListener('crazyflow-entry-change', schedule);
+    document.addEventListener('b2wide-entry-change', schedule);
     schedule();
-    return () => { window.clearTimeout(t); document.removeEventListener('crazyflow-entry-change', schedule); };
+    return () => { window.clearTimeout(t); document.removeEventListener('b2wide-entry-change', schedule); };
   }, [storedInitial]);
 
   const acceptAll = useCallback(() => {
@@ -387,7 +387,7 @@ export function CookieConsentProvider({ children }: { children: ReactNode }) {
                     <p
                       className={`font-mono text-[11px] uppercase tracking-[0.18em] ${isDark ? 'text-white/40' : 'text-ink/40'}`}
                     >
-                      {t("CrazyFlow · Privacidade")}
+                      {t("B2WIDE · Privacidade")}
                     </p>
                     <h2
                       id="cookie-prefs-title"

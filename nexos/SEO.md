@@ -1,4 +1,4 @@
-# SEO do CrazyFlow — checklist por prioridade
+# SEO do B2WIDE — checklist por prioridade
 
 ## P1 — Conteúdo e rastreamento
 
@@ -7,7 +7,7 @@
 - [x] Seções de serviços, contato, FAQ e rodapé renderizadas no servidor.
 - [x] Conteúdo legível mesmo com JavaScript desativado.
 - [x] JavaScript e CSS de `/_next/` liberados no robots da aplicação.
-- [x] Domínio centralizado em `src/lib/seo.ts`, com padrão `https://nexoslab.online`.
+- [x] Domínio centralizado em `src/lib/seo.ts`, com padrão `https://b2wide.com.br`.
 - [x] Canônica própria para cada página pública indexável.
 
 ## P2 — Relevância e apresentação
@@ -31,9 +31,9 @@
 Essas ações dependem de acesso ao Search Console e, para verificação por DNS, ao painel do domínio.
 
 1. Acesse https://search.google.com/search-console e selecione a propriedade existente.
-2. Se não houver propriedade, adicione `nexoslab.online` como **Domínio** e publique o TXT que o Google fornecer no DNS. Essa opção cobre HTTP/HTTPS e subdomínios.
-3. Alternativamente, crie uma propriedade **Prefixo do URL** para `https://nexoslab.online/`. Na opção “Tag HTML”, copie apenas o valor `content` para `GOOGLE_SITE_VERIFICATION` nas variáveis do projeto Vercel e faça um novo deploy. Não use o código do OAuth/Google Login.
-4. Em **Sitemaps**, envie `https://nexoslab.online/sitemap.xml`.
+2. Se não houver propriedade, adicione `b2wide.com.br` como **Domínio** e publique o TXT que o Google fornecer no DNS. Essa opção cobre HTTP/HTTPS e subdomínios.
+3. Alternativamente, crie uma propriedade **Prefixo do URL** para `https://b2wide.com.br/`. Na opção “Tag HTML”, copie apenas o valor `content` para `GOOGLE_SITE_VERIFICATION` nas variáveis do projeto Vercel e faça um novo deploy. Não use o código do OAuth/Google Login.
+4. Em **Sitemaps**, envie `https://b2wide.com.br/sitemap.xml`.
 5. Na **Inspeção de URL**, teste a home e as quatro páginas comerciais na versão publicada. Confira o HTML renderizado e solicite indexação.
 6. Acompanhe os relatórios de páginas indexadas, consultas, impressões e cliques. A solicitação não garante indexação nem posição.
 
@@ -47,7 +47,7 @@ Essas ações dependem de acesso ao Search Console e, para verificação por DNS
 
 ## Infraestrutura e manutenção
 
-- O projeto Vercel é `crazyflow`, com root directory `crazyflow/`.
+- O projeto Vercel é `b2wide`, com root directory `b2wide/`.
 - O Cloudflare adiciona regras próprias ao robots. Confira também o arquivo servido pelo domínio depois de publicar; mudar o código não altera essas regras externas.
 - O código já configura redirecionamento permanente do host `www`. Se o domínio continuar respondendo com 307, a configuração que antecede a aplicação precisa ser revisada no painel correspondente. Preserve o caminho e a query string.
 - Não adicione palavras-chave ocultas, avaliações inventadas ou páginas repetidas para cidades.
@@ -66,7 +66,7 @@ Os testes verificam o HTML sem interação, a navegação sem JavaScript, as can
 - [x] TypeScript e ESLint dos arquivos alterados aprovados.
 - [x] Build de produção aprovado localmente e na Vercel.
 - [x] Dezesseis testes de navegador aprovados em `tests/browser/seo.spec.ts` e `tests/browser/performance.spec.ts`.
-- [x] Publicação de produção em `https://nexoslab.online`, deployment `dpl_BqVo3rZS2gVE1RQkZWgbNsYabuAH` em estado `READY`.
+- [x] Publicação de produção em `https://b2wide.com.br`, deployment `dpl_BqVo3rZS2gVE1RQkZWgbNsYabuAH` em estado `READY`.
 - [x] As dez URLs públicas do sitemap retornam HTTP 200 em produção, com canônicas próprias.
 - [x] Robots sem bloqueio de `/_next/` e imagem `/og` PNG 1200 × 630 confirmados no domínio publicado.
 - [x] Home e navegação para a página de sites verificadas em produção sem JavaScript, em viewport mobile.
@@ -74,7 +74,7 @@ Os testes verificam o HTML sem interação, a navegação sem JavaScript, as can
 
 ### Medição de laboratório em produção — 03/10/2026
 
-Lighthouse 13.5.0, perfil mobile padrão, em `https://nexoslab.online/` após a primeira publicação das correções:
+Lighthouse 13.5.0, perfil mobile padrão, em `https://b2wide.com.br/` após a primeira publicação das correções:
 
 - SEO técnico: **100/100**.
 - Acessibilidade: **94/100** antes dos ajustes pontuais de contraste e ARIA.
@@ -122,7 +122,7 @@ Validação final: dez URLs públicas com HTTP 200 e canônicas próprias, sitem
 
 O histórico local apontava a validação final como a etapa ainda em andamento. O fechamento foi concluído sobre a versão já publicada, sem nova alteração no código da aplicação.
 
-- [x] Deployment `dpl_BqVo3rZS2gVE1RQkZWgbNsYabuAH` confirmado novamente como **Ready**, com alias `https://nexoslab.online`, pela Vercel CLI.
+- [x] Deployment `dpl_BqVo3rZS2gVE1RQkZWgbNsYabuAH` confirmado novamente como **Ready**, com alias `https://b2wide.com.br`, pela Vercel CLI.
 - [x] `npm run typecheck` e `npm run build` aprovados.
 - [x] ESLint aprovado nos componentes de desempenho, layout, hook de efeitos e testes envolvidos na rodada.
 - [x] `npx playwright test seo.spec.ts performance.spec.ts`: **16 testes aprovados**.
@@ -153,28 +153,28 @@ O proprietário informou que a busca ainda apresenta o nome antigo. Antes do aju
 
 Foi reforçada a preferência de nome conforme a documentação de [nomes de sites do Google](https://developers.google.com/search/docs/appearance/site-names):
 
-- Título da home: **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**; títulos sociais usam a mesma identificação.
-- Metadado `application-name`: **CrazyFlow**, herdado pelas páginas públicas.
-- `og:site_name` e `WebSite.name`: **CrazyFlow**.
-- O nó `WebSite` existente inclui `alternateName: ["nexoslab.online"]`, oferecendo o domínio como nome alternativo caso o Google não selecione a marca.
+- Título da home: **B2WIDE | Criação de Sites, Landing Pages e Placas NFC**; títulos sociais usam a mesma identificação.
+- Metadado `application-name`: **B2WIDE**, herdado pelas páginas públicas.
+- `og:site_name` e `WebSite.name`: **B2WIDE**.
+- O nó `WebSite` existente inclui `alternateName: ["b2wide.com.br"]`, oferecendo o domínio como nome alternativo caso o Google não selecione a marca.
 - Testes de SEO verificam a identidade publicada, a existência de um único nó `WebSite` na home e a ausência de Lovable no HTML público.
 
-TypeScript, ESLint, build e os 16 testes de SEO/desempenho passaram. Deployment `dpl_AeikYrGm1dsQoZ9N1rSitWtWid3G` confirmado como **Ready** e associado a `https://nexoslab.online`. As dez páginas públicas servem os metadados CrazyFlow; HTTP e `www` convergem para a home HTTPS canônica.
+TypeScript, ESLint, build e os 16 testes de SEO/desempenho passaram. Deployment `dpl_AeikYrGm1dsQoZ9N1rSitWtWid3G` confirmado como **Ready** e associado a `https://b2wide.com.br`. As dez páginas públicas servem os metadados B2WIDE; HTTP e `www` convergem para a home HTTPS canônica.
 
-**Ação após esta publicação:** no Search Console, inspecionar `https://nexoslab.online/`, executar **Testar URL publicada** e **Solicitar indexação**. Essa nova solicitação corresponde aos metadados atualizados nesta publicação. O Google precisa rastrear e reprocessar a página para atualizar o nome; a documentação indica que isso pode levar de alguns dias a algumas semanas. Não há garantia de atualização imediata nem edição direta do nome exibido na busca pela aplicação.
+**Ação após esta publicação:** no Search Console, inspecionar `https://b2wide.com.br/`, executar **Testar URL publicada** e **Solicitar indexação**. Essa nova solicitação corresponde aos metadados atualizados nesta publicação. O Google precisa rastrear e reprocessar a página para atualizar o nome; a documentação indica que isso pode levar de alguns dias a algumas semanas. Não há garantia de atualização imediata nem edição direta do nome exibido na busca pela aplicação.
 
 ### Descoberta pelas buscas de marca — 05/10/2026 UTC
 
-O proprietário informou ausência nas buscas “CrazyFlow online” e “CrazyFlow performance”. A auditoria confirmou uma lacuna de identificação: antes desta rodada, o HTML não mencionava “CrazyFlow” ou “CrazyFlow Performance” como nomes da marca.
+O proprietário informou ausência nas buscas “B2WIDE online” e “B2WIDE performance”. A auditoria confirmou uma lacuna de identificação: antes desta rodada, o HTML não mencionava “B2WIDE” ou “B2WIDE Performance” como nomes da marca.
 
 Correções publicadas:
 
-- Nome completo `CrazyFlow` e nome alternativo `CrazyFlow Performance` centralizados em `src/config.ts`, preservando a marca curta `CrazyFlow`.
-- Home com título **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**, descrição de busca e texto principal identificando a marca.
+- Nome completo `B2WIDE` e nome alternativo `B2WIDE Performance` centralizados em `src/config.ts`, preservando a marca curta `B2WIDE`.
+- Home com título **B2WIDE | Criação de Sites, Landing Pages e Placas NFC**, descrição de busca e texto principal identificando a marca.
 - Rodapé apresenta os dois nomes em texto visível, disponível também sem JavaScript na home e nas páginas comerciais.
-- `WebSite.name`, `og:site_name` e `application-name`: **CrazyFlow**. O nó `WebSite` relaciona `CrazyFlow`, `CrazyFlow Performance` e `nexoslab.online` como alternativas; o nó `Organization` relaciona os nomes da mesma empresa.
+- `WebSite.name`, `og:site_name` e `application-name`: **B2WIDE**. O nó `WebSite` relaciona `B2WIDE`, `B2WIDE Performance` e `b2wide.com.br` como alternativas; o nó `Organization` relaciona os nomes da mesma empresa.
 - Build, TypeScript, ESLint e 16 testes de navegador aprovados. Verificação em produção das dez páginas com HTTP 200, canônicas próprias e identidade atualizada; conteúdo legível sem JavaScript e sem overflow em 360, 390 e 1366 px.
-- Deployment `dpl_336BxdCEwHk4Xd4SSBNBpgD3ZADM` confirmado como **Ready**, associado a `https://nexoslab.online`.
+- Deployment `dpl_336BxdCEwHk4Xd4SSBNBpgD3ZADM` confirmado como **Ready**, associado a `https://b2wide.com.br`.
 
 Diagnóstico de rastreamento e limites da auditoria:
 
@@ -184,11 +184,11 @@ Diagnóstico de rastreamento e limites da auditoria:
 - O `www` ainda retorna 307 antes de convergir para a URL HTTPS canônica. A consulta à configuração Vercel confirmou apenas o domínio principal no projeto, sem uma regra de redirecionamento `www` editável ali; a regra externa precisa ser revisada no painel que a fornece. Não foi presumido que isso explique a ausência na pesquisa.
 - Nota SEO do Lighthouse e aprovação do sitemap não comprovam indexação nem posição para uma consulta.
 
-**Próximo diagnóstico necessário:** no Search Console, usar **Inspeção de URL** para `https://nexoslab.online/` e conferir **Indexação de páginas**, a última data de rastreamento e a canônica selecionada pelo Google. Solicitar uma captura dessa tela ao proprietário. Se a URL não estiver no Google, registrar o motivo exato (não descoberta, descoberta sem indexação, rastreada sem indexação, duplicidade, erro ou bloqueio) antes de escolher a próxima correção. Se já estiver no Google, investigar associação de marca e consultas/impressões no relatório de desempenho. Testar a URL publicada e solicitar indexação após esta publicação; não repetir pedidos diariamente esperando acelerar o processamento.
+**Próximo diagnóstico necessário:** no Search Console, usar **Inspeção de URL** para `https://b2wide.com.br/` e conferir **Indexação de páginas**, a última data de rastreamento e a canônica selecionada pelo Google. Solicitar uma captura dessa tela ao proprietário. Se a URL não estiver no Google, registrar o motivo exato (não descoberta, descoberta sem indexação, rastreada sem indexação, duplicidade, erro ou bloqueio) antes de escolher a próxima correção. Se já estiver no Google, investigar associação de marca e consultas/impressões no relatório de desempenho. Testar a URL publicada e solicitar indexação após esta publicação; não repetir pedidos diariamente esperando acelerar o processamento.
 
 ### Buscas de marca e favicon da pesquisa — 05/10/2026
 
-O proprietário informou que encontra o site pesquisando pelo domínio exato, mas não por “crazyflow”, “CrazyFlow” ou “crazyflow performance”, e pediu o mesmo ícone do navegador nos resultados.
+O proprietário informou que encontra o site pesquisando pelo domínio exato, mas não por “b2wide”, “B2WIDE” ou “b2wide performance”, e pediu o mesmo ícone do navegador nos resultados.
 
 Auditoria do deployment ativo `dpl_HtWsKvB8wnu3uSPiciBw8ZBT5rff`:
 
@@ -202,33 +202,33 @@ Correções:
 - SVG original preservado integralmente em `public/icon.svg`, mantendo a URL pública `/icon.svg`.
 - `/favicon.png` gera no build um PNG 192 × 192 a partir desse SVG, sem recorte ou distorção. O desenho fica centralizado sobre fundo preto para preservar o contraste em resultados claros e escuros.
 - Metadados globais anunciam explicitamente o PNG com URL fixa e dimensões, além do SVG para navegadores. `/favicon.ico` redireciona permanentemente para o PNG.
-- `Organization.name`, autoria e publicação usam `CrazyFlow`, alinhados a `WebSite.name`; `CrazyFlow` e `CrazyFlow Performance` são nomes alternativos da mesma organização.
+- `Organization.name`, autoria e publicação usam `B2WIDE`, alinhados a `WebSite.name`; `B2WIDE` e `B2WIDE Performance` são nomes alternativos da mesma organização.
 - A FAQ esclarece os três nomes em texto visível, aberto inicialmente e disponível sem JavaScript, incluindo o domínio oficial e os serviços oferecidos.
 
 Validação local: TypeScript, ESLint dos arquivos envolvidos e build aprovados; **17 testes** de SEO/desempenho aprovados. O teste de favicon verifica os links no HTML, acesso como Googlebot-Image, PNG real quadrado, desenho contrastante não vazio, redirecionamento legado e preservação do SVG. O PNG gerado também foi revisado visualmente.
 
-Publicação: deployment **`dpl_9TVbTJ3kXbg5q3SwXRPLcRtDPq7W`**, confirmado como **Ready**, com alias `https://nexoslab.online`. Dez páginas públicas verificadas com HTTP 200, canônicas próprias, nome e alternativas da organização e links explícitos para os dois formatos de ícone. `/favicon.png` retorna PNG 192 × 192, inclusive com user-agent Googlebot-Image, com cache público de um dia; `/favicon.ico` retorna 308 para o PNG. FAQ e associação de marca foram verificadas sem JavaScript; viewport de 360 px e navegação mobile claro/escuro em 390 px sem overflow.
+Publicação: deployment **`dpl_9TVbTJ3kXbg5q3SwXRPLcRtDPq7W`**, confirmado como **Ready**, com alias `https://b2wide.com.br`. Dez páginas públicas verificadas com HTTP 200, canônicas próprias, nome e alternativas da organização e links explícitos para os dois formatos de ícone. `/favicon.png` retorna PNG 192 × 192, inclusive com user-agent Googlebot-Image, com cache público de um dia; `/favicon.ico` retorna 308 para o PNG. FAQ e associação de marca foram verificadas sem JavaScript; viewport de 360 px e navegação mobile claro/escuro em 390 px sem overflow.
 
 Observação adicional da navegação em produção: algumas cargas diretas com JavaScript registraram o erro recuperável React #418 (hidratação); outras execuções com respostas interceptadas pelo navegador não o reproduziram. A página continuou funcional e o HTML público e favicon estavam íntegros. O domínio injeta scripts externos do Cloudflare, mas estes experimentos não comprovaram a causa nem uma regressão em relação ao deployment anterior. Investigar esse aviso separadamente; não considerar a ausência de erro numa repetição como resolução.
 
-**Próximas ações na conta Google:** após publicar, inspecionar a home, testar a URL publicada e solicitar indexação uma vez para atualizar os sinais de marca e favicon. Registrar a última data de rastreamento e a canônica escolhida pelo Google. Em **Desempenho → Resultados da pesquisa**, filtrar consultas por `crazyflow` e comparar impressões e posição média nas próximas semanas. Se houver indexação mas pouca visibilidade, manter nome, site e link oficial consistentes no Instagram e em perfis públicos reais da empresa; buscar referências legítimas de clientes/parceiros. A consulta curta “crazyflow” pode competir com outras entidades; dados estruturados e favicon não garantem posição ou exibição imediata. O Google pode levar dias ou semanas para reprocessar a home e o ícone.
+**Próximas ações na conta Google:** após publicar, inspecionar a home, testar a URL publicada e solicitar indexação uma vez para atualizar os sinais de marca e favicon. Registrar a última data de rastreamento e a canônica escolhida pelo Google. Em **Desempenho → Resultados da pesquisa**, filtrar consultas por `b2wide` e comparar impressões e posição média nas próximas semanas. Se houver indexação mas pouca visibilidade, manter nome, site e link oficial consistentes no Instagram e em perfis públicos reais da empresa; buscar referências legítimas de clientes/parceiros. A consulta curta “b2wide” pode competir com outras entidades; dados estruturados e favicon não garantem posição ou exibição imediata. O Google pode levar dias ou semanas para reprocessar a home e o ícone.
 
 ### Evidência dos prints e home antiga com www — 05/10/2026
 
 Foram analisadas quatro capturas em `PRINTS-IA`: três de 05/10 e uma de 04/10. As capturas de 05/10 mostram:
 
-- Na consulta `CrazyFlow online`, o domínio aparece como resultado orgânico, abaixo do resumo de IA. Portanto, nessas capturas a descoberta não se limita à consulta pelo domínio exato.
-- O resultado da home exibe `https://www.nexoslab.online`, título do link **Lovable App**, descrição antiga iniciada por “Acelere seu negócio com CrazyFlow” e o favicon antigo “OS”.
-- Na consulta `nexoslab.online`, as quatro páginas comerciais sem `www` já aparecem com títulos e descrições CrazyFlow. O processamento do buscador está mostrando versões de épocas distintas da home e das páginas comerciais.
-- Na área visível da consulta `CrazyFlow`, aparecem outras empresas com nomes semelhantes. As capturas não permitem concluir ausência em toda a lista, posição estável ou desempenho para `crazyflow performance`, que não foi mostrado.
+- Na consulta `B2WIDE online`, o domínio aparece como resultado orgânico, abaixo do resumo de IA. Portanto, nessas capturas a descoberta não se limita à consulta pelo domínio exato.
+- O resultado da home exibe `https://www.b2wide.com.br`, título do link **Lovable App**, descrição antiga iniciada por “Acelere seu negócio com B2WIDE” e o favicon antigo “OS”.
+- Na consulta `b2wide.com.br`, as quatro páginas comerciais sem `www` já aparecem com títulos e descrições B2WIDE. O processamento do buscador está mostrando versões de épocas distintas da home e das páginas comerciais.
+- Na área visível da consulta `B2WIDE`, aparecem outras empresas com nomes semelhantes. As capturas não permitem concluir ausência em toda a lista, posição estável ou desempenho para `b2wide performance`, que não foi mostrado.
 
 Reverificação atual do site, com user-agents de navegador e Googlebot:
 
-- A home sem `www` retorna 200 e título **CrazyFlow | Criação de Sites, Landing Pages e Placas NFC**, sem qualquer ocorrência de Lovable no HTML.
+- A home sem `www` retorna 200 e título **B2WIDE | Criação de Sites, Landing Pages e Placas NFC**, sem qualquer ocorrência de Lovable no HTML.
 - A versão HTTPS com `www` retorna **307** para a home sem `www`, que serve o título e ícones novos; não foi encontrada uma aplicação Lovable ainda ativa nessa cadeia.
 - HTTP redireciona com 308 para HTTPS. O redirecionamento de `www` preserva caminho e parâmetros. A regra anterior à aplicação continua devolvendo um código temporário 307, apesar da regra permanente já existente no Next.js.
 
-O título, descrição e ícone antigos nas capturas são compatíveis com uma representação ainda desatualizada no índice ou sinais antigos usados pelo Google; o conteúdo atual não os fornece. Confirmar no Search Console inspecionando **as duas URLs** (`https://nexoslab.online/` e `https://www.nexoslab.online/`): última data de rastreamento, canônica declarada e escolhida pelo Google e, se disponível, **Ver página rastreada → HTML**, pesquisando `Lovable`. Testar a URL publicada da home canônica e solicitar indexação se essa solicitação ainda não tiver sido feita após a publicação do favicon. Revisar a regra externa de `www` no painel responsável para redirecionamento permanente 301/308; não presumir que o 307 seja a causa única do título antigo ou da posição nas buscas. Não usar remoção de resultados ou `noindex` para tentar atualizar o título.
+O título, descrição e ícone antigos nas capturas são compatíveis com uma representação ainda desatualizada no índice ou sinais antigos usados pelo Google; o conteúdo atual não os fornece. Confirmar no Search Console inspecionando **as duas URLs** (`https://b2wide.com.br/` e `https://www.b2wide.com.br/`): última data de rastreamento, canônica declarada e escolhida pelo Google e, se disponível, **Ver página rastreada → HTML**, pesquisando `Lovable`. Testar a URL publicada da home canônica e solicitar indexação se essa solicitação ainda não tiver sido feita após a publicação do favicon. Revisar a regra externa de `www` no painel responsável para redirecionamento permanente 301/308; não presumir que o 307 seja a causa única do título antigo ou da posição nas buscas. Não usar remoção de resultados ou `noindex` para tentar atualizar o título.
 
 ### Search Console: conflito de canônicas confirmado e www corrigido — 05/10/2026
 
@@ -236,8 +236,8 @@ O proprietário substituiu as capturas anteriores por oito prints do Search Cons
 
 | URL | Estado registrado no índice | Último rastreamento mostrado | Canônica |
 | --- | --- | --- | --- |
-| `https://www.nexoslab.online/` | Indexada | 09/09/2026, 19:25:39 | Nenhuma declarada; Google escolheu a própria URL com www |
-| `https://nexoslab.online/` | Não indexada separadamente: “Cópia, o Google e o usuário selecionaram uma página canônica diferente” | 03/10/2026, 21:17:25 | Declarada sem www; Google escolheu a versão com www |
+| `https://www.b2wide.com.br/` | Indexada | 09/09/2026, 19:25:39 | Nenhuma declarada; Google escolheu a própria URL com www |
+| `https://b2wide.com.br/` | Não indexada separadamente: “Cópia, o Google e o usuário selecionaram uma página canônica diferente” | 03/10/2026, 21:17:25 | Declarada sem www; Google escolheu a versão com www |
 
 Ambas as inspeções registram rastreamento e indexação permitidos e busca de página com êxito. O teste em tempo real de `www` informa disponibilidade para o Google, o que não significa mudança da canônica escolhida no índice. A captura de 15:58:38 mostra **Indexação solicitada** para a home sem www; não é necessário repetir esse pedido agora. “Nenhum sitemap de referência foi detectado” aparece nesses registros de URL, mas não comprova que o sitemap atual não tenha sido enviado ou esteja inválido: a verificação pública confirmou HTTP 200 e dez URLs canônicas no sitemap.
 
@@ -247,20 +247,20 @@ Investigação da infraestrutura:
 
 - A resposta temporária 307 de www continha `x-vercel-id`; `server: cloudflare` sozinho não determinava a origem da regra.
 - A API Vercel, acessada pela CLI autenticada na equipe `nex-os2`, confirmou que apenas o domínio sem www estava associado ao projeto `prj_HuEB41QNsOmunUVqGs09ximPX3PM`. A consulta de aliases para www não encontrou alias na equipe. A configuração de DNS indica nameservers Cloudflare e serviço externo, sem presumir necessidade de alteração de DNS.
-- Foi adicionado **`www.nexoslab.online` ao mesmo projeto**, como domínio de redirecionamento para **`nexoslab.online`**, com **`redirectStatusCode: 308`**. A Vercel confirmou **`verified: true`**. Uma segunda leitura confirmou os dois domínios e a configuração permanente.
+- Foi adicionado **`www.b2wide.com.br` ao mesmo projeto**, como domínio de redirecionamento para **`b2wide.com.br`**, com **`redirectStatusCode: 308`**. A Vercel confirmou **`verified: true`**. Uma segunda leitura confirmou os dois domínios e a configuração permanente.
 
-Validação pública após a alteração: www retorna **308 permanente** na home, na página de sites com query string e em `/favicon.png`, tanto com user-agent de navegador quanto Googlebot. Caminhos e parâmetros são preservados e os destinos retornam 200. A home canônica continua com o título CrazyFlow e sem Lovable. Não foi necessário alterar DNS, trocar a canônica da aplicação ou fazer novo deploy.
+Validação pública após a alteração: www retorna **308 permanente** na home, na página de sites com query string e em `/favicon.png`, tanto com user-agent de navegador quanto Googlebot. Caminhos e parâmetros são preservados e os destinos retornam 200. A home canônica continua com o título B2WIDE e sem Lovable. Não foi necessário alterar DNS, trocar a canônica da aplicação ou fazer novo deploy.
 
 **Próximo acompanhamento:** manter a solicitação de indexação já enviada e observar no Search Console um rastreamento posterior às correções de 05/10, a escolha da home sem www como canônica e o reprocessamento do título e favicon. Pode-se executar **Testar URL publicada** em www para conferir a resposta atual, lembrando que o teste pode acompanhar o redirecionamento e exibir a disponibilidade do destino. Quando o índice se atualizar, www pode passar a “Página com redirecionamento”; isso é esperado, não um motivo para removê-lo manualmente ou usar noindex. Se a home sem www continuar excluída após novo rastreamento, comparar novamente as duas inspeções e os sinais de canônica. A correção consolida os endereços, mas não garante posição para buscas de marca ou atualização imediata da pesquisa.
 
 ### Abertura Waves solicitada pelo proprietário — 05/10/2026
 
-- Nova tela anterior à home, com a frase exata **“CrazyFlow, a performance que seu business merece.”**, em Satoshi Black 900 auto-hospedada, centralizada e responsiva.
+- Nova tela anterior à home, com a frase exata **“B2WIDE, a performance que seu business merece.”**, em Satoshi Black 900 auto-hospedada, centralizada e responsiva.
 - Fragment shader fornecido preservado em `src/lib/shaders/waves.ts`. Um único triângulo fullscreen em WebGL1 nativo, sem biblioteca de renderização, com todas as cores e uniforms empacotadas exatamente conforme a receita. Presença do cursor e coordenadas do ponteiro permanecem zero.
 - DPR limitado a 2, fluxo limitado a 30 FPS sem mudar a velocidade temporal `seconds * -0.73`. RAF pausado com aba oculta; preferência de movimento reduzido renderiza um quadro estático. Recursos WebGL são liberados no fechamento, e perda/restauração de contexto é tratada.
 - Fallback estático mantém a paleta se WebGL não estiver disponível. Um scrim independente do canvas garante a leitura da frase sem alterar o shader.
 - Entrada por botão, Enter ou Escape. Dialog nativo na top layer, com título, foco contido, travamento e restauração da rolagem. Conclusão vai diretamente à home, sem etapa adicional de logo ou temporizador obrigatório.
-- Uma abertura por sessão de aba (`crazyflow-boot-seen`); replay pelo rodapé. Links com hash seguem diretamente para a seção. Armazenamento indisponível não bloqueia a entrada.
+- Uma abertura por sessão de aba (`b2wide-boot-seen`); replay pelo rodapé. Links com hash seguem diretamente para a seção. Armazenamento indisponível não bloqueia a entrada.
 - Conteúdo comercial completo permanece no HTML inicial, com um único h1 da home, títulos, canônicas, sitemap e favicon preservados. Sem JavaScript, o fallback `noscript` oculta a apresentação e a home continua acessível. Essa preservação técnica não constitui garantia de posição na busca.
 - Os outros efeitos opcionais GPU e a animação das estrelas são pausados durante a apresentação, evitando múltiplos backgrounds ativos.
 
@@ -285,7 +285,7 @@ Fechamento: ativação e remoção da abertura são agendadas após o primeiro f
 | TBT | 575 ms |
 | CLS | 0,001 |
 
-Sem erros de console nesse relatório. A otimização reduziu o bloqueio em relação à primeira implementação da abertura (3.054 ms), mas a performance mobile e a meta de LCP de 2,5 s ainda têm espaço de melhoria. As medições são sintéticas, sujeitas a variação, e não substituem dados de campo nem comprovam posição na busca. Relatório local: `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-waves-final-lighthouse.json`.
+Sem erros de console nesse relatório. A otimização reduziu o bloqueio em relação à primeira implementação da abertura (3.054 ms), mas a performance mobile e a meta de LCP de 2,5 s ainda têm espaço de melhoria. As medições são sintéticas, sujeitas a variação, e não substituem dados de campo nem comprovam posição na busca. Relatório local: `C:\Users\User\AppData\Local\Temp\opencode\b2wide-waves-final-lighthouse.json`.
 
 ### Refinamento da abertura: rosa, transição e estrelas ASCII — 05/10/2026
 
@@ -299,11 +299,11 @@ Solicitado pelo proprietário: substituir apenas a paleta azul pelos tons rosado
 
 As medições Lighthouse anteriores acima correspondem à versão anterior à camada de estrelas e a este refinamento; não foram apresentadas como medições novas dessa alteração.
 
-Publicação confirmada: **`dpl_5Q1Gs7AfaEdX8NLFrSwqpnGrkh3n`**, estado **Ready**, alias `https://nexoslab.online`. Em produção, paleta rosada, estrelas animadas/pixels brancos, pausa de ambos os canvases durante o crossfade, backdrop transparente e chegada ao topo da home foram verificados em 1366 e 390 px, sem erros de execução nas verificações. Nova medição Lighthouse mobile: **performance 67/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório: `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-waves-rose-stars-lighthouse.json`; resultados sintéticos, sujeitos a variação.
+Publicação confirmada: **`dpl_5Q1Gs7AfaEdX8NLFrSwqpnGrkh3n`**, estado **Ready**, alias `https://b2wide.com.br`. Em produção, paleta rosada, estrelas animadas/pixels brancos, pausa de ambos os canvases durante o crossfade, backdrop transparente e chegada ao topo da home foram verificados em 1366 e 390 px, sem erros de execução nas verificações. Nova medição Lighthouse mobile: **performance 67/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório: `C:\Users\User\AppData\Local\Temp\opencode\b2wide-waves-rose-stars-lighthouse.json`; resultados sintéticos, sujeitos a variação.
 
 ### Glyph Portal na apresentação — 05/10/2026
 
-Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-portal.tsx`, preservando **Glyph Portal © 2026 Christian Katzmann. MIT** e a origem indicada no código. O demo fornecido foi copiado para `src/components/ui/glyph-portal-demo.tsx`; a apresentação usa sua própria composição CrazyFlow, não o conteúdo SUBLIME do demo.
+Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-portal.tsx`, preservando **Glyph Portal © 2026 Christian Katzmann. MIT** e a origem indicada no código. O demo fornecido foi copiado para `src/components/ui/glyph-portal-demo.tsx`; a apresentação usa sua própria composição B2WIDE, não o conteúdo SUBLIME do demo.
 
 - O projeto já atende shadcn, Tailwind v4 e TypeScript. O alias `@/components/ui` corresponde a `src/components/ui`; os estilos globais estão em `src/app/globals.css`. Nenhuma dependência nova foi necessária: o componente usa React, SVG e Canvas 2D.
 - A câmera original de zoom exponencial, rotação discreta e busca de uma região segura de tinta foi mantida. Extensões locais opcionais permitem frase em linhas centradas, início da medição após a fonte estar disponível e máscara inversa para revelar a página real abaixo da apresentação.
@@ -313,7 +313,7 @@ Componente fornecido pelo proprietário integrado em `src/components/ui/glyph-po
 - A animação usa refs e mutações SVG/CSS por frame, sem React state a cada scroll. O corpo fica imóvel durante o portal; a chegada libera a rolagem normal e direciona o foco ao hero.
 - Build/TypeScript e ESLint aprovados. **33 testes** nas suítes Glyph Portal, Waves, SEO e desempenho aprovados. Incluem scroll real por wheel, gesto touch real via CDP, teclado, botão, reversão, geometria responsive, shader/estrelas, fallback, replay, foco, um único hero/h1, canônicas e navegação sem JavaScript. Frames de início, zoom e revelação foram revisados em desktop e mobile.
 
-Publicação: **`dpl_Bznqtkd22fAheonUmyhwsQmwdQNU`**, confirmado **Ready**, associado a `https://nexoslab.online`. No domínio, wheel ampliou a escala real do SVG em 1366 e 390 px, End concluiu o percurso para o hero único, e não houve erros de execução nas verificações. Conteúdo comercial sem JavaScript confirmado. Lighthouse mobile desta publicação: **performance 70/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-glyph-portal-lighthouse.json`; medição sintética sujeita a variação, sem garantia de posição na busca.
+Publicação: **`dpl_Bznqtkd22fAheonUmyhwsQmwdQNU`**, confirmado **Ready**, associado a `https://b2wide.com.br`. No domínio, wheel ampliou a escala real do SVG em 1366 e 390 px, End concluiu o percurso para o hero único, e não houve erros de execução nas verificações. Conteúdo comercial sem JavaScript confirmado. Lighthouse mobile desta publicação: **performance 70/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**. Relatório `C:\Users\User\AppData\Local\Temp\opencode\b2wide-glyph-portal-lighthouse.json`; medição sintética sujeita a variação, sem garantia de posição na busca.
 
 ### Scroll exclusivo, abertura por documento e Topography azul — 05/10/2026
 
@@ -321,18 +321,18 @@ Solicitado pelo proprietário: remover o botão da apresentação, eliminar o in
 
 - A apresentação não tem botão nem link de entrada. Wheel, gesto vertical no celular e teclas de rolagem são as formas de avançar. Enter/Escape não pulam a abertura. Movimento reduzido e geometria indisponível continuam permitindo entrada por rolagem sem exigir zoom.
 - Cena e texto fazem crossfade independente do suporte à máscara SVG, ficando transparentes até progresso .68; o handoff ao hero acontece em .70, no mesmo intervalo visual. A antiga cauda de rolagem até .92 foi removida. Não há espera por confirmação do renderer no fim normal do portal. Gestos recebidos durante o carregamento da fonte são limitados e reaplicados suavemente.
-- `PresentationVisitProvider` guarda a elegibilidade apenas no ciclo do documento do navegador. Contexto do layout persiste nas transições do App Router: voltar à home de uma página interna não abre a apresentação. Abrir a home em um novo documento ou F5 recria o contexto e abre novamente. A antiga marca `crazyflow-boot-seen` não controla mais esse comportamento. Links diretos de seção são preservados; recarga da home com hash também reabre a apresentação.
+- `PresentationVisitProvider` guarda a elegibilidade apenas no ciclo do documento do navegador. Contexto do layout persiste nas transições do App Router: voltar à home de uma página interna não abre a apresentação. Abrir a home em um novo documento ou F5 recria o contexto e abre novamente. A antiga marca `b2wide-boot-seen` não controla mais esse comportamento. Links diretos de seção são preservados; recarga da home com hash também reabre a apresentação.
 - Tema claro: base #eff8ff, texto navy, gradientes de azul/azul-bebê, cartões/campos e superfícies frias. Cores fixas rosadas de cabeçalho, cookies, conta, mockups e acabamento dos botões foram substituídas por tokens de tema. O tema escuro mantém a identidade rosada.
 - `src/components/ui/Topography.tsx` e `Topography.css`: shader de elevação/contornos fornecido preservado, usando `ogl` já instalado, com tipos TypeScript, controle de visibilidade, movimento reduzido, pausa, teto de DPR/FPS e liberação de programas/geometria/contexto. Cores claras #2470b3 → #86cbf9 → #ffffff. Background da apresentação e camada ambiental da página recebem intensidades diferentes; esta última fica estática enquanto a apresentação está aberta.
 - Conteúdo comercial, h1 único, metadados, canônicas, sitemap e navegação sem JavaScript preservados.
 
 Validação: build/TypeScript e ESLint aprovados; **34 testes** de portal, apresentação, tema, SEO e desempenho aprovados. Casos incluem toque real, scroll/teclado, ausência de CTA, opacidade da cena durante a revelação, F5, marca de sessão antiga ignorada, rotas internas/retorno, documento inicialmente aberto em rota interna, âncoras, parâmetros reais WebGL2 do Topography, alternância de tema e revisão visual desktop/mobile/paisagem. Testes de tema foram repetidos após o acabamento final dos botões para confirmar que as camadas CSS também são azuis no claro.
 
-Publicação final: **`dpl_GihtDE6JfBuvqtbPvWQ6ucTkgtEY`**, confirmado **Ready** e associado a `https://nexoslab.online`. Em produção, claro/escuro verificados sem botão/link de entrada, com opacidade da cena de aproximadamente .216 em progresso .56, hero imediato ao concluir, apresentação reaberta no F5 e sem reapresentação após ida/volta de rota interna. Nenhum erro de execução nas verificações. Lighthouse mobile: **performance 69/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**; relatório `C:\Users\User\AppData\Local\Temp\opencode\crazyflow-topography-scroll-only-lighthouse.json`. São dados sintéticos, sujeitos a variação, sem garantia de posição na busca.
+Publicação final: **`dpl_GihtDE6JfBuvqtbPvWQ6ucTkgtEY`**, confirmado **Ready** e associado a `https://b2wide.com.br`. Em produção, claro/escuro verificados sem botão/link de entrada, com opacidade da cena de aproximadamente .216 em progresso .56, hero imediato ao concluir, apresentação reaberta no F5 e sem reapresentação após ida/volta de rota interna. Nenhum erro de execução nas verificações. Lighthouse mobile: **performance 69/100, acessibilidade 100/100, SEO 100/100 e boas práticas 81/100**; relatório `C:\Users\User\AppData\Local\Temp\opencode\b2wide-topography-scroll-only-lighthouse.json`. São dados sintéticos, sujeitos a variação, sem garantia de posição na busca.
 
 ### Cobertura do Search Console e apresentação opcional — 26/10/2026
 
-Fonte: quatro CSVs em `-/nexoslab.online-Coverage-2026-10-26/`. A exportação está filtrada por **Todas as páginas conhecidas**, não apenas pelo sitemap. O gráfico termina em **22/10/2026**, com **5 URLs indexadas e 13 não indexadas**.
+Fonte: quatro CSVs em `-/b2wide.com.br-Coverage-2026-10-26/`. A exportação está filtrada por **Todas as páginas conhecidas**, não apenas pelo sitemap. O gráfico termina em **22/10/2026**, com **5 URLs indexadas e 13 não indexadas**.
 
 | Motivo | URLs |
 | --- | ---: |
@@ -365,7 +365,7 @@ Validação local: build de produção, TypeScript e ESLint dos arquivos envolvi
 
 Verificação adicional do build: o h1 veio no HTML com `opacity:1;transform:none`, sem markup da apresentação. Com JavaScript habilitado no navegador, mas os bundles da aplicação bloqueados para simular falha/carregamento incompleto, o título permaneceu descoberto e opaco e a rolagem livre em 390 e 1366 px.
 
-**Publicação concluída em 26/10/2026:** deployment `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, estado **READY**, associado a `https://nexoslab.online`. As verificações públicas anteriores à correção e os testes locais estão distinguidos acima; a validação após publicação está registrada no fechamento abaixo.
+**Publicação concluída em 26/10/2026:** deployment `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, estado **READY**, associado a `https://b2wide.com.br`. As verificações públicas anteriores à correção e os testes locais estão distinguidos acima; a validação após publicação está registrada no fechamento abaixo.
 
 Próximos dados necessários no Search Console:
 
@@ -379,20 +379,20 @@ O 404 deve ser tratado após identificar o endereço e sua eventual substituta. 
 
 ### Desempenho orgânico: páginas comerciais com impressões — 26/10/2026
 
-Novas fontes: sete CSVs em `-/nexoslab.online-Performance-on-Search-2026-10-26/` e `-/Captura de tela 2026-10-26 190324.png`. Filtro informado: pesquisa Web, últimos três meses; o gráfico fornecido contém linhas entre **28/09 e 24/10/2026**.
+Novas fontes: sete CSVs em `-/b2wide.com.br-Performance-on-Search-2026-10-26/` e `-/Captura de tela 2026-10-26 190324.png`. Filtro informado: pesquisa Web, últimos três meses; o gráfico fornecido contém linhas entre **28/09 e 24/10/2026**.
 
 Totais do período disponíveis no gráfico, países e dispositivos: **17 cliques, 39 impressões, CTR de 43,59% e posição média de 3,64**. Todo o volume por país é do Brasil. Computador: 16 cliques/37 impressões; celular: 1 clique/2 impressões. Amostra pequena, insuficiente para concluir boa posição para termos específicos ou dificuldade de acesso mobile.
 
 | Página | Cliques | Impressões | Posição média |
 | --- | ---: | ---: | ---: |
-| `https://nexoslab.online/` | 14 | 28 | 3,89 |
-| `https://www.nexoslab.online/` | 2 | 9 | 2,33 |
+| `https://b2wide.com.br/` | 14 | 28 | 3,89 |
+| `https://www.b2wide.com.br/` | 2 | 9 | 2,33 |
 | `/placa-nfc` | 1 | 4 | 6,00 |
 | `/cardapio-digital` | 0 | 4 | 5,25 |
 | `/criacao-de-sites` | 0 | 2 | 4,00 |
 | `/landing-pages` | 0 | 2 | 5,00 |
 
-A soma de impressões por página é 49, diferente das 39 no total da propriedade; as agregações por propriedade e por página não devem ser somadas como se fossem a mesma medida. A tabela demonstra que home e quatro páginas comerciais receberam impressões no período, não que todas estejam indexadas hoje ou que apareçam nessas posições para “CrazyFlow”, “CrazyFlow”, “CrazyFlow Performance” ou buscas genéricas de serviços.
+A soma de impressões por página é 49, diferente das 39 no total da propriedade; as agregações por propriedade e por página não devem ser somadas como se fossem a mesma medida. A tabela demonstra que home e quatro páginas comerciais receberam impressões no período, não que todas estejam indexadas hoje ou que apareçam nessas posições para “B2WIDE”, “B2WIDE”, “B2WIDE Performance” ou buscas genéricas de serviços.
 
 `Consultas.csv` e `Aspecto da pesquisa.csv` contêm somente os cabeçalhos. Não há dados para atribuir os cliques a buscas de marca versus buscas comerciais. Baixo volume/limitações de privacidade podem explicar ausência de consultas, mas a exportação não confirma o motivo.
 
@@ -402,13 +402,13 @@ Diagnóstico atualizado: existe presença orgânica comprovada, porém com alcan
 
 ### Fechamento da publicação e validação no domínio — 26/10/2026
 
-- Acesso da conexão Vercel à equipe autorizado pelo proprietário. Projeto confirmado: `prj_HuEB41QNsOmunUVqGs09ximPX3PM`, equipe `team_OLq2pPhGeBQBWgk4IsWdE2L3`, root directory `crazyflow/`.
+- Acesso da conexão Vercel à equipe autorizado pelo proprietário. Projeto confirmado: `prj_HuEB41QNsOmunUVqGs09ximPX3PM`, equipe `team_OLq2pPhGeBQBWgk4IsWdE2L3`, root directory `b2wide/`.
 - Envio pela CLI do código local corrigido. Primeira tentativa (`dpl_DBAXHh7fnF8aauaEWXopYsvA7jqw`) falhou no build porque as exclusões de `design-/**` não reincluíam os arquivos importados. A versão anterior continuou ativa.
-- `.vercelignore` corrigido com exclusões por nível e reinclusão explícita dos diretórios necessários. O modo `--dry --json` confirmou a presença da fonte Raithon e das duas imagens importadas antes da nova publicação. Relatórios/prints em `crazyflow/-/` e arquivos `.env` não integram o envio.
-- Segunda tentativa: `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, URL `https://crazyflow-hqzjcgul9-nex-os2.vercel.app`, build/TypeScript aprovados na Vercel; API confirmou **READY**, alvo produção e aliases `nexoslab.online`/`www.nexoslab.online`.
+- `.vercelignore` corrigido com exclusões por nível e reinclusão explícita dos diretórios necessários. O modo `--dry --json` confirmou a presença da fonte Raithon e das duas imagens importadas antes da nova publicação. Relatórios/prints em `b2wide/-/` e arquivos `.env` não integram o envio.
+- Segunda tentativa: `dpl_6wZ1Tk6wbfQCEGnK4NLMR1N7pAgk`, URL `https://b2wide-hqzjcgul9-nex-os2.vercel.app`, build/TypeScript aprovados na Vercel; API confirmou **READY**, alvo produção e aliases `b2wide.com.br`/`www.b2wide.com.br`.
 - No domínio oficial, as dez URLs do sitemap responderam HTTP 200, com canônicas próprias, `index, follow`, sem `X-Robots-Tag: noindex` e sem markup de apresentação automática. Home com `<h1 ... style="opacity:1;transform:none">`.
 - Sitemap: HTTP 200, dez URLs. Robots: HTTP 200, sem bloqueio de Googlebot ou `/_next/`. HTTP e www: 308 permanente, preservando caminho e query no teste de página interna.
 - Navegador real no domínio em 390 e 1366 px, com e sem JavaScript: h1 visível e descoberto, ausência de modal de apresentação, rolagem livre e sem overflow horizontal. Com JavaScript: replay pelo rodapé e conclusão por End funcionaram; F5 voltou diretamente ao conteúdo. Nenhum erro de execução nessas quatro verificações.
 - TypeScript e verificação de whitespace aprovados antes da publicação. As 58 verificações locais descritas acima continuam sendo da etapa de implementação; não foram apresentadas como uma nova rodada completa em produção.
 
-**Publicação técnica concluída; acompanhamento Google pendente.** Na conta Search Console, inspecionar `https://nexoslab.online/`, executar **Testar URL publicada**, conferir HTML/captura e solicitar indexação uma vez para a alteração publicada. Inspecionar também `/criacao-de-sites`, `/landing-pages`, `/cardapio-digital` e `/placa-nfc` para conferir o estado atual e as canônicas. Essas ações na conta Google não foram executadas por esta conexão. A exportação de desempenho não fornece as consultas nem os endereços das exclusões; o 404 e as sete URLs detectadas/rastreadas sem indexação ainda precisam das listas de exemplos de seus respectivos motivos.
+**Publicação técnica concluída; acompanhamento Google pendente.** Na conta Search Console, inspecionar `https://b2wide.com.br/`, executar **Testar URL publicada**, conferir HTML/captura e solicitar indexação uma vez para a alteração publicada. Inspecionar também `/criacao-de-sites`, `/landing-pages`, `/cardapio-digital` e `/placa-nfc` para conferir o estado atual e as canônicas. Essas ações na conta Google não foram executadas por esta conexão. A exportação de desempenho não fornece as consultas nem os endereços das exclusões; o 404 e as sete URLs detectadas/rastreadas sem indexação ainda precisam das listas de exemplos de seus respectivos motivos.

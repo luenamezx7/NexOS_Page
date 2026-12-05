@@ -6,8 +6,8 @@ async function noOverflow(page: Page) {
 
 async function skipIntro(page: Page, theme = 'dark') {
   await page.addInitScript(theme => {
-    sessionStorage.setItem('crazyflow-boot-seen', '1');
-    localStorage.setItem('crazyflow-theme', theme);
+    sessionStorage.setItem('b2wide-boot-seen', '1');
+    localStorage.setItem('b2wide-theme', theme);
   }, theme);
 }
 
@@ -73,7 +73,7 @@ test('stage 1: intro keeps its sequence and completes on mobile', async ({ page 
   await page.screenshot({ path: 'test-results/intro-mobile.png' });
   await page.getByRole('button', { name: 'Continuar para o site' }).click();
   await expect(page.getByRole('banner')).toBeVisible({ timeout: 15000 });
-  expect(await page.evaluate(() => sessionStorage.getItem('crazyflow-boot-seen'))).toBe('1');
+  expect(await page.evaluate(() => sessionStorage.getItem('b2wide-boot-seen'))).toBe('1');
   await page.reload();
   await expect(page.getByRole('banner')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Continuar para o site' })).toHaveCount(0);
@@ -113,7 +113,7 @@ test('stage 4: plate showcase and services stay clear at every breakpoint', asyn
   const services = page.locator('#services');
   await expect(services).toBeVisible();
   await expect(services.getByRole('heading', { name: 'Ideias boas merecem' })).toBeVisible();
-  await expect(services.getByRole('article', { name: /Desenvolvimento crazyflow/ })).toBeVisible();
+  await expect(services.getByRole('article', { name: /Desenvolvimento b2wide/ })).toBeVisible();
   await expect(services.getByRole('link', { name: 'Falar com o comercial' })).toBeVisible();
   await expect(services.getByRole('article')).toHaveCount(1);
 
@@ -239,7 +239,7 @@ test('stage 5: full-page resolution sweep keeps layout and CTAs intact', async (
   await page.waitForTimeout(300);
   await page.screenshot({ path: 'test-results/sweep-1536-dark.png', fullPage: true });
 
-  await page.evaluate(() => localStorage.setItem('crazyflow-theme', 'light'));
+  await page.evaluate(() => localStorage.setItem('b2wide-theme', 'light'));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await page.waitForTimeout(300);
@@ -271,7 +271,7 @@ test('stage 6: FAQ accordion and contact funnel stay usable end to end', async (
   const contact = page.locator('#cta-final');
   await expect(contact).toBeVisible();
   await expect(contact.getByRole('heading', { name: /Sua próxima ideia/ })).toBeVisible();
-  await expect(contact.getByRole('link', { name: 'Conversar com a CrazyFlow' })).toHaveAttribute('href', /^https:\/\/wa.me\//);
+  await expect(contact.getByRole('link', { name: 'Conversar com a B2WIDE' })).toHaveAttribute('href', /^https:\/\/wa.me\//);
   await expect(page.locator('#contact')).toHaveCount(0);
 
   for (const width of [320, 390, 768, 1024, 1280, 1536]) {
@@ -281,7 +281,7 @@ test('stage 6: FAQ accordion and contact funnel stay usable end to end', async (
     await noOverflow(page);
     await contact.scrollIntoViewIfNeeded();
     await noOverflow(page);
-    const send = contact.getByRole('link', { name: 'Conversar com a CrazyFlow' });
+    const send = contact.getByRole('link', { name: 'Conversar com a B2WIDE' });
     const box = await send.boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);

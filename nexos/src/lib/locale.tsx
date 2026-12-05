@@ -12,8 +12,8 @@ type Translation = (text: string) => string;
 const LocaleContext = createContext<{ locale: Locale; setLocale: (locale: Locale) => void; t: Translation }>({
   locale: 'pt', setLocale: () => {}, t: text => text,
 });
-const STORAGE_KEY = 'easyway-language';
-const CHANGE_EVENT = 'easyway-language-change';
+const STORAGE_KEY = 'b2wide-language';
+const CHANGE_EVENT = 'b2wide-language-change';
 export const publicTranslationPaths = new Set(['/']);
 const storedLocale = (): Locale => {
   try {

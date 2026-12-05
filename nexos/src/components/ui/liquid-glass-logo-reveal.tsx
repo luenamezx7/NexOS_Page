@@ -187,7 +187,7 @@ export interface GlassIconRevealProps {
   tuning?: Partial<GlassTuning>;
 }
 
-export function GlassIconReveal({ logo, fallbackLogo = logo, fallbackMarkup, cutoutLightDetails = false, className, label = 'Mascote CrazyFlow', tileSize = 256, tuning }: GlassIconRevealProps) {
+export function GlassIconReveal({ logo, fallbackLogo = logo, fallbackMarkup, cutoutLightDetails = false, className, label = 'Mascote B2WIDE', tileSize = 256, tuning }: GlassIconRevealProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const logoCanvasRef = useRef<HTMLCanvasElement>(null);
   const maskId = useId().replace(/:/g, '');

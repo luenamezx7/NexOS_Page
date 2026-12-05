@@ -20,7 +20,7 @@ interface SendEmailResult {
 }
 
 function getBaseUrl(): string {
-  return process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://nexoslab.online';
+  return process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://b2wide.com.br';
 }
 
 function getDashboardUrl(userType: 'user' | 'admin'): string {
@@ -41,7 +41,7 @@ export async function sendWelcomeEmail(
     const { data, error } = await getResend().emails.send({
       from: FROM_EMAIL,
       to: [email],
-      subject: 'Boas-vindas à CrazyFlow! 🚀',
+      subject: 'Boas-vindas à B2WIDE! 🚀',
       react: WelcomeEmail({
         name,
         dashboardUrl: getDashboardUrl(userType),

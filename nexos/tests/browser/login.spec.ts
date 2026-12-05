@@ -35,7 +35,7 @@ test('private pages preserve callback and a forged cookie cannot authorize RSC',
     expect(response.status()).toBe(307);
     expect(new URL(response.headers().location, 'http://localhost:3100').searchParams.get('callbackUrl')).toBe(path);
   }
-  const forged = await request.get('/conta', { headers: { Cookie: 'crazyflow.session_token=forged' }, maxRedirects: 0 });
+  const forged = await request.get('/conta', { headers: { Cookie: 'b2wide.session_token=forged' }, maxRedirects: 0 });
   expect(forged.status()).toBe(307);
   expect(forged.headers().location).toContain('/portal/acesso');
   const csrf = await request.post('/api/auth/sign-in/email', { headers: { Origin: 'https://attacker.example' }, data: {} });

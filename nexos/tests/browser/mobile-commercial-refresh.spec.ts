@@ -84,7 +84,7 @@ test('animated bridge titles fit in English and Spanish on mobile', async ({ pag
     ['en', ['From the plate to the next step', 'Fewer tasks. More business.']],
     ['es', ['De la placa al siguiente paso', 'Menos tareas. Más negocio.']],
   ] as const) {
-    await page.evaluate(value => { localStorage.setItem('easyway-language', value); window.dispatchEvent(new Event('easyway-language-change')); }, locale);
+    await page.evaluate(value => { localStorage.setItem('b2wide-language', value); window.dispatchEvent(new Event('b2wide-language-change')); }, locale);
     for (const phrase of phrases) {
       const bridge = page.getByLabel(phrase);
       await bridge.scrollIntoViewIfNeeded();
@@ -150,11 +150,11 @@ test('EasyChat highlight follows both lines of the phrase', async ({ page }) => 
 
 test('commercial pages fit small screens in all available languages', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 740 });
-  await page.addInitScript(() => localStorage.setItem('easyway-language', 'pt'));
+  await page.addInitScript(() => localStorage.setItem('b2wide-language', 'pt'));
   for (const locale of ['pt', 'en', 'es']) {
     for (const path of ['/placa-nfc', '/cardapio-digital', '/criacao-de-sites', '/landing-pages']) {
       await page.goto(path);
-      await page.evaluate(value => { localStorage.setItem('easyway-language', value); window.dispatchEvent(new Event('easyway-language-change')); }, locale);
+      await page.evaluate(value => { localStorage.setItem('b2wide-language', value); window.dispatchEvent(new Event('b2wide-language-change')); }, locale);
       await expect(page.locator('html')).toHaveAttribute('lang', locale === 'pt' ? 'pt-BR' : locale);
       await expect(page.locator('#service-heading')).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${locale} ${path}`).toBe(true);

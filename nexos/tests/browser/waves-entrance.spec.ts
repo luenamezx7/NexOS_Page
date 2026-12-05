@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { enterPresentation, openPresentation } from './helpers/presentation';
 
 test.setTimeout(90000);
-const phrase = 'crazyflow';
-async function darkTheme(page: Page) { await page.addInitScript(() => localStorage.setItem('crazyflow-theme', 'dark')); }
+const phrase = 'b2wide';
+async function darkTheme(page: Page) { await page.addInitScript(() => localStorage.setItem('b2wide-theme', 'dark')); }
 async function monitorDraws(page: Page) {
   await darkTheme(page);
   await page.addInitScript(() => {
@@ -20,7 +20,7 @@ const draws = (page: Page) => page.evaluate(() => (window as unknown as { __wave
 
 test('abertura escura mantém a receita Waves e as estrelas, sem CTA de entrada', async ({ page }) => {
   await monitorDraws(page); await page.goto('/'); await openPresentation(page);
-  const dialog = page.getByRole('dialog', { name: 'Apresentação CrazyFlow' });
+  const dialog = page.getByRole('dialog', { name: 'Apresentação B2WIDE' });
   await expect(dialog).toBeFocused(); await expect(dialog.getByRole('heading')).toHaveText(phrase);
   await expect(dialog.getByRole('button')).toHaveCount(0); await expect(dialog.getByRole('link')).toHaveCount(0);
   await page.keyboard.press('Escape'); await page.keyboard.press('Enter'); await expect(dialog).toBeVisible();
@@ -63,12 +63,12 @@ test('Waves pausa em aba oculta e em movimento reduzido', async ({ page }) => {
 for (const theme of ['light', 'dark'] as const) {
   test(`${theme}: desktop, mobile e paisagem permanecem legíveis sem cortes`, async ({ browser }, testInfo) => {
     const context = await browser.newContext({ baseURL: 'http://localhost:3100', reducedMotion: 'reduce', colorScheme: theme, deviceScaleFactor: 3 });
-    await context.addInitScript(t => localStorage.setItem('crazyflow-theme', t), theme);
+    await context.addInitScript(t => localStorage.setItem('b2wide-theme', t), theme);
     const page = await context.newPage();
     try {
       for (const viewport of [{ width: 1366, height: 768 }, { width: 360, height: 740 }, { width: 844, height: 390 }]) {
         await page.setViewportSize(viewport); await page.goto('/'); await openPresentation(page);
-        const dialog = page.getByRole('dialog', { name: 'Apresentação CrazyFlow' });
+        const dialog = page.getByRole('dialog', { name: 'Apresentação B2WIDE' });
         await expect(dialog).toBeFocused(); await expect(dialog.getByRole('heading')).toHaveText(phrase);
         await expect(dialog.getByRole('button')).toHaveCount(0);
         await page.evaluate(() => document.fonts.ready);
@@ -100,7 +100,7 @@ test('sem WebGL ainda é possível entrar rolando', async ({ page }) => {
 });
 
 test('home e F5 mostram o conteúdo sem apresentação, inclusive após um replay', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('crazyflow-boot-seen', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('b2wide-boot-seen', '1'));
   await page.goto('/');
   await expect(page.locator('.waves-entry')).toHaveCount(0);
   await expect(page.locator('#hero h1')).toBeVisible();
@@ -112,7 +112,7 @@ test('home e F5 mostram o conteúdo sem apresentação, inclusive após um repla
   await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
   await page.getByRole('link', { name: 'Criação de sites', exact: true }).click();
   await expect(page).toHaveURL(/\/criacao-de-sites$/);
-  await page.getByRole('link', { name: 'CrazyFlow — página inicial', exact: true }).click();
+  await page.getByRole('link', { name: 'B2WIDE — página inicial', exact: true }).click();
   await expect(page).toHaveURL(/\/$/); await expect(page.locator('.waves-entry')).toHaveCount(0);
   await openPresentation(page);
   await page.reload(); await expect(page.locator('.waves-entry')).toHaveCount(0);
@@ -120,7 +120,7 @@ test('home e F5 mostram o conteúdo sem apresentação, inclusive após um repla
 
 test('abrir documento em rota interna e voltar à home não mostra apresentação', async ({ page }) => {
   await page.goto('/criacao-de-sites');
-  await page.getByRole('link', { name: 'CrazyFlow — página inicial', exact: true }).click();
+  await page.getByRole('link', { name: 'B2WIDE — página inicial', exact: true }).click();
   await expect(page).toHaveURL(/\/$/); await expect(page.locator('.waves-entry')).toHaveCount(0);
   await page.reload(); await expect(page.locator('.waves-entry')).toHaveCount(0);
 });

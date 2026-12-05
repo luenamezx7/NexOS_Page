@@ -3,7 +3,7 @@ import nextEnv from '@next/env';
 
 nextEnv.loadEnvConfig(process.cwd());
 const APPLY = process.argv.includes('--apply');
-const callback = 'https://nexoslab.online/api/auth/supabase/callback';
+const callback = 'https://b2wide.com.br/api/auth/supabase/callback';
 
 async function main() {
   if (!process.env.SUPABASE_ACCESS_TOKEN || !process.env.SUPABASE_URL) throw new Error('Configuração autorizada do Supabase ausente.');

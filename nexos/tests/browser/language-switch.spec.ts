@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test';
 test.use({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
 
 test('switches the public site between Portuguese, English and Spanish, preserving the choice', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('crazyflow-boot-seen', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('b2wide-boot-seen', '1'));
   await page.goto('/');
   const switcher = page.getByRole('banner').getByRole('button', { name: 'Selecionar idioma: Português' });
   await expect(switcher).toBeVisible();
@@ -71,7 +71,7 @@ test('switches the public site between Portuguese, English and Spanish, preservi
 });
 
 test('keeps the language switch accessible without horizontal overflow', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('crazyflow-boot-seen', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('b2wide-boot-seen', '1'));
   await page.goto('/');
   for (const width of [390, 1024, 1199, 1200, 1366]) {
     await page.setViewportSize({ width, height: 850 });
@@ -89,7 +89,7 @@ test('keeps current brand accents and localized hero content in all three langua
   await page.goto('/');
   const intro = page.locator('dialog[data-presentation]');
   await expect(intro).toHaveCount(0, { timeout: 15000 });
-  await expect(page.getByRole('banner').locator('img[src="/crazyflow-header-escura.svg"]')).toBeVisible();
+  await expect(page.getByRole('banner').locator('img[src="/b2wide-header-escura.svg"]')).toBeVisible();
 
   for (const [locale, sentence, next] of [
     ['pt', 'Seu negócio conectado em uma aproximação', 'English'],
@@ -108,7 +108,7 @@ test('keeps current brand accents and localized hero content in all three langua
     }
   }
   await expect(page.locator('#brand-closing h2')).toHaveCSS('background-image', /linear-gradient/);
-  await expect(page.locator('#brand-closing')).toContainText('Hecho por CrazyFlow');
+  await expect(page.locator('#brand-closing')).toContainText('Hecho por B2WIDE');
 
   for (const width of [390, 1366]) {
     await page.setViewportSize({ width, height: 844 });
@@ -147,7 +147,7 @@ test('fills the green top progress line when scrolling and resets at the start',
 });
 
 test('keeps headings and body copy within mobile and desktop layouts in every language', async ({ page }) => {
-  await page.addInitScript(() => sessionStorage.setItem('crazyflow-boot-seen', '1'));
+  await page.addInitScript(() => sessionStorage.setItem('b2wide-boot-seen', '1'));
   for (const locale of ['pt', 'en', 'es']) {
     await page.goto('/');
     if (locale !== 'pt') {

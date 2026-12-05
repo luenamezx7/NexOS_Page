@@ -3,8 +3,8 @@ import { expect, test } from '@playwright/test';
 for (const locale of ['pt', 'en', 'es']) {
   test(`public copy, OLED panels and continuous NFC chapter in ${locale}`, async ({ page }) => {
     await page.addInitScript(language => {
-      localStorage.setItem('easyway-language', language);
-      localStorage.setItem('crazyflow-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
+      localStorage.setItem('b2wide-language', language);
+      localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() }));
     }, locale);
     await page.goto('/');
     await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });

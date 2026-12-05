@@ -17,7 +17,7 @@ export function trustedClientAddress(headers: Headers): string {
 export async function consumeLimit(scope: string, identity: string, max: number, windowSeconds: number, pool: Pick<Pool, 'query'> = createPool()) {
   const secret = process.env.BETTER_AUTH_SECRET;
   if (!secret) throw new Error('Rate limit requires server configuration');
-  const key = `crazyflow:${scope}:${createHmac('sha256', secret).update(identity).digest('hex')}`;
+  const key = `b2wide:${scope}:${createHmac('sha256', secret).update(identity).digest('hex')}`;
   const now = Date.now();
   const windowMs = windowSeconds * 1000;
   // One atomic write: concurrent requests across serverless instances share a counter.
@@ -39,5 +39,5 @@ export function rateLimitResponse(retryAfter: number) {
 
 /** Daily cron cleanup; never touches Better Auth's own per-path counters. */
 export async function pruneRateLimits() {
-  await createPool().query('DELETE FROM public."rateLimit" WHERE key LIKE $1 AND "lastRequest" < $2', ['crazyflow:%', Date.now() - 2 * 86400000]);
+  await createPool().query('DELETE FROM public."rateLimit" WHERE key LIKE $1 AND "lastRequest" < $2', ['b2wide:%', Date.now() - 2 * 86400000]);
 }

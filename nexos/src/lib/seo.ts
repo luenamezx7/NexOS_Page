@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { config } from '@/config';
 
-export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://nexoslab.online').origin;
+export const SITE_URL = new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://b2wide.com.br').origin;
 
 export function siteUrl(path = '/'): string {
   return new URL(path, `${SITE_URL}/`).toString();
@@ -22,7 +22,7 @@ export function pageMetadata(path: string, title: string, description: string): 
       url: siteUrl(path),
       title: socialTitle,
       description,
-      images: [{ url: siteUrl(config.meta.ogImage), width: 1200, height: 630, alt: 'CrazyFlow — Gestão, atendimento e presença digital' }],
+      images: [{ url: siteUrl(config.meta.ogImage), width: 1200, height: 630, alt: 'B2WIDE — Gestão, atendimento e presença digital' }],
     },
     twitter: {
       card: 'summary_large_image',
@@ -44,7 +44,7 @@ export const organizationData = {
       description: config.meta.description,
       url: siteUrl(),
       logo: siteUrl('/favicon.png'),
-      email: 'nexosperformance@gmail.com',
+      email: 'suporte@b2wide.com.br',
       telephone: `+${config.whatsapp.number}`,
       taxID: '69.194.842/0001-28',
       address: {
