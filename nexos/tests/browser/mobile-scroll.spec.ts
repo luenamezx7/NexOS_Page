@@ -13,7 +13,7 @@ test('mobile sections remain readable with lightweight blur and scroll animation
   await dismissPresentation(page);
   await expect(page.locator('[data-presentation]')).toHaveCount(0);
 
-  for (const id of ['showcase', 'services', 'plate-management', 'easychat', 'delivery-process', 'plans', 'contact', 'cta-final']) {
+  for (const id of ['showcase', 'services', 'plate-management', 'widechat', 'delivery-process', 'plans', 'contact', 'cta-final']) {
     const section = page.locator(`#${id}`);
     await section.scrollIntoViewIfNeeded();
     await expect(section).toBeVisible();
@@ -26,7 +26,7 @@ test('mobile sections remain readable with lightweight blur and scroll animation
     await expect(blur.locator('[data-gradual-blur-layer]')).toHaveCount(2);
     expect(await blur.locator('[data-gradual-blur-layer]').first().evaluate(el => getComputedStyle(el).backdropFilter)).not.toBe('none');
   }
-  for (const id of ['plate-management', 'easychat']) {
+  for (const id of ['plate-management', 'widechat']) {
     const visual = page.locator(`#${id} [data-journey-visual]`);
     await visual.scrollIntoViewIfNeeded();
     await expect(visual).toHaveCSS('opacity', '1');

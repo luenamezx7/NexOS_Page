@@ -48,7 +48,7 @@
 .card[data-solution='landing'] .content { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .card[data-solution='landing'] .intro { grid-column: 2; grid-row: 1; }
 .card[data-solution='landing'] .details { grid-column: 1; grid-row: 1; }
-.card[data-solution='easychat'] .intro { align-self: start; padding-top: 40px; }
+.card[data-solution='widechat'] .intro { align-self: start; padding-top: 40px; }
 
 .card:focus-visible { outline: 2px solid var(--glass-accent); outline-offset: -4px; }
 .viewport:global([data-stacked='true']) {

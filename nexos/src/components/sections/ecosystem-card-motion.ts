@@ -47,7 +47,7 @@ export function createCardStory(gsap: typeof GSAP, card: HTMLElement, id: string
       x: 0, y: 0, opacity: 1, duration: .6, ease: 'power2.out',
     }, .36);
     reveal('[data-landing-focus]', .82, .22);
-  } else if (id === 'easychat') {
+  } else if (id === 'widechat') {
     reveal('[data-chat-user]', .12);
     story.fromTo(elements('[data-chat-typing]'), { opacity: 0 }, { opacity: 1, duration: .12 }, .32)
       .to(elements('[data-chat-typing]'), { opacity: 0, duration: .12 }, .56);

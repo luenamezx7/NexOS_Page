@@ -10,7 +10,7 @@ import { useLocale } from '@/lib/locale';
 const C = 200;
 const NODES = [
   { id: 'instagram', label: 'Instagram', icon: AtSign, href: '#mini-sites', r: 108, a: -135, tone: 'pink' },
-  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, href: '#easychat', r: 108, a: -45, tone: 'lime' },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle, href: '#widechat', r: 108, a: -45, tone: 'lime' },
   { id: 'google', label: 'Google', icon: Star, href: '#showcase', r: 108, a: 45, tone: 'violet' },
   { id: 'placa', label: 'Placa NFC', icon: Nfc, href: '#showcase', r: 108, a: 135, tone: 'pink' },
   { id: 'site', label: 'Site', icon: Globe, href: '#services', r: 172, a: -90, tone: 'violet' },

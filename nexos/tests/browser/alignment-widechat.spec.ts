@@ -5,7 +5,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const width of [320, 390, 768, 1440]) {
-  test(`hero, headings and EasyChat scroll stay aligned at ${width}px`, async ({ page }) => {
+  test(`hero, headings and WideChat scroll stay aligned at ${width}px`, async ({ page }) => {
     const errors: string[] = [];
     page.on('pageerror', error => errors.push(error.message));
     await page.setViewportSize({ width, height: 900 });
@@ -33,7 +33,7 @@ for (const width of [320, 390, 768, 1440]) {
       ['#hero-title', '.hero-description'],
       ['#management-title', '#management-title + p'],
       ['#ecosystem-title', '#ecossistema [class*="lead"]'],
-      ['#easychat-title', '#easychat [class*="intro"] > [class*="description"]'],
+      ['#widechat-title', '#widechat [class*="intro"] > [class*="description"]'],
       ['#plate-details-panel-uso h3', '#plate-details-panel-uso h3 + p'],
       ['#plate-management-title', '#plate-management-title + p'],
       ['#real-estate-video-title', '#real-estate-video-title + p'],
@@ -54,17 +54,17 @@ for (const width of [320, 390, 768, 1440]) {
       expect(copy!.y, copySelector).toBeGreaterThanOrEqual(heading!.y + heading!.height - 2);
       await expect(page.locator(copySelector)).toHaveCSS('text-align', 'center');
     }
-    const section = page.locator('#easychat');
+    const section = page.locator('#widechat');
     const phone = page.locator('[data-phone-scroll]');
     await expect.poll(() => phone.evaluate(el => el.style.top)).not.toBe('');
     await section.evaluate(el => window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * .65, behavior: 'instant' }));
-    await expect(page.locator('#easychat-title')).toHaveCSS('text-align', 'center');
+    await expect(page.locator('#widechat-title')).toHaveCSS('text-align', 'center');
     const before = await phone.evaluate(el => getComputedStyle(el).top);
     await section.evaluate(el => window.scrollTo({ top: scrollY + el.getBoundingClientRect().top + el.getBoundingClientRect().height * .5, behavior: 'instant' }));
     await expect.poll(() => phone.evaluate(el => getComputedStyle(el).top)).not.toBe(before);
     expect(await phone.evaluate(el => {
       const failures: string[] = [];
-      for (let node: Element | null = el; node && node.id !== 'easychat'; node = node.parentElement) {
+      for (let node: Element | null = el; node && node.id !== 'widechat'; node = node.parentElement) {
         const style = getComputedStyle(node);
         if (style.transform !== 'none' || style.filter !== 'none' || style.perspective !== 'none') failures.push(node.className);
       }

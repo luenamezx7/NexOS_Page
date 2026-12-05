@@ -18,7 +18,7 @@ const NAV_ITEMS = [
   { label: 'Gestão', href: '#gestao' },
   { label: 'Soluções', href: '#ecossistema' },
   { label: 'Placas', href: '#showcase' },
-  { label: 'EasyChat', href: '#easychat' },
+  { label: 'WideChat', href: '#widechat' },
   { label: 'Dúvidas', href: '#faq' },
 ];
 

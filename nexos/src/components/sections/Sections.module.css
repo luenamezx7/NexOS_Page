@@ -40,8 +40,8 @@
 .scene[data-home-experience='nfc']::before { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--bg-surface); pointer-events: none; }
 :global(.dark) .scene[data-home-experience='nfc'] { --section-ground: var(--bg-surface); }
 /* Light chapters are scoped: dark product mockups and the final CTA keep their own palette. */
-.scene:is([data-home-experience='solutions'], [data-home-experience='real-estate-video'], [data-home-experience='applications'], [data-home-experience='easychat']),
-:global(.dark) .scene:is([data-home-experience='solutions'], [data-home-experience='real-estate-video'], [data-home-experience='applications'], [data-home-experience='easychat']) {
+.scene:is([data-home-experience='solutions'], [data-home-experience='real-estate-video'], [data-home-experience='applications'], [data-home-experience='widechat']),
+:global(.dark) .scene:is([data-home-experience='solutions'], [data-home-experience='real-estate-video'], [data-home-experience='applications'], [data-home-experience='widechat']) {
   --section-ground: #f8f8fa;
   --color-ink: #000000;
   --text-secondary: #494950;

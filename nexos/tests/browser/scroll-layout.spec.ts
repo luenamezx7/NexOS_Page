@@ -226,18 +226,18 @@ test('light chapters use dark text while the MacBooks and final CTA remain dark'
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  for (const selector of ['[data-home-experience="real-estate-video"]', '[data-home-experience="applications"]', '[data-home-experience="about"]', '[data-home-experience="easychat"]', '#proof', '#faq']) {
+  for (const selector of ['[data-home-experience="real-estate-video"]', '[data-home-experience="applications"]', '[data-home-experience="about"]', '[data-home-experience="widechat"]', '#proof', '#faq']) {
     const surface = page.locator(selector);
     const colors = await surface.evaluate(element => ({ background: getComputedStyle(element).backgroundColor, text: getComputedStyle(element).color }));
     expect(colors.background, selector).toBe('rgb(248, 248, 250)');
     expect(colors.text, selector).toBe('rgb(23, 23, 26)');
   }
-  const easyChat = await page.locator('#easychat-title').evaluate(element => ({ color: getComputedStyle(element).color, fill: getComputedStyle(element).webkitTextFillColor }));
-  expect(easyChat.fill).toBe('rgb(23, 23, 26)');
-  const badge = await page.locator('#easychat [class*="statusBadge"]').first().evaluate(element => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color }));
+  const wideChat = await page.locator('#widechat-title').evaluate(element => ({ color: getComputedStyle(element).color, fill: getComputedStyle(element).webkitTextFillColor }));
+  expect(wideChat.fill).toBe('rgb(23, 23, 26)');
+  const badge = await page.locator('#widechat [class*="statusBadge"]').first().evaluate(element => ({ background: getComputedStyle(element).backgroundColor, color: getComputedStyle(element).color }));
   expect(badge.background).toBe('rgb(255, 255, 255)');
   expect(badge.color).toBe('rgb(23, 23, 26)');
-  const dots = await page.locator('#easychat [class*="statusBadge"] span[style*="background-color"]').evaluateAll(elements => elements.map(element => getComputedStyle(element).backgroundColor));
+  const dots = await page.locator('#widechat [class*="statusBadge"] span[style*="background-color"]').evaluateAll(elements => elements.map(element => getComputedStyle(element).backgroundColor));
   expect(dots.length).toBeGreaterThan(0);
   for (const color of dots) expect(color).toBe('rgb(255, 63, 159)');
   await expect(page.locator('#faq details').first()).toHaveAttribute('open', '');
@@ -261,10 +261,10 @@ test('text reveals finish once without blur or scroll-linked replay', async ({ p
   expect(await heading.locator('span').first().evaluate(element => getComputedStyle(element).filter)).toBe('none');
 });
 
-test('EasyChat shows the iPhone 15 Pro mockup with the chat inside the screen', async ({ page }) => {
+test('WideChat shows the iPhone 15 Pro mockup with the chat inside the screen', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openHome(page);
-  const device = page.locator('#easychat [data-iphone15pro]');
+  const device = page.locator('#widechat [data-iphone15pro]');
   await expect(device).toBeVisible();
   const frame = device.locator('img');
   await expect(frame).toHaveAttribute('src', '/mockups/iphone-15-pro.svg');
@@ -276,7 +276,7 @@ test('EasyChat shows the iPhone 15 Pro mockup with the chat inside the screen', 
   const conversation = device.locator('[class*="messageMeta"]').first();
   await expect(conversation).toBeVisible();
   const inside = await page.evaluate(() => {
-    const device = document.querySelector('#easychat [data-iphone15pro]')!;
+    const device = document.querySelector('#widechat [data-iphone15pro]')!;
     const screen = device.firstElementChild!;
     const message = device.querySelector('[class*="messageMeta"]')!;
     const screenBox = screen.getBoundingClientRect();
@@ -286,7 +286,7 @@ test('EasyChat shows the iPhone 15 Pro mockup with the chat inside the screen', 
   expect(inside).toBe(true);
 });
 
-test('default selection uses the light pink highlight and EasyChat emphasises its promise', async ({ page }) => {
+test('default selection uses the light pink highlight and WideChat emphasises its promise', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openHome(page);
   const selection = await page.evaluate(() => {
@@ -306,7 +306,7 @@ test('default selection uses the light pink highlight and EasyChat emphasises it
   expect(selection.soft).toBe('#ffe2f1');
   expect(selection.ink).toBe('#3a0a20');
 
-  const title = page.locator('#easychat-title');
+  const title = page.locator('#widechat-title');
   await title.scrollIntoViewIfNeeded();
   const ink = title.locator('[data-highlight-ink]');
   await expect(ink).toHaveText('Mais tempo para o negócio.');

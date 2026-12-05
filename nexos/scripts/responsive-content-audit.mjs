@@ -10,7 +10,7 @@ try {
   await page.goto('http://localhost:3000/portal/acesso',{waitUntil:'domcontentloaded'});
   await page.getByRole('button',{name:'Recusar',exact:true}).click();
   for(const locale of ['pt','en','es']) {
-    await page.evaluate(l=>localStorage.setItem('easyway-language',l),locale);
+    await page.evaluate(l=>localStorage.setItem('b2wide-language',l),locale);
     await page.goto('http://localhost:3000/criacao-de-sites',{waitUntil:'domcontentloaded'});
     for(const width of [320,360,375,390,414,430,480,600,767,768,820,1024,1099,1100,1199,1200,1280,1366,1440,1536,1920,2560,3440]) {
       await page.setViewportSize({width,height:900});
@@ -21,7 +21,7 @@ try {
       results.push({check:'internal-navigation',locale,width,passed:true});
     }
   }
-  await page.evaluate(()=>localStorage.setItem('easyway-language','pt'));
+  await page.evaluate(()=>localStorage.setItem('b2wide-language','pt'));
   for(const route of ['/','/placa-nfc','/criacao-de-sites','/landing-pages','/cardapio-digital']) {
     await page.goto(`http://localhost:3000${route}`,{waitUntil:'domcontentloaded'});
     await page.locator('[data-presentation]').waitFor({state:'detached',timeout:30000});

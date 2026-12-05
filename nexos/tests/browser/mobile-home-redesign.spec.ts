@@ -24,7 +24,7 @@ for (const width of [320, 390]) {
     expect(actions!.y).toBeGreaterThan(844 * 0.5);
     await expect(hero.getByRole('link', { name: 'Agendar conversa' })).toBeVisible();
     await expect(hero.getByRole('link', { name: 'Conhecer a Placa NFC' })).toBeVisible();
-    await expect(hero.locator('.hero-easychat-link')).toBeHidden();
+    await expect(hero.locator('.hero-widechat-link')).toBeHidden();
     await expect(hero.locator('[data-hero-brand-strip]')).toBeHidden();
     await expect(page.locator('a[class*="floating"]')).toHaveCSS('width', '44px');
 

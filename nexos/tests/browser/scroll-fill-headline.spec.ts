@@ -37,15 +37,15 @@ for (const width of [390, 1366]) {
       return Boolean(services.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) && Boolean(el.compareDocumentPosition(miniSites) & Node.DOCUMENT_POSITION_FOLLOWING);
     })).toBe(true);
     await expect(page.locator('h2[data-scroll-fill-heading]')).toHaveCount(9);
-    for (const id of ['easychat-title', 'services-title', 'mascot-solutions-title', 'real-estate-video-title']) {
+    for (const id of ['widechat-title', 'services-title', 'mascot-solutions-title', 'real-estate-video-title']) {
       const heading = page.locator(`#${id}`);
       await expect(heading.locator('[data-scroll-fill-word]').first()).toHaveCSS('-webkit-text-fill-color', 'rgb(0, 0, 0)');
       await expect(heading).not.toHaveAttribute('data-heading-scroll');
       await expect(heading.locator('[data-scroll-fill-word]').first()).toBeAttached();
     }
-    const easychatName = page.locator('#easychat p').filter({ has: page.locator('[data-scroll-fill]') }).first();
-    await expect(easychatName).toHaveText('EasyChat');
-    expect(await easychatName.locator('[data-scroll-fill-word]').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(40);
+    const widechatName = page.locator('#widechat p').filter({ has: page.locator('[data-scroll-fill]') }).first();
+    await expect(widechatName).toHaveText('WideChat');
+    expect(await widechatName.locator('[data-scroll-fill-word]').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThan(40);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await place(.35);
     await page.screenshot({ path: testInfo.outputPath(`scroll-fill-${width}.png`) });

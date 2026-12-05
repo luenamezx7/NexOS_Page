@@ -27,10 +27,10 @@ test('real guest session, dark default, nine experiences and usable navigation',
   await expect(page.getByRole('menuitem', { name: 'Sites e Portfólios' })).toHaveAttribute('href', '/criacao-de-sites');
   await page.keyboard.press('Escape');
   await expect(header.getByRole('button', { name: 'Soluções', exact: true })).toBeFocused();
-  await header.getByRole('link', { name: 'EasyChat' }).click();
-  await expect(page).toHaveURL(/#easychat$/);
+  await header.getByRole('link', { name: 'WideChat' }).click();
+  await expect(page).toHaveURL(/#widechat$/);
   await expect(header).toHaveAttribute('data-scrolled', 'true');
-  await expect(page.locator('#easychat')).toContainText('Nome provisório. Interface conceitual.');
+  await expect(page.locator('#widechat')).toContainText('Nome provisório. Interface conceitual.');
   await header.getByRole('link', { name: 'Sobre Nós' }).click();
   await expect(page.locator('.landing-header-blur')).toHaveCSS('pointer-events', 'none');
   await expect(page.locator('.landing-edge-blur')).toHaveCSS('pointer-events', 'none');
@@ -81,11 +81,11 @@ test('mobile modal traps focus, exposes guest text and restores scroll before an
   await expect(menu).not.toBeVisible();
   await expect(page.getByRole('button', { name: 'Abrir menu' })).toBeFocused();
   await page.getByRole('button', { name: 'Abrir menu' }).click();
-  await menu.getByRole('link', { name: 'EasyChat', exact: true }).click();
+  await menu.getByRole('link', { name: 'WideChat', exact: true }).click();
   await expect(menu).not.toBeVisible();
-  await expect(page).toHaveURL(/#easychat$/);
+  await expect(page).toHaveURL(/#widechat$/);
   expect(await page.evaluate(() => getComputedStyle(document.body).overflow)).not.toBe('hidden');
-  await expect.poll(() => page.locator('#easychat').evaluate(el => Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)))).toBeLessThan(5);
+  await expect.poll(() => page.locator('#widechat').evaluate(el => Math.abs(el.getBoundingClientRect().top - parseFloat(getComputedStyle(el).scrollMarginTop)))).toBeLessThan(5);
 });
 
 test('marquee moves, pauses on hover and keyboard control, then becomes static under reduced motion', async ({ page }) => {
@@ -130,7 +130,7 @@ for (const theme of ['dark', 'light'] as const) {
       await expect(page.locator('#hero-title [data-reveal-word="IA"]')).toHaveCSS('background-image', /linear-gradient/);
       await expect(page.getByRole('link', { name: 'Explorar soluções', exact: true }).first()).toBeVisible();
       await page.screenshot({ path: testInfo.outputPath(`hero-${theme}-${width}.png`) });
-      for (const id of ['services', 'easychat', 'showcase', 'mascot-solutions', 'testimonials', 'faq', 'cta-final']) {
+      for (const id of ['services', 'widechat', 'showcase', 'mascot-solutions', 'testimonials', 'faq', 'cta-final']) {
         await page.locator(`#${id}`).scrollIntoViewIfNeeded();
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${id} @${width}`).toBe(true);
       }
@@ -143,7 +143,7 @@ for (const theme of ['dark', 'light'] as const) {
     await expect(page.locator('#services')).toContainText('Massa artesanal');
     await page.getByRole('radio', { name: 'Explorar tudo' }).check();
     await page.locator('#services').screenshot({ path: testInfo.outputPath(`solutions-${theme}.png`) });
-    await page.locator('#easychat').screenshot({ path: testInfo.outputPath(`easychat-${theme}.png`) });
+    await page.locator('#widechat').screenshot({ path: testInfo.outputPath(`widechat-${theme}.png`) });
     await page.locator('#testimonials').scrollIntoViewIfNeeded();
     await expect(page.locator('[data-globe-state]')).toHaveAttribute('data-globe-state', /ready|unavailable/, { timeout: 15000 });
     await expect(page.locator('#testimonials img')).toHaveCount(0);

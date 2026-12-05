@@ -22,10 +22,10 @@ for (const width of widths) {
     });
     expect(shape.y).toBeGreaterThanOrEqual(1.25); expect(shape.y).toBeLessThanOrEqual(1.8);
     expect(shape.x).toBeLessThan(1); expect(shape.left).toBeGreaterThanOrEqual(-2); expect(shape.right).toBeLessThanOrEqual(width+2);
-    for (const id of ['hero','gestao','easychat','services','mini-sites','showcase','comparacao','delivery-process','mascot-solutions','testimonials','faq','cta-final','brand-closing']) {
+    for (const id of ['hero','gestao','widechat','services','mini-sites','showcase','comparacao','delivery-process','mascot-solutions','testimonials','faq','cta-final','brand-closing']) {
       const section=page.locator('#'+id); await section.scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), id).toBe(true);
-      if ([320,390,768,1440,2560].includes(width) && ['hero','gestao','easychat','mini-sites','comparacao','delivery-process','cta-final'].includes(id)) await section.screenshot({path:info.outputPath(`${id}-${width}.png`)});
+      if ([320,390,768,1440,2560].includes(width) && ['hero','gestao','widechat','mini-sites','comparacao','delivery-process','cta-final'].includes(id)) await section.screenshot({path:info.outputPath(`${id}-${width}.png`)});
     }
     for (const label of ['Clientes','Vendas','Financeiro']) {
       const button=page.locator('[data-management-preview]').getByRole('button',{name:label,exact:true});
@@ -63,7 +63,7 @@ for(const width of [390,1440]) {
     await page.locator('#mascot-solutions').scrollIntoViewIfNeeded(); await page.getByRole('button',{name:'Próximo suporte',exact:true}).click();
     await expect(page.locator('[data-tilted-grid]')).toHaveAttribute('data-running','false');
     await page.getByRole('button',{name:'Retomar animação',exact:true}).click(); await expect(page.locator('[data-tilted-grid]')).toHaveAttribute('data-running','true');
-    for(const id of ['comparacao','services','easychat','gestao','hero']) {await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await page.waitForTimeout(150);}
+    for(const id of ['comparacao','services','widechat','gestao','hero']) {await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await page.waitForTimeout(150);}
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   });
 }
@@ -82,9 +82,9 @@ test('dark glass menu has no solid title patch and chat messages reveal on entry
  await expect(heading).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
  await expect(heading).toBeVisible();
  await page.getByRole('button',{name:'Fechar menu',exact:true}).click();
- const phone=page.locator('#easychat [class*="phonePreview"]');
+ const phone=page.locator('#widechat [class*="phonePreview"]');
  await phone.scrollIntoViewIfNeeded();
- const messages=page.locator('#easychat [data-message-visible]');
+ const messages=page.locator('#widechat [data-message-visible]');
  await expect(messages.first()).toHaveAttribute('data-message-visible','true');
  await expect(page.locator('[data-typing="true"]')).toHaveCount(1);
  await expect(messages.nth(3)).toHaveAttribute('data-message-visible','true',{timeout:7000});
@@ -100,6 +100,6 @@ test('gradual blur follows the viewport across sections and keeps touch targets 
  await page.addInitScript(()=>localStorage.setItem('b2wide-cookie-consent-v1',JSON.stringify({necessary:true,functional:false,analytics:false,marketing:false,updatedAt:new Date().toISOString()})));
  await page.goto('/');await expect(page.locator('dialog[data-presentation]')).toHaveCount(0);
  const blur=page.locator('.landing-edge-blur');await expect(blur).toHaveCSS('position','fixed');await expect(blur).toHaveCSS('pointer-events','none');await expect(blur.locator('[data-gradual-blur-layer]')).toHaveCount(3);
- for(const id of ['gestao','easychat','showcase','comparacao','cta-final','brand-closing']){await page.locator('#'+id).scrollIntoViewIfNeeded();const box=await blur.boundingBox();expect(Math.abs(box!.y+box!.height-844)).toBeLessThan(1);}
+ for(const id of ['gestao','widechat','showcase','comparacao','cta-final','brand-closing']){await page.locator('#'+id).scrollIntoViewIfNeeded();const box=await blur.boundingBox();expect(Math.abs(box!.y+box!.height-844)).toBeLessThan(1);}
  const cta=page.locator('#cta-final [data-cta-section]');await cta.evaluate(el=>{el.scrollIntoView({block:'end',behavior:'instant'});el.addEventListener('click',event=>{event.preventDefault();el.setAttribute('data-touch-received','true')},{once:true})});const box=await cta.boundingBox();await page.touchscreen.tap(box!.x+box!.width/2,box!.y+box!.height/2);await expect(cta).toHaveAttribute('data-touch-received','true');await context.close();
 });

@@ -47,7 +47,7 @@ for (const width of [390, 1440]) {
     const navigation = page.getByRole('navigation', { name: width < 1200 ? 'Navegação móvel' : 'Navegação principal' });
     await expect(navigation.getByRole('button', { name: 'Serviços', exact: true })).toHaveCount(0);
     await expect(navigation.locator('[data-slot="dropdown-menu-trigger"], details, #mobile-services')).toHaveCount(0);
-    for (const label of ['Gestão', 'Ecossistema', 'Placas', 'EasyChat']) await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
+    for (const label of ['Gestão', 'Ecossistema', 'Placas', 'WideChat']) await expect(navigation.getByRole('link', { name: label, exact: true })).toBeVisible();
     if (width < 1200) await page.keyboard.press('Escape');
   });
 }

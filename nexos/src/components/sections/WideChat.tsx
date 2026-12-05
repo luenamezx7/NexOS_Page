@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInView } from 'motion/react';
 import { usePrefersReducedMotion as useReducedMotion } from '@/lib/use-prefers-reduced-motion';
-import { easychat } from '@/config/easychat';
+import { widechat } from '@/config/widechat';
 import { ScrollReveal } from '../ScrollReveal';
 import { ScrollFillText } from '../ui/scroll-fill-headline';
 import { Iphone15Pro } from '../ui/iphone-15-pro';
@@ -11,11 +11,11 @@ import { PhoneScrollHero } from '../ui/phone-scroll-hero';
 import { GlowingBadge } from '../unlumen-ui/primitives/glowing-badge';
 import { BenefitNote, Scribble } from '../ui/scribble';
 import { ArrowLeft, Bell, CheckCheck, FileText, Files, Mic, MoreVertical, Paperclip, PenLine, Phone, ReceiptText, Smile } from 'lucide-react';
-import styles from './EasyChat.module.css';
+import styles from './WideChat.module.css';
 import { useLocale } from '@/lib/locale';
 import { useDocumentVisible } from '@/lib/use-document-visible';
 
-export function EasyChat() {
+export function WideChat() {
   const { t } = useLocale();
   const conversationRef = useRef<HTMLDivElement>(null);
   const inView = useInView(conversationRef, { amount: .25 });
@@ -39,21 +39,21 @@ export function EasyChat() {
     { icon: PenLine, label: 'Revisar documentos antes de compartilhar para assinatura' },
     { icon: Bell, label: 'Lembrar prazos e próximos passos' },
   ];
-  return <section id="easychat" aria-labelledby="easychat-title" className={styles.section}>
+  return <section id="widechat" aria-labelledby="widechat-title" className={styles.section}>
     <div className={styles.container}>
       <div className={styles.top}><span>{t('Assistente administrativo com IA')}</span><GlowingBadge variant="neutral" className={styles.statusBadge} dotColor="#ff3f9f" glowColor="rgb(255 63 159 / 28%)">{t('Em desenvolvimento')}</GlowingBadge></div>
-      <PhoneScrollHero titleComponent={<div className={styles.intro}><p className={styles.name}><ScrollFillText lines={[easychat.name]} /></p><h2 data-heading-static data-scroll-fill-heading id="easychat-title" className={styles.heading}><ScrollFillText lines={[t('Menos tarefas.'), t('Mais tempo para o negócio.')]} /></h2><ScrollReveal as="p" className={styles.description}>{t('Uma ideia para organizar tarefas pelo WhatsApp com apoio de IA. Você revisa cada documento antes de compartilhar.')}</ScrollReveal></div>}>
+      <PhoneScrollHero titleComponent={<div className={styles.intro}><p className={styles.name}><ScrollFillText lines={[widechat.name]} /></p><h2 data-heading-static data-scroll-fill-heading id="widechat-title" className={styles.heading}><ScrollFillText lines={[t('Menos tarefas.'), t('Mais tempo para o negócio.')]} /></h2><ScrollReveal as="p" className={styles.description}>{t('Uma ideia para organizar tarefas pelo WhatsApp com apoio de IA. Você revisa cada documento antes de compartilhar.')}</ScrollReveal></div>}>
         <figure className={styles.mockup} data-journey-visual>
-          <ol className={styles.workflow} aria-label={t('Prévia do fluxo EasyChat')}>
+          <ol className={styles.workflow} aria-label={t('Prévia do fluxo WideChat')}>
             <li data-ready={reducedMotion || shown >= 1}><span>1</span><div><strong>{t('Você solicita')}</strong><small>{t('Uma tarefa pela conversa.')}</small></div></li>
             <li data-ready={reducedMotion || shown >= 3}><span>2</span><div><strong>{t('A IA prepara')}</strong><small>{t('Um rascunho organizado.')}</small></div></li>
             <li data-ready={reducedMotion || shown >= 4}><span>3</span><div><strong>{t('Você revisa')}</strong><small>{t('Antes de compartilhar.')}</small></div></li>
           </ol>
           <aside className={styles.documentPreview} data-ready={reducedMotion || shown >= 3} aria-hidden="true"><FileText size={26} /><strong>{t('Contrato para revisão')}</strong><span>{t('Rascunho ilustrativo')}</span><div><i /><i /><i /></div><p>{t('Você confere. Você decide quando compartilhar.')}</p></aside>
-          <div ref={conversationRef} className={styles.phonePreview} role="img" aria-label={t('Conversa do EasyChat com documento para revisar')}>
+          <div ref={conversationRef} className={styles.phonePreview} role="img" aria-label={t('Conversa do WideChat com documento para revisar')}>
             <Iphone15Pro className={styles.device}>
               <div className={styles.phoneScreen}>
-                <div className={styles.chatHeader}><ArrowLeft size={15} aria-hidden="true" /><span className={styles.avatar} aria-hidden="true">E</span><span className={styles.contact}><strong>EasyChat</strong><small>{t('Em desenvolvimento')}</small></span><Phone size={15} aria-hidden="true" /><MoreVertical size={16} aria-hidden="true" /></div>
+                <div className={styles.chatHeader}><ArrowLeft size={15} aria-hidden="true" /><span className={styles.avatar} aria-hidden="true">W</span><span className={styles.contact}><strong>WideChat</strong><small>{t('Em desenvolvimento')}</small></span><Phone size={15} aria-hidden="true" /><MoreVertical size={16} aria-hidden="true" /></div>
                 <div className={styles.chatMessages}>
                   <span className={styles.dateLabel}>{t('Hoje')}</span>
                   <div className={`${styles.message} ${styles.outgoing}`} data-message-visible={Boolean(reducedMotion || shown >= 1)}>{t('Preciso de um contrato para o meu cliente.')}<span className={styles.messageMeta}>10:24 <CheckCheck size={12} aria-hidden="true" /></span></div>

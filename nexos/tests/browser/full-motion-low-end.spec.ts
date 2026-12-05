@@ -43,7 +43,7 @@ for (const profile of [
     await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), range.start + range.length * .6);
     await expect.poll(() => page.locator('[data-glass-card]').first().evaluate(el => new DOMMatrixReadOnly(getComputedStyle(el).transform).a)).toBeLessThan(.95);
     await expect(page.locator('#ecossistema details, #ecossistema summary')).toHaveCount(0);
-    const chat = page.locator('#easychat');
+    const chat = page.locator('#widechat');
     const phone = page.locator('[data-phone-scroll]');
     await chat.evaluate(el => scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight * .65, behavior: 'instant' }));
     await expect.poll(() => phone.evaluate(el => el.style.top)).not.toBe('');

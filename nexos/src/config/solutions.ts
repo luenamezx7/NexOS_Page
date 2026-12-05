@@ -32,7 +32,7 @@ export const heroSolutionExamples = [
   { id: 'gestao', label: 'Controle e gestão', note: null },
   { id: 'sites', label: 'Sites e portfólios', note: null },
   { id: 'biolink', label: 'Mini-sites/Bio-links', note: null },
-  { id: 'easychat', label: 'EasyChat | Chatbot IA', note: 'Em desenvolvimento' },
+  { id: 'widechat', label: 'WideChat | Chatbot IA', note: 'Em desenvolvimento' },
 ] as const;
 
 export const solutions: Solution[] = [
@@ -53,13 +53,13 @@ export const solutions: Solution[] = [
     href: '#ecossistema', cta: 'Conversar sobre atendimento', message: 'Olá! Quero entender as possibilidades de atendimento para meu negócio.',
   },
   {
-    id: 'easychat', name: 'EasyChat', category: 'Organizar', stage: 'Automação e evolução',
+    id: 'widechat', name: 'WideChat', category: 'Organizar', stage: 'Automação e evolução',
     need: 'Apoiar a rotina administrativa com IA.', audience: 'Empreendedores e operações administrativas.',
     benefits: ['Conhecer uma proposta de organização administrativa por conversa.'], deliveries: ['Prévia conceitual de um assistente administrativo com IA.'],
     limits: 'Em desenvolvimento. As funcionalidades da prévia são previstas e não representam um serviço disponível.',
     example: 'Solicitação de documento para revisão.', connection: 'Não implica integração com gestão ou chatbot.',
-    availability: 'development', source: 'README.md e seção EasyChat; status de desenvolvimento preservado.', asset: null,
-    href: '#easychat', cta: 'Conhecer o projeto EasyChat', message: 'Olá! Quero conhecer o projeto EasyChat, que está em desenvolvimento, e conversar sobre alternativas disponíveis.',
+    availability: 'development', source: 'README.md e seção WideChat; status de desenvolvimento preservado.', asset: null,
+    href: '#widechat', cta: 'Conhecer o projeto WideChat', message: 'Olá! Quero conhecer o projeto WideChat, que está em desenvolvimento, e conversar sobre alternativas disponíveis.',
   },
   {
     id: 'site', name: 'Sites vitrine e institucionais', category: 'Apresentar', stage: 'Presença e acesso',

@@ -62,8 +62,8 @@ const FAQ_ITEMS: FAQItem[] = [
   },
   {
     id: '10',
-    question: 'O que é o EasyChat?',
-     answer: 'O EasyChat é um projeto de assistente administrativo com IA, em desenvolvimento. A conversa exibida no site é uma prévia conceitual de funcionalidades previstas. Fale com a equipe sobre as soluções disponíveis hoje.',
+    question: 'O que é o WideChat?',
+     answer: 'O WideChat é um projeto de assistente administrativo com IA, em desenvolvimento. A conversa exibida no site é uma prévia conceitual de funcionalidades previstas. Fale com a equipe sobre as soluções disponíveis hoje.',
   },
   {
     id: '11',

@@ -112,8 +112,8 @@ test('keeps current brand accents and localized hero content in all three langua
 
   for (const width of [390, 1366]) {
     await page.setViewportSize({ width, height: 844 });
-    await page.locator('#easychat').scrollIntoViewIfNeeded();
-    const phone = page.locator('#easychat [data-iphone15pro]');
+    await page.locator('#widechat').scrollIntoViewIfNeeded();
+    const phone = page.locator('#widechat [data-iphone15pro]');
     await phone.scrollIntoViewIfNeeded();
     await expect(phone.locator('img')).toHaveAttribute('src', '/mockups/iphone-15-pro.svg');
     expect(await phone.evaluate(el => {

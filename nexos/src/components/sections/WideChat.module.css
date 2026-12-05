@@ -52,7 +52,7 @@
 .intro { position: relative; z-index: 0; width: 100%; text-align: center; }
 .intro .name { margin-bottom: 16px; }
 .intro .heading { max-width: 24ch; margin: auto; font-size: clamp(36px, 5vw, 68px); line-height: 1.12; }
-:global(.landing-page) :global(#easychat-title) .secondaryLine { display: block; color: var(--text-tertiary); -webkit-text-fill-color: currentColor; }
+:global(.landing-page) :global(#widechat-title) .secondaryLine { display: block; color: var(--text-tertiary); -webkit-text-fill-color: currentColor; }
 .details { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(24px, 6vw, 90px); max-width: 980px; margin: 0 auto; }
 .details .description { margin-top: 0; font-size: 18px; }
 .details .capabilityTitle { margin-top: 0; }
@@ -63,7 +63,7 @@
 
 .name, .heading { text-align: center; margin-inline: auto; }
 .details .description, .capabilityTitle { text-align: center; margin-inline: auto; }
-:global(.landing-page) :global(#easychat-title) .secondaryLine :global([data-highlight-ink]) { color: inherit; -webkit-text-fill-color: currentColor; background-clip: border-box; -webkit-background-clip: border-box; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+:global(.landing-page) :global(#widechat-title) .secondaryLine :global([data-highlight-ink]) { color: inherit; -webkit-text-fill-color: currentColor; background-clip: border-box; -webkit-background-clip: border-box; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 
 .outgoing .messageMeta { color: var(--brand-lime-ink); }
 .outgoing .messageMeta svg { color: #255282; }

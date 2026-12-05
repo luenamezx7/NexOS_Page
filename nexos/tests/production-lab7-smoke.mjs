@@ -43,10 +43,10 @@ test('LAB 7 production: published palette, centered hero, guest account, mobile 
     await page.getByRole('button', { name: 'Abrir menu' }).click();
     const menu = page.getByRole('dialog', { name: 'Explore a B2WIDE' });
     await expect(menu.getByRole('link', { name: 'Minha conta', exact: true })).toBeVisible();
-    await menu.getByRole('link', { name: 'EasyChat', exact: true }).click();
+    await menu.getByRole('link', { name: 'WideChat', exact: true }).click();
     await expect(menu).not.toBeVisible();
-    await expect(page).toHaveURL(/#easychat$/);
-    await expect(page.locator('#easychat')).toContainText('Nome provisório. Interface conceitual.');
+    await expect(page).toHaveURL(/#widechat$/);
+    await expect(page.locator('#widechat')).toContainText('Nome provisório. Interface conceitual.');
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.getByRole('link', { name: 'B2WIDE, início' }).click();
     await expect.poll(() => page.evaluate(() => scrollY)).toBeLessThan(5);

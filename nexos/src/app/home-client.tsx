@@ -32,7 +32,7 @@ const SocialInvite = dynamic(() => import('@/components/sections/SocialInvite').
 const BrandClosing = dynamic(() => import('@/components/sections/BrandClosing').then(m => m.BrandClosing));
 
 // Split bundles without removing the commercial content from the server HTML.
-const EasyChat = dynamic(() => import('@/components/sections/EasyChat').then(m => m.EasyChat));
+const WideChat = dynamic(() => import('@/components/sections/WideChat').then(m => m.WideChat));
 const DeliveryProcess = dynamic(() => import('@/components/sections/DeliveryProcess').then(m => m.DeliveryProcess));
 const PlacaNFCSection = dynamic(() => import('@/components/sections/PlacaNFCSection').then(m => m.PlacaNFCSection));
 const CTAFinal = dynamic(() => import('@/components/sections/CTAFinal').then(m => m.CTAFinal));
@@ -112,7 +112,7 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
                <DeliveryProcess />
              </SectionBackground>
              </div>
-             <SectionBackground index={3} experience="easychat"><EasyChat /></SectionBackground>
+             <SectionBackground index={3} experience="widechat"><WideChat /></SectionBackground>
              <SectionBackground index={5} experience="applications">
                <MascotSolutions />
              </SectionBackground>

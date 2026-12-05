@@ -1,7 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 
 const panelSelector = '[data-hero-solution-popups]';
-const examples = ['Controle e gestão', 'Sites e portfólios', 'Mini-sites/Bio-links', 'EasyChat | Chatbot IA'];
+const examples = ['Controle e gestão', 'Sites e portfólios', 'Mini-sites/Bio-links', 'WideChat | Chatbot IA'];
 
 async function expectSettledWords(panel: Locator) {
   await expect.poll(() => panel.locator('[data-solution-popup]').evaluateAll(words => words.every(word => {
@@ -69,8 +69,8 @@ test('first popup remains readable without JavaScript', async ({ browser }) => {
 });
 
 for (const [locale, heading, lastItem] of [
-  ['en', 'B2WIDE SOLUTIONS', 'EasyChat | AI Chatbot', 'Explore solutions'],
-  ['es', 'SOLUCIONES B2WIDE', 'EasyChat | Chatbot IA', 'Explorar soluciones'],
+  ['en', 'B2WIDE SOLUTIONS', 'WideChat | AI Chatbot', 'Explore solutions'],
+  ['es', 'SOLUCIONES B2WIDE', 'WideChat | Chatbot IA', 'Explorar soluciones'],
 ]) {
   test(`popups use ${locale} translations`, async ({ page }) => {
     await page.addInitScript(language => localStorage.setItem('b2wide-language', language), locale);

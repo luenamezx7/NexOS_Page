@@ -77,7 +77,7 @@ test('direct showcase link, reverse scroll and orientation keep four choices in 
 test('core journey precedes secondary sections and reduced motion leaves every plate in place', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  const order = await page.locator('#main-content').evaluate(root => ['hero', 'fisico-digital', 'showcase', 'services', 'plate-management', 'easychat', 'delivery-process', 'proof', 'contact'].map(id => root.querySelector(`#${id}`)?.getBoundingClientRect().top));
+  const order = await page.locator('#main-content').evaluate(root => ['hero', 'fisico-digital', 'showcase', 'services', 'plate-management', 'widechat', 'delivery-process', 'proof', 'contact'].map(id => root.querySelector(`#${id}`)?.getBoundingClientRect().top));
   expect(order.every((top, i) => top !== undefined && (i === 0 || top > order[i - 1]!))).toBe(true);
   await page.locator('#showcase').scrollIntoViewIfNeeded();
   await expect(page.locator('#showcase [data-plate-motion]').first()).toHaveCSS('transform', 'none');

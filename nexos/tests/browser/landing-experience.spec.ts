@@ -36,7 +36,7 @@ test('Placa NFC and B2WIDE use OLED black without changing edge blur', async ({ 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openLanding(page);
   await enterPresentation(page);
-  const backgrounds = await page.evaluate(() => ['nfc', 'easychat', 'applications'].map(experience => {
+  const backgrounds = await page.evaluate(() => ['nfc', 'widechat', 'applications'].map(experience => {
     const scene = document.querySelector<HTMLElement>(`[data-home-experience="${experience}"]`)!;
     return { color: getComputedStyle(scene).backgroundColor, light: getComputedStyle(scene.firstElementChild!).backgroundImage };
   }));
@@ -46,14 +46,14 @@ test('Placa NFC and B2WIDE use OLED black without changing edge blur', async ({ 
   expect(backgrounds[1].color).not.toBe(backgrounds[2].color);
   expect(backgrounds[0].light).toBe('none');
   expect(backgrounds[1].light).toBe('none');
-  await page.locator('#easychat').scrollIntoViewIfNeeded();
+  await page.locator('#widechat').scrollIntoViewIfNeeded();
   await expect.poll(() => page.locator('#hero').evaluate(hero => hero.getBoundingClientRect().bottom)).toBeLessThan(0);
   for (const className of ['landing-header-blur', 'landing-edge-blur']) {
     const blur = page.locator(`.${className}`);
     await expect(blur).toHaveCSS('position', 'fixed');
     await expect(blur.locator('[data-gradual-blur-layer]')).toHaveCount(8);
   }
-  await expect(page.locator('[data-home-experience="nfc"] .gradual-blur, [data-home-experience="easychat"] .gradual-blur')).toHaveCount(0);
+  await expect(page.locator('[data-home-experience="nfc"] .gradual-blur, [data-home-experience="widechat"] .gradual-blur')).toHaveCount(0);
 });
 
 test('fiber-only hero fills the section, header glass is always visible and account has the new icon', async ({ page }) => {
@@ -136,7 +136,7 @@ test('the current journey and diagnostic quiz submit the lead once', async ({ pa
   await page.route('**/api/security/config', route => route.fulfill({ json: { required: false, configured: false, siteKey: '' } }));
   await page.route('**/api/contact', route => route.fulfill({ json: { ok: true } }));
   await openLanding(page);
-  const order = await page.evaluate(() => ['hero', 'fisico-digital', 'showcase', 'services', 'plate-management', 'easychat', 'delivery-process', 'mascot-solutions', 'proof', 'plans', 'testimonials', 'faq', 'contact', 'cta-final'].map(id => document.getElementById(id)?.getBoundingClientRect().top ?? -1));
+  const order = await page.evaluate(() => ['hero', 'fisico-digital', 'showcase', 'services', 'plate-management', 'widechat', 'delivery-process', 'mascot-solutions', 'proof', 'plans', 'testimonials', 'faq', 'contact', 'cta-final'].map(id => document.getElementById(id)?.getBoundingClientRect().top ?? -1));
   expect(order.every((top, index) => index === 0 || top > order[index - 1])).toBe(true);
   await expect(page.locator('#proof')).toContainText('Clientes fundadores');
   await expect(page.locator('#proof li')).toHaveCount(0);
@@ -179,7 +179,7 @@ for (const theme of ['dark'] as const) {
     await openLanding(page, theme);
     for (const width of [390, 768, 1280, 1920]) {
       await page.setViewportSize({ width, height: 900 });
-      for (const id of ['proof', 'plans', 'easychat', 'contact', 'cta-final']) {
+      for (const id of ['proof', 'plans', 'widechat', 'contact', 'cta-final']) {
         const section = page.locator(`#${id}`);
         await section.scrollIntoViewIfNeeded();
         const bounds = await section.boundingBox();

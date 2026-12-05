@@ -16,8 +16,8 @@ import { LandingScene, MenuScene, NfcScene, PortfolioScene, SiteScene } from './
 
 function ChatPreview() {
   const { t } = useLocale();
-  return <div className={`${styles.scene} ${styles.chatScene}`} data-preview="easychat" data-scene-shell>
-    <div className={styles.chatWindow}><div className={styles.chatHeader}><span className={styles.chatAvatar}><Sparkles size={19} aria-hidden="true" /></span><span><strong>EasyChat</strong><small>{t('Prévia conceitual')}</small></span><span className={styles.chatContext}>{t('Para revisar')}</span></div>
+  return <div className={`${styles.scene} ${styles.chatScene}`} data-preview="widechat" data-scene-shell>
+    <div className={styles.chatWindow}><div className={styles.chatHeader}><span className={styles.chatAvatar}><Sparkles size={19} aria-hidden="true" /></span><span><strong>WideChat</strong><small>{t('Prévia conceitual')}</small></span><span className={styles.chatContext}>{t('Para revisar')}</span></div>
       <div className={styles.chatThread}><p className={styles.chatUser} data-chat-user>{t('Preciso de um contrato para o meu cliente.')}<CheckCheck size={13} aria-hidden="true" /></p>
         <div className={styles.chatReplySlot}><span className={styles.typing} data-chat-typing aria-hidden="true"><i /><i /><i /></span><p className={styles.chatReply} data-chat-reply>{t('Preparei um rascunho para você revisar.')}</p></div>
         <div className={styles.chatFile} data-chat-file><span><FileText size={23} strokeWidth={1.4} /></span><div><strong>{t('Contrato para revisão.pdf')}</strong><small>{t('Documento para revisão')}</small></div><ArrowDown size={16} aria-hidden="true" /></div>
@@ -37,7 +37,7 @@ function SupportPreview() {
 
 const previews: Record<string, () => ReactNode> = {
   site: SiteScene, menu: MenuScene, nfc: NfcScene, portfolio: PortfolioScene,
-  landing: LandingScene, easychat: ChatPreview, suporte: SupportPreview,
+  landing: LandingScene, widechat: ChatPreview, suporte: SupportPreview,
 };
 
 export function ChapterPreview({ solution }: { solution: Solution }) {

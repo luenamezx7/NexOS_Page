@@ -15,7 +15,7 @@ export function PlateManagement() {
       </div>
         <div className={styles.preview} data-journey-visual role="img" aria-label={t('Conversa sobre a troca do destino da placa pelo WhatsApp comercial')}>
           <div className={styles.previewHead}>
-            <span className={styles.avatar} aria-hidden="true">e</span>
+            <span className={styles.avatar} aria-hidden="true">B2</span>
             <span className={styles.contact}><strong>{t('B2WIDE · comercial')}</strong><small>{t('Atendimento B2WIDE')}</small></span>
             <Phone size={18} aria-hidden="true" /><MoreVertical size={19} aria-hidden="true" />
           </div>

@@ -93,7 +93,7 @@ for (const profile of [
       const start = await readPosition();
       await page.evaluate(() => window.scrollBy({ top: 240, behavior: 'instant' }));
       await expect.poll(readPosition).not.toBe(start);
-      await expect(page.locator('#easychat [data-message-visible="true"]').first()).toBeVisible();
+      await expect(page.locator('#widechat [data-message-visible="true"]').first()).toBeVisible();
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await page.screenshot({ path: `test-results/motion-${profile.name.replaceAll(' ', '-')}.png` });
 

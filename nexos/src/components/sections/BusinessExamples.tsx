@@ -7,7 +7,7 @@ const examples = [
   ['Prestadores de serviços', 'Apresentar trabalhos e acompanhar interessados.', 'Portfólio ou site para mostrar serviços; gestão para organizar oportunidades e retornos.'],
   ['Pequenos comércios', 'Facilitar o contato e organizar o relacionamento.', 'Uma placa direciona para o contato; a gestão ajuda a acompanhar os próximos retornos.'],
   ['Negócios de alimentação', 'Facilitar a consulta dos itens.', 'Cardápio digital acessível por NFC compatível ou QR Code, sem pressupor pedidos ou pagamentos.'],
-  ['Escritórios e operações administrativas', 'Organizar clientes, vendas e rotina financeira.', 'Controle & Gestão para acompanhar a operação. EasyChat é uma possibilidade de evolução ainda em desenvolvimento.'],
+  ['Escritórios e operações administrativas', 'Organizar clientes, vendas e rotina financeira.', 'Controle & Gestão para acompanhar a operação. WideChat é uma possibilidade de evolução ainda em desenvolvimento.'],
   ['Empresas em expansão', 'Apresentar serviços e organizar oportunidades.', 'Site ou landing page para explicar a proposta; gestão para acompanhar o relacionamento comercial.'],
 ];
 

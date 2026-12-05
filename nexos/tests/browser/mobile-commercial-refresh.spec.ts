@@ -93,23 +93,23 @@ test('animated bridge titles fit in English and Spanish on mobile', async ({ pag
   }
 });
 
-test('reduced motion shows every EasyChat message without waiting', async ({ page }) => {
+test('reduced motion shows every WideChat message without waiting', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await openHome(page);
-  const easychat = page.locator('#easychat');
-  await easychat.scrollIntoViewIfNeeded();
-  await expect(easychat.getByText('Em desenvolvimento', { exact: true }).first()).toBeVisible();
-  await expect(easychat.locator('[data-message-visible="true"]')).toHaveCount(4);
+  const widechat = page.locator('#widechat');
+  await widechat.scrollIntoViewIfNeeded();
+  await expect(widechat.getByText('Em desenvolvimento', { exact: true }).first()).toBeVisible();
+  await expect(widechat.locator('[data-message-visible="true"]')).toHaveCount(4);
 });
 
-test('EasyChat screen stays unscaled and unfiltered during scroll', async ({ page }) => {
+test('WideChat screen stays unscaled and unfiltered during scroll', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openHome(page);
-  const screen = page.locator('#easychat [class*="phoneScreen"]');
+  const screen = page.locator('#widechat [class*="phoneScreen"]');
   await screen.scrollIntoViewIfNeeded();
-  const title = page.locator('#easychat-title');
-  const section = page.locator('#easychat');
+  const title = page.locator('#widechat-title');
+  const section = page.locator('#widechat');
   await page.evaluate(() => document.fonts.ready);
   await section.evaluate(element => window.scrollTo({ top: window.scrollY + element.getBoundingClientRect().top - innerHeight * .65, behavior: 'instant' }));
   await expect(title).toBeVisible();
@@ -125,7 +125,7 @@ test('EasyChat screen stays unscaled and unfiltered during scroll', async ({ pag
     await page.evaluate(delta => window.scrollBy(0, delta), offset);
     expect(await screen.evaluate(element => {
       const altered: string[] = [];
-      for (let node: Element | null = element; node && node.id !== 'easychat'; node = node.parentElement) {
+      for (let node: Element | null = element; node && node.id !== 'widechat'; node = node.parentElement) {
         const style = getComputedStyle(node);
         if (style.transform !== 'none' || style.filter !== 'none' || style.perspective !== 'none') altered.push(`${node.className}: ${style.transform} / ${style.filter} / ${style.perspective}`);
       }
@@ -134,10 +134,10 @@ test('EasyChat screen stays unscaled and unfiltered during scroll', async ({ pag
   }
 });
 
-test('EasyChat highlight follows both lines of the phrase', async ({ page }) => {
+test('WideChat highlight follows both lines of the phrase', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openHome(page);
-  const title = page.locator('#easychat-title');
+  const title = page.locator('#widechat-title');
   await title.scrollIntoViewIfNeeded();
   const highlight = title.locator('[data-highlight-ink]');
   await expect(highlight).toHaveText('Mais tempo para o negócio.');

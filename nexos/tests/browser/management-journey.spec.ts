@@ -27,7 +27,7 @@ for (const width of [360, 390, 768, 1024, 1440]) {
     await expect(page.locator('#ecossistema article')).toHaveCount(7);
     await expect(page.locator('#ecossistema [data-solution="gestao"]')).toHaveCount(0);
     await expect(page.locator('#ecossistema [data-solution="portfolio"] h3')).toHaveCSS('opacity', '1');
-    await expect(page.locator('[data-solution="easychat"]')).toContainText('Em desenvolvimento');
+    await expect(page.locator('[data-solution="widechat"]')).toContainText('Em desenvolvimento');
     await expect(page.locator('[data-solution="chatbot"]')).toHaveCount(0);
     await page.locator('#gestao').scrollIntoViewIfNeeded();
     await expect(page.locator('#management-title')).toHaveCSS('opacity', '1');

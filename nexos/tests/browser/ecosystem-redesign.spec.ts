@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 test.setTimeout(90000);
-const ids = ['site', 'menu', 'nfc', 'portfolio', 'landing', 'easychat', 'suporte'];
+const ids = ['site', 'menu', 'nfc', 'portfolio', 'landing', 'widechat', 'suporte'];
 
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
@@ -44,7 +44,7 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
         const visual = card.querySelector('[data-card-visual]')!.getBoundingClientRect();
         const heading = card.querySelector('h3')!.getBoundingClientRect();
         const titleWords = [...card.querySelectorAll('h3 > span')].map(word => word.getBoundingClientRect());
-        const criticalSelectors: Record<string, string> = { site: '[data-web-image] strong', easychat: '[data-preview="easychat"] strong', suporte: '[data-support-answer] p' };
+        const criticalSelectors: Record<string, string> = { site: '[data-web-image] strong', widechat: '[data-preview="widechat"] strong', suporte: '[data-support-answer] p' };
         const critical = criticalSelectors[(card as HTMLElement).dataset.solution!];
         const textFits = !critical || [...card.querySelectorAll(critical)].every(element => {
           const range = document.createRange(); range.selectNodeContents(element);
@@ -70,10 +70,10 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
       expect(layout.textFits, `${id}: actual text remains inside its clipping ancestor`).toBe(true);
       expect(layout.overflow, id).toBe(false);
       expect(layout.animations, id).toBe(0);
-      const colors: Record<string, string> = { site: 'rgb(255, 120, 187)', menu: 'rgb(185, 239, 117)', nfc: 'rgb(0, 0, 0)', portfolio: 'rgb(209, 197, 241)', landing: 'rgb(246, 232, 169)', easychat: 'rgb(185, 220, 243)', suporte: 'rgb(185, 239, 117)' };
+      const colors: Record<string, string> = { site: 'rgb(255, 120, 187)', menu: 'rgb(185, 239, 117)', nfc: 'rgb(0, 0, 0)', portfolio: 'rgb(209, 197, 241)', landing: 'rgb(246, 232, 169)', widechat: 'rgb(185, 220, 243)', suporte: 'rgb(185, 239, 117)' };
       expect(layout.color, id).toBe(colors[id]);
     }
-    await expect(page.locator('[data-solution="easychat"]')).toContainText('Em desenvolvimento');
+    await expect(page.locator('[data-solution="widechat"]')).toContainText('Em desenvolvimento');
     expect(errors).toEqual([]);
   });
 }

@@ -39,5 +39,5 @@ export function rateLimitResponse(retryAfter: number) {
 
 /** Daily cron cleanup; never touches Better Auth's own per-path counters. */
 export async function pruneRateLimits() {
-  await createPool().query('DELETE FROM public."rateLimit" WHERE key LIKE $1 AND "lastRequest" < $2', ['b2wide:%', Date.now() - 2 * 86400000]);
+  await createPool().query('DELETE FROM public."rateLimit" WHERE (key LIKE $1 OR key LIKE $3) AND "lastRequest" < $2', ['b2wide:%', Date.now() - 2 * 86400000, 'crazyflow:%']);
 }

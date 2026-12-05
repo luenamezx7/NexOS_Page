@@ -29,7 +29,7 @@ export function PhoneScrollHero({ titleComponent, children, className }: { title
       const context = gsap.context(() => {
         const integer = (value: string) => `${Math.round(parseFloat(value))}px`;
         gsap.timeline({ scrollTrigger: {
-          id: 'easychat-phone', trigger: section, start: 'top 90%', end: 'bottom 20%',
+          id: 'widechat-phone', trigger: section, start: 'top 90%', end: 'bottom 20%',
           scrub: .35, invalidateOnRefresh: true,
         } })
           .fromTo(title, { top: -12, opacity: .8 }, { top: 0, opacity: 1, ease: 'none', modifiers: { top: integer } }, 0)
@@ -40,7 +40,7 @@ export function PhoneScrollHero({ titleComponent, children, className }: { title
       void document.fonts.ready.then(() => { if (!disposed) scheduleScrollRefresh(ScrollTrigger); });
     }).catch(error => {
       cleanup();
-      recordMotion('easychatPhone', 'initialization-error', motionError(error));
+      recordMotion('widechatPhone', 'initialization-error', motionError(error));
     });
     return () => { disposed = true; cleanup(); };
   }, [presenting, reduce]);
