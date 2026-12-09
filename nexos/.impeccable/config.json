@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-05T21:08:07.421Z",
         "reason": "Intentional: fallback fill of the hero 'Presença' shader word, which the user asked to keep"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/components/sections/WideChat.module.css"
+        ],
+        "createdAt": "2026-12-09T03:27:16.802Z",
+        "reason": "user confirmed: asked for a lime-green gradient on 'Chat' in the WideChat name"
       }
     ]
   }
