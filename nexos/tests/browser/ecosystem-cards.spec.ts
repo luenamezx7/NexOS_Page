@@ -39,7 +39,7 @@ test('glass cards stack while the stage is pinned, then normal scrolling resumes
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test('keyboard reveals cards and native motion preferences switch between the stack and readable flow', async ({ page }) => {
+test('keyboard reveals cards and an OS reduced motion request keeps the stack', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 15000 });
@@ -56,11 +56,8 @@ test('keyboard reveals cards and native motion preferences switch between the st
   await expect(page.locator('#ecossistema [data-solution="nfc"]')).toBeFocused();
   await expect(page.locator('#ecossistema details, #ecossistema summary')).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(stage).not.toHaveAttribute('data-scroll-cards');
-  await expect(page.locator('[data-ecosystem-viewport]')).toHaveAttribute('data-stack-reduced', 'true');
-  expect(await stage.evaluate(el => !!el.closest('.pin-spacer'))).toBe(false);
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(stage).toHaveAttribute('data-scroll-cards', 'true');
+  await expect(page.locator('[data-ecosystem-viewport]')).toHaveAttribute('data-stack-reduced', 'false');
   await expect(page.locator('.pin-spacer:has(> [data-ecosystem-stage])')).toHaveCount(1);
   await expect(page.locator('.pin-spacer:has(> [data-management-stage])')).toHaveCount(0);
 });

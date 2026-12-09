@@ -1,5 +1,6 @@
 'use client';
 
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Bell, CalendarDays, CircleUserRound, LayoutList, Search, Wallet } from 'lucide-react';
 import { useLocale } from '@/lib/locale';
@@ -88,7 +89,7 @@ export function ManagementPreview() {
 
   // A light "live" feel: cycle a notification while the dashboard is on screen.
   useEffect(() => {
-    if (!visible || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!visible || motionMedia('(prefers-reduced-motion: reduce)').matches) return;
     const id = setInterval(() => setToast(n => (n + 1) % toasts.length), 3800);
     return () => clearInterval(id);
   }, [visible]);

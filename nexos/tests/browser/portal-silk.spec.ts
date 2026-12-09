@@ -11,7 +11,7 @@ for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/portal/acesso');
     const canvas = page.locator('[data-silk-background]');
-    await expect(canvas).toHaveAttribute('data-silk-state', 'static');
+    await expect(canvas).toHaveAttribute('data-silk-state', 'running');
     await expect(canvas).toHaveCount(1);
     await expect(page.locator('[data-client-portal]')).toHaveAttribute('data-portal-theme', 'dark');
     await expect(page.locator('main')).toHaveCSS('color-scheme', 'dark');
@@ -74,10 +74,9 @@ test('WebGL1 uses the supplied preset and pauses rendering while hidden', async 
   await page.evaluate(() => { (window as unknown as { silkTest: { hidden: boolean } }).silkTest.hidden = false; document.dispatchEvent(new Event('visibilitychange')); });
   await expect.poll(count).toBeGreaterThan(paused);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(canvas).toHaveAttribute('data-silk-state', 'static');
-  const frozen = await count();
-  await page.waitForTimeout(150);
-  expect(await count()).toBe(frozen);
+  await expect(canvas).toHaveAttribute('data-silk-state', 'running');
+  const before = await count();
+  await expect.poll(count).toBeGreaterThan(before);
 });
 
 test('context loss recovers and the canvas resizes without replacing the input', async ({ page }) => {
@@ -139,7 +138,7 @@ test('high-DPR and enlarged layout keep the canvas sharp and the panel centered'
     const page = await context.newPage();
     await page.goto(`${baseURL}/portal/acesso`);
     const canvas = page.locator('[data-silk-background]');
-    await expect(canvas).toHaveAttribute('data-silk-state', 'static');
+    await expect(canvas).toHaveAttribute('data-silk-state', 'running');
     const pixels = await canvas.evaluate(element => ({ width: (element as HTMLCanvasElement).width, css: element.getBoundingClientRect().width }));
     expect(Math.abs(pixels.width - pixels.css * 2)).toBeLessThan(2);
     await page.getByLabel('E-mail', { exact: true }).fill('zoom@example.test');

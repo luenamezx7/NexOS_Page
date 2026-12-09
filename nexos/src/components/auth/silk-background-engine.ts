@@ -1,3 +1,4 @@
+import { motionMedia } from '@/lib/motion-policy';
 import { silkFragmentShader } from './silk-shader';
 
 const vertexSource = 'attribute vec2 a_position; void main() { gl_Position = vec4(a_position, 0.0, 1.0); }';
@@ -11,7 +12,7 @@ const colorCount = 5;
 
 /** Shared by the parser-time opening and the login React wrapper. */
 export function createSilkBackground(canvas: HTMLCanvasElement) {
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionMedia('(prefers-reduced-motion: reduce)');
     const contrast = matchMedia('(forced-colors: active)');
     let gl: WebGLRenderingContext | null = null;
     let program: WebGLProgram | null = null;

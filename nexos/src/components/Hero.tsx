@@ -1,5 +1,6 @@
 'use client';
 
+import { motionMedia } from '@/lib/motion-policy';
 import { forwardRef, useEffect, useImperativeHandle, useRef, useSyncExternalStore } from 'react';
 import ButtonWithIcon from './ui/button-witn-icon';
 import { HeroBackground } from './HeroBackground';
@@ -19,11 +20,11 @@ import { ShaderBackground } from './ui/simplex-noise-bubblegum';
 
 const subscribeHydration = () => () => {};
 const subscribeReducedMotion = (onChange: () => void) => {
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const media = motionMedia('(prefers-reduced-motion: reduce)');
   media.addEventListener('change', onChange);
   return () => media.removeEventListener('change', onChange);
 };
-const getReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getReducedMotion = () => motionMedia('(prefers-reduced-motion: reduce)').matches;
 const avatarWord = { pt: ['Presença', 'Digital'], en: ['Digital', 'Presence'], es: ['Presencia', 'Digital'] } as const;
 // Wide value range inside the brand pink (deep magenta → hot pink → blush)
 // so the moving spots read clearly inside the letters.

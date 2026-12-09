@@ -14,7 +14,7 @@ for (const width of [320, 390, 932, 1440]) {
     await page.goto('/portal/redefinir?token=layout-fixture');
     await expect(page.getByRole('heading', { name: 'Defina nova senha' })).toBeVisible();
     const checkLayout = async () => {
-      await expect(page.locator('[data-silk-background]')).toHaveAttribute('data-silk-state', 'static');
+      await expect(page.locator('[data-silk-background]')).toHaveAttribute('data-silk-state', 'running');
       await expect(page.getByRole('banner')).toHaveCount(0);
       await expect(page.getByRole('contentinfo')).toHaveCount(0);
       await expect(page.locator('main aside')).toHaveCount(0);

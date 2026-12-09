@@ -69,7 +69,7 @@ export default function MotionDiagnostics() {
     <details>
       <summary>Diagnóstico de movimento</summary>
       <p>Role a página e copie o relatório. Os dados ficam neste navegador. A apresentação precisa terminar antes de usar este painel.</p>
-      <p>Movimento adaptado à preferência informada pelo navegador: {report.includes('"reducedMotion": true') ? 'reduzir movimento' : 'movimento normal'}.</p>
+      <p>Preferência informada pelo navegador: {report.includes('"reducedMotion": true') ? 'reduzir movimento' : 'movimento normal'}. O site usa o movimento completo.</p>
       <textarea ref={textRef} aria-label="Relatório de movimento" value={report} readOnly spellCheck={false}
         onFocus={() => { selecting.current = true; }} onBlur={() => { selecting.current = false; }} />
       <button type="button" onClick={async () => {

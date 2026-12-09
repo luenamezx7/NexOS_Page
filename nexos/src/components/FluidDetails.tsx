@@ -1,5 +1,6 @@
 'use client';
 
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect } from 'react';
 
 /**
@@ -29,7 +30,7 @@ export function FluidDetails() {
     function onClick(event: MouseEvent) {
       const summary = (event.target as Element).closest?.('summary');
       const details = summary?.parentElement;
-      if (!(details instanceof HTMLDetailsElement) || event.defaultPrevented || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!(details instanceof HTMLDetailsElement) || event.defaultPrevented || motionMedia('(prefers-reduced-motion: reduce)').matches) return;
       event.preventDefault();
       const open = !(running.get(details)?.opening ?? details.open);
       // An exclusive `name` group would snap siblings shut, so take it over.

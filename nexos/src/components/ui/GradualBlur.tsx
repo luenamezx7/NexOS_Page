@@ -1,5 +1,6 @@
 'use client';
 
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useLayoutEffect, useMemo, useRef, type CSSProperties, type RefObject } from 'react';
 import { springValue } from 'motion';
 import { edgeSpringPhysics } from '@/lib/edge-spring';
@@ -108,7 +109,7 @@ export default function GradualBlur({
   useEffect(() => {
     const root = rootRef.current;
     if (!root || !scrollSpring || target !== 'page' || !vertical) return;
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const preference = motionMedia('(prefers-reduced-motion: reduce)');
     // Each mounted edge owns its position and velocity; scrolling never renders React.
     const depth = springValue<number>(0, edgeSpringPhysics);
     const unsubscribe = depth.on('change', value => {

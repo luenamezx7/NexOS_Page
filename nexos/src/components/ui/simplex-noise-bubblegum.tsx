@@ -2,6 +2,7 @@
 
 // 21st.dev Shader Builder / Paper Shaders Simplex Noise, Apache-2.0.
 // Adaptation: checked compilation, text alpha mask, context recovery and paused rendering.
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useRef, useState } from 'react';
 import { FRAG, UNIFORMS as U, VERT } from './simplex-noise-bubblegum-shader';
 
@@ -85,7 +86,7 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
 
     const mask = document.createElement('canvas');
     const ctx = mask.getContext('2d')!;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionMedia('(prefers-reduced-motion: reduce)');
     const forcedColors = window.matchMedia('(forced-colors: active)');
     let inView = false, disposed = false, lost = false, raf = 0;
     let dirty = true, lastFrame = 0, elapsed = 0, frames = 0;

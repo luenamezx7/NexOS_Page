@@ -8,7 +8,7 @@ import { motionError, recordMotion } from '@/lib/motion-diagnostics';
 import { useScrollContext } from '../SmoothScrollProvider';
 import styles from './glass-cards.module.css';
 import { createStableViewport } from '@/lib/scroll-profile';
-import { useNativeReducedMotion } from '@/lib/use-native-reduced-motion';
+import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { createCardStory } from '../sections/ecosystem-card-motion';
 
 export interface GlassCardData {
@@ -27,7 +27,7 @@ export interface GlassCardData {
 export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stageRef: RefObject<HTMLDivElement | null> }) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const presenting = usePresentationGate();
-  const reduced = useNativeReducedMotion();
+  const reduced = usePrefersReducedMotion();
   const { lenis } = useScrollContext();
   const contentKey = items.map(item => `${item.id}:${item.title}:${item.description}`).join('|');
   useEffect(() => {

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, type ReactNode } from 'react';
-import { AnimatePresence, animate as animateValue, motion, useAnimate, useReducedMotion } from 'motion/react';
+import { AnimatePresence, animate as animateValue, motion, useAnimate } from 'motion/react';
+import { usePrefersReducedMotion as useReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import styles from './AuthTransition.module.css';
 
 export type AuthPhase = 'idle' | 'loading' | 'success' | 'error';

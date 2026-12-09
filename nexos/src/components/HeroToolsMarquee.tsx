@@ -1,5 +1,6 @@
 "use client";
 
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
@@ -25,7 +26,7 @@ const MarqueePlayer = dynamic(() => import('./ui/perspective-marquee-player'), {
 });
 
 const subscribeReduced = (callback: () => void) => {
-  const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const media = motionMedia('(prefers-reduced-motion: reduce)');
   media.addEventListener('change', callback);
   return () => media.removeEventListener('change', callback);
 };
@@ -33,7 +34,7 @@ const subscribeVisibility = (callback: () => void) => {
   document.addEventListener('visibilitychange', callback);
   return () => document.removeEventListener('visibilitychange', callback);
 };
-const getReduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const getReduced = () => motionMedia('(prefers-reduced-motion: reduce)').matches;
 const getVisible = () => !document.hidden;
 
 export function HeroToolsMarquee() {

@@ -94,14 +94,14 @@ test('first factor requests MFA without showing confirmation; only verified MFA 
   await expect(page).toHaveURL(/\/conta\?section=security$/);
 });
 
-test('reduced motion keeps the real confirmation without spin, blur or scale',async({page})=>{
+test('an OS reduced motion request keeps the full confirmation animation',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   let release!:()=>void; const pending=new Promise<void>(resolve=>{release=resolve;});
   await page.route('**/api/auth/sign-in/email',async route=>{await pending;await route.fulfill({json:successResponse});});
   await credentials(page); await page.getByRole('button',{name:'Entrar',exact:true}).click();
-  await expect(page.locator('[data-auth-content]')).toHaveCSS('filter','blur(0px)');
+  await expect(page.locator('[data-auth-content]')).toHaveCSS('filter','blur(4px)');
   const spinning=await page.locator('[data-auth-rotor]').evaluate(el=>el.getAnimations().filter(a=>a.playState==='running').length);
-  expect(spinning).toBe(0); release();
+  expect(spinning).toBeGreaterThan(0); release();
   await expect(page.locator('[data-auth-confirmation]')).toHaveAttribute('data-auth-confirmation','success');
   await expect(page.locator('[data-auth-check]')).toHaveCSS('filter','none');
   await expect(page).toHaveURL(/\/conta\?section=security$/);

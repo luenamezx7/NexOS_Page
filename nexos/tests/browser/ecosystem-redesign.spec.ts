@@ -124,17 +124,13 @@ test('menu categories work by pointer and keyboard without resizing the scene', 
   expect(await card.evaluate(el => el.getBoundingClientRect().height)).toBe(before);
 });
 
-test('native reduced motion removes the pin and restores it once when re-enabled', async ({ page }) => {
+test('an OS reduced motion request keeps the pinned card stack, installed once', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/#ecossistema');
-  const viewport = page.locator('[data-ecosystem-viewport]');
-  await expect(viewport).toHaveAttribute('data-stack-reduced', 'true');
+  await expect(page.locator('[data-ecosystem-viewport]')).toHaveAttribute('data-stack-reduced', 'false');
   await expect(page.locator('[data-glass-card]')).toHaveCount(7);
-  await expect(page.locator('.pin-spacer:has(> [data-ecosystem-stage])')).toHaveCount(0);
-  await expect(page.locator('[data-glass-card]').first()).toHaveCSS('transform', 'none');
   await expect(page.locator('[data-glass-card] [data-preview]')).toHaveCount(7);
   await expect(page.locator('dialog[data-presentation]')).toHaveCount(0, { timeout: 20000 });
-  await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect(page.locator('[data-ecosystem-stage]')).toHaveAttribute('data-scroll-cards', 'true', { timeout: 20000 });
   await expect(page.locator('.pin-spacer:has(> [data-ecosystem-stage])')).toHaveCount(1);
 });

@@ -1,5 +1,6 @@
 'use client';
 
+import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import landscape from '../../images/vv2tech.jpg';
@@ -13,7 +14,7 @@ export function HeroBackground() {
   useEffect(() => {
     const background = ref.current;
     if (!background) return;
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = motionMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let onScreen = true;
     const apply = () => {

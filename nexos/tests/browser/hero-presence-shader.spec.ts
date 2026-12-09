@@ -54,14 +54,13 @@ for (const width of [390, 1440]) {
   });
 }
 
-test('reduced motion holds a static shader and lost WebGL contexts recover', async ({ page }) => {
+test('the shader keeps playing under OS reduced motion and lost WebGL contexts recover', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const shader = await openWord(page);
   await expect(shader).toHaveAttribute('data-shader-state', 'ready');
-  await expect(shader).toHaveAttribute('data-shader-playing', 'false');
+  await expect(shader).toHaveAttribute('data-shader-playing', 'true');
   const frame = await shader.getAttribute('data-shader-frame');
-  await page.waitForTimeout(200);
-  expect(await shader.getAttribute('data-shader-frame')).toBe(frame);
+  await expect.poll(() => shader.getAttribute('data-shader-frame')).not.toBe(frame);
   await shader.evaluate(canvas => {
     const element = canvas as HTMLCanvasElement & { restoreShaderContext: () => void };
     const extension = element.getContext('webgl')!.getExtension('WEBGL_lose_context')!;
