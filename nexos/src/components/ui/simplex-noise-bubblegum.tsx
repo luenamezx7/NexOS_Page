@@ -23,7 +23,7 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
     const release = pendingContextReleases.get(canvas);
     if (release !== undefined) window.clearTimeout(release);
     pendingContextReleases.delete(canvas);
-    const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: false });
+    const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true });
     if (!gl) { canvas.dataset.shaderState = 'fallback'; return; }
     const compile = (type: number, source: string) => {
       const shader = gl.createShader(type);
@@ -95,8 +95,9 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
       // Layout boxes, not getBoundingClientRect: the mask shares the lettering's
       // untransformed coordinates and the parent's rotation applies to both.
       bounds = new DOMRect(canvas.offsetLeft, canvas.offsetTop, canvas.offsetWidth, canvas.offsetHeight);
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const pixelScale = Math.min(1, Math.sqrt(2_000_000 / Math.max(1, bounds.width * bounds.height * dpr * dpr)));
+      // Full device resolution: an upscaled mask is what frays the lettering.
+      const dpr = Math.min(window.devicePixelRatio || 1, 3);
+      const pixelScale = Math.min(1, Math.sqrt(2_500_000 / Math.max(1, bounds.width * bounds.height * dpr * dpr)));
       const ratio = dpr * pixelScale;
       canvas.width = Math.max(1, Math.round(bounds.width * ratio));
       canvas.height = Math.max(1, Math.round(bounds.height * ratio));
@@ -105,6 +106,14 @@ export function ShaderBackground({ className, colors, textMask = false, paused =
       ctx.setTransform(canvas.width / Math.max(1, bounds.width), 0, 0, canvas.height / Math.max(1, bounds.height), 0, 0);
       ctx.fillStyle = '#fff';
       if (textMask) {
+        // A bitmap rotated by CSS gets jagged edges. Tilt the glyphs while they are
+        // still vectors, and undo the parent's rotation on the canvas itself.
+        const parentTransform = canvas.parentElement ? getComputedStyle(canvas.parentElement).transform : 'none';
+        const tilt = new DOMMatrix(parentTransform === 'none' ? undefined : parentTransform);
+        canvas.style.transform = tilt.isIdentity ? '' : tilt.inverse().toString();
+        ctx.translate(bounds.width / 2, bounds.height / 2);
+        ctx.transform(tilt.a, tilt.b, tilt.c, tilt.d, 0, 0);
+        ctx.translate(-bounds.width / 2, -bounds.height / 2);
         canvas.parentElement?.querySelectorAll<HTMLElement>('[data-shader-text]').forEach(element => {
           const style = getComputedStyle(element);
           ctx.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;

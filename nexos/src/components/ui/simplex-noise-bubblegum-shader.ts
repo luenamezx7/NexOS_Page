@@ -179,15 +179,15 @@ void main() {
   if (u_vignette>0.0001) col*=1.0-u_vignette*smoothstep(0.35,1.0,length(screenUv-0.5)*1.41421356);
   if (u_cursorPresence>0.001 && u_cursorEffect>3.5) col+=(vec3(0.18)+col*0.12)*cursorMask*u_cursorStrength;
   if (u_grain>0.0001) col+=(grainHash(gl_FragCoord.xy+vec2(u_seed*17.0,u_seed*31.0))-0.5)*u_grain;
-  gl_FragColor=vec4(clamp(col,0.0,1.0),alpha);
+  gl_FragColor=vec4(clamp(col,0.0,1.0)*alpha,alpha);
 }`;
 
 export const UNIFORMS = {
   colors: [[.9764705882,.2666666667,.2745098039],[1,.8196078431,.8784313725],[.2666666667,.2862745098,.8117647059],[1,1,1],
     [1,.8274509804,.4196078431],[1,.8274509804,.4196078431],[1,.8274509804,.4196078431],[1,.8274509804,.4196078431]],
-  colorCount: 5, scale: 1.920, intensity: .860, paramA: .320, warp: .084,
+  colorCount: 5, scale: 1.920, intensity: .860, paramA: 1, warp: .084,
   detail: 2.624, contrast: 1.005, brightness: 0, saturation: 1, hue: 0,
-  vignette: 0, blur: 0, grain: .095, seed: 1, rotate: 1.9373,
+  vignette: 0, blur: 0, grain: .025, seed: 1, rotate: 1.9373,
   offsetX: 0, offsetY: 0, drift: 0, cursorEffect: 2, cursorStrength: .650,
   cursorRadius: .460, oklab: 0, timeScale: 1.316,
 };
