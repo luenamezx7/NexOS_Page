@@ -4,6 +4,7 @@
 }
 
 .titleAccent {
+  font-style: italic;
   color: #ff67b4;
   -webkit-text-fill-color: #ff67b4;
 }
