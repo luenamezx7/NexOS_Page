@@ -12,7 +12,6 @@
 .card h3 { font-family: var(--font-display); font-size: 22px; line-height: 1.2; letter-spacing: -.035em; }
 .cardHead { flex-direction: row; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .cardHead button { flex-shrink: 0; }
-.eyebrow { margin-bottom: 12px; color: var(--text-tertiary); font: 11px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
 .details { display: grid; gap: 0; }
 .details > div { padding: 19px 0; border-top: 1px solid var(--surface-line); }
 .details dt { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; font-size: 12px; color: var(--text-tertiary); }

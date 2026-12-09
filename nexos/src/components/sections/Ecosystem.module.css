@@ -2,7 +2,6 @@
 .container { max-width: 1180px; margin: auto; }
 .stage > h2 { max-width: 19ch; margin: 20px auto 0; font: 650 clamp(32px, 4.5vw, 60px)/1.08 var(--font-display); letter-spacing: -.04em; text-align: center; }
 .lead { max-width: 60ch; margin: 24px auto 0; color: #59525d; font-size: 18px; line-height: 1.65; text-align: center; }
-.detail { display: grid; gap: 12px; padding: 12px 0; }
 .note { max-width: 72ch; margin: 32px auto 24px; text-align: center; font-size: 15px; line-height: 1.65; color: #59525d; }
 .stage { --solution-card-width: 960px; --chapter-height: calc(100svh - 320px); }
 .stage[data-scroll-cards='true'] { padding-block: 8px 16px; }

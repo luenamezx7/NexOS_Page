@@ -1,10 +1,8 @@
 .section { scroll-margin-top: 100px; background: var(--palette-bg); color: var(--palette-ink); }
 .container { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(36px, 6vw, 90px); width: min(100%, 1280px); margin: auto; padding: clamp(72px, 9vw, 120px) 40px; }
 .copy { display: grid; justify-items: start; gap: 23px; }
-.eyebrow { color: var(--palette-highlight); font: 650 11px/1.5 var(--font-mono); letter-spacing: .06em; }
 .copy h2 { font: 730 clamp(34px, 4.2vw, 58px)/1.1 var(--font-display); letter-spacing: -.04em; text-wrap: balance; }
 .copy p { max-width: 55ch; color: var(--palette-muted); line-height: 1.7; }
-.copy .explainer { padding-left: 16px; border-left: 2px solid var(--palette-highlight); font-size: 14px; }
 .copy :global(.btn-primary-nex) { display: inline-flex; align-items: center; gap: 12px; min-height: 48px; padding: 11px 18px; border-radius: 12px; }
 .preview { overflow: hidden; border: 1px solid var(--glass-line); border-radius: 24px; background: #000000; color: #e9edef; box-shadow: var(--glass-shadow); }
 .previewHead { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 12px 20px; background: #202c33; }

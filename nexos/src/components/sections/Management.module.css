@@ -8,7 +8,6 @@
 }
 .container { max-width: 1120px; margin: auto; }
 .header { max-width: 760px; margin: auto; text-align: center; }
-.eyebrow { color: #fff; font-size: 12px; font-weight: 650; letter-spacing: .06em; }
 .header h2 {
   margin: 20px auto;
   max-width: 20ch;
@@ -17,18 +16,7 @@
 }
 .header > p:last-child { font-size: 17px; color: #d9d8dc; line-height: 1.65; }
 .demo { width: min(100%, 960px); margin: clamp(40px, 5vw, 72px) auto 0; }
-.screen {
-  display: block;
-  overflow: hidden;
-  border: 1px solid rgb(255 255 255 / 18%);
-  border-radius: 20px;
-  background: #000;
-  box-shadow: 0 14px 60px -18px rgb(255 63 159 / 23%), 0 4px 28px -12px rgb(255 255 255 / 14%);
-}
-.screen:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-.screenshot { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; }
 .action { display: flex; justify-content: center; margin-top: 32px; }
 @media (max-width: 767px) {
-  .screen { border-radius: 16px; }
   .header > p:last-child { font-size: 16px; }
 }

@@ -53,41 +53,6 @@
   --page-fade-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.t-page-slide {
-  position: relative;
-}
-.t-page-slide .t-page[data-page-id="1"] {
-  --t-page-from-x: calc(var(--page-slide-distance) * -1);
-}
-.t-page-slide .t-page[data-page-id="2"] {
-  --t-page-from-x: var(--page-slide-distance);
-}
-.t-page-slide .t-page {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  pointer-events: none;
-  transform: translateX(calc(var(--t-page-from-x, 0px) * var(--page-exit-enabled)));
-  filter: blur(calc(var(--page-blur) * var(--page-exit-enabled)));
-  transition:
-    opacity   var(--page-fade-dur)  var(--page-fade-ease),
-    transform var(--page-slide-dur) var(--page-slide-ease),
-    filter    var(--page-slide-dur) var(--page-slide-ease);
-  will-change: opacity, transform, filter;
-}
-.t-page-slide[data-page="1"] .t-page[data-page-id="1"],
-.t-page-slide[data-page="2"] .t-page[data-page-id="2"] {
-  opacity: 1;
-  pointer-events: auto;
-  transform: translateX(0);
-  filter: blur(0);
-  transition-delay: var(--page-stagger);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .t-page-slide .t-page { transition: none !important; }
-}
-
 :root {
   --shake-distance: 6px;
   --shake-overshoot: 4px;
@@ -117,20 +82,6 @@
    on hide so the message stays painted for the full opacity
    fade-out. Entering .is-error drops the delay to 0 so the
    message becomes visible immediately. */
-.t-error-msg {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity    var(--revert-dur, 280ms) ease-out,
-    visibility 0s linear var(--revert-dur, 280ms);
-}
-.t-input-wrap.is-error .t-error-msg {
-  opacity: 1;
-  visibility: visible;
-  transition:
-    opacity    var(--revert-dur, 280ms) ease-out,
-    visibility 0s linear 0s;
-}
 
 /* Multi-segment keyframe with per-stop easing so each leg
    of the shake follows its own cubic-bezier independently.
@@ -201,17 +152,10 @@
 /* Snap-back when replaying: kill transitions so the reverse
    (revealed → skeleton) is instant. Drop `.is-resetting`
    after a forced reflow and the next reveal animates again. */
-.t-skel.is-resetting .t-skel-skeleton,
-.t-skel.is-resetting .t-skel-content {
-  transition: none !important;
-}
 
 /* Pulse: place the animation on the bar/avatar children, not
    on the skeleton itself, so the skeleton's opacity / filter
    stay free for the cross-fade transition above. */
-.t-skel-skeleton.is-pulsing > * {
-  animation: t-skel-pulse var(--pulse-dur) ease-in-out var(--pulse-count);
-}
 @keyframes t-skel-pulse {
   0%, 100% { opacity: 1; }
   50%      { opacity: var(--pulse-min); }
@@ -221,7 +165,6 @@
   .t-skel-skeleton, .t-skel-content {
     transition: none !important;
   }
-  .t-skel-skeleton.is-pulsing > * { animation: none !important; }
 }
 
 /* Base UI owns mounting and focus. Its states replace the recipe's class toggles. */
@@ -260,17 +203,6 @@
 }
 
 /* GSAP samples the same page recipe against scroll distance in both directions. */
-.t-page-slide[data-scroll-driven] .t-page {
-  transition: none;
-  will-change: auto;
-}
-.t-page-slide[data-scroll-driven] .t-page[data-active='true'] { pointer-events: auto; }
-
-.t-page-slide[data-scroll-driven] .t-page[data-active='true'] {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
 
 /* Official transitions.dev recipe: card-resize (CLI 0.3.0). */
 :root {
@@ -299,34 +231,6 @@
   --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.t-modal {
-  transform-origin: center;
-  transform: scale(var(--modal-scale));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--modal-open-dur) var(--modal-ease),
-    opacity   var(--modal-open-dur) var(--modal-ease);
-  will-change: transform, opacity;
-}
-.t-modal.is-open {
-  transform: scale(1);
-  opacity: 1;
-  pointer-events: auto;
-}
-.t-modal.is-closing {
-  transform: scale(var(--modal-scale-close));
-  opacity: 0;
-  pointer-events: none;
-  transition:
-    transform var(--modal-close-dur) var(--modal-ease),
-    opacity   var(--modal-close-dur) var(--modal-ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .t-modal { transition: none !important; }
-}
-
 
 /* Official transitions.dev recipe: panel-reveal (CLI 0.3.0). */
 :root {
@@ -335,34 +239,6 @@
   --panel-translate-y: 100px;
   --panel-blur: 2px;
   --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.t-panel-slide {
-  transform: translateY(var(--panel-translate-y));
-  opacity: 0;
-  filter: blur(var(--panel-blur));
-  pointer-events: none;
-  transition:
-    transform var(--panel-close-dur) var(--panel-ease),
-    opacity   var(--panel-close-dur) var(--panel-ease),
-    filter    var(--panel-close-dur) var(--panel-ease);
-  /* A permanent filter/opacity hint would isolate the nested liquid-glass backdrop. */
-  will-change: transform;
-}
-.t-panel-slide[data-open="true"] {
-  transform: translateY(0);
-  opacity: 1;
-  /* `none` ends the cross-blur without creating a backdrop root that blocks glass. */
-  filter: none;
-  pointer-events: auto;
-  transition:
-    transform var(--panel-open-dur) var(--panel-ease),
-    opacity   var(--panel-open-dur) var(--panel-ease),
-    filter    var(--panel-open-dur) var(--panel-ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .t-panel-slide { transition: none !important; }
 }
 
 /* Header glass menus keep their surface mounted through the complete exit. */
