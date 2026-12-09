@@ -16,8 +16,8 @@
    ============================================================ */
 
 @theme {
-  --font-display: "Satoshi", var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-heavy: "Satoshi", var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heavy: var(--font-sora), var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-dirty: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-old-english: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-google-sans), ui-sans-serif, system-ui, sans-serif;
@@ -1786,7 +1786,7 @@ html.dark .site-shell :where(input, textarea, select) { color-scheme: only dark;
 html:has(.landing-page), html:has(.landing-page) body { overscroll-behavior-y: none; }
 
 /* Hero title: Satoshi, with each line darkening toward its end. */
-.landing-hero .hero-heading { font-family: "Satoshi", var(--font-display), sans-serif; font-weight: 700; }
+.landing-hero .hero-heading { font-family: var(--font-display), sans-serif; font-weight: 700; }
 .landing-hero .hero-heading .hero-title-line {
   width: fit-content;
   margin-inline: auto;
