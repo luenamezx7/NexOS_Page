@@ -27,7 +27,8 @@
 }
 /* Edge-to-edge state: a single hairline under the bar. */
 .surface::after { content: ''; position: absolute; inset: auto 0 var(--float-gap); height: 1px; background: rgb(206 216 240 / 12%); transition: opacity 200ms; }
-.header[data-scrolled='true'] { --glass-tint: rgb(8 10 18 / 38%); }
+/* Dense enough to keep the light labels readable over light sections. */
+.header[data-scrolled='true'] { --glass-tint: rgb(8 10 18 / 74%); }
 .header[data-scrolled='true'] .surface { clip-path: inset(calc(env(safe-area-inset-top) + var(--float-gap)) var(--gutter) 0 var(--gutter) round var(--capsule-radius)); }
 .header[data-scrolled='true'] .surface::after { opacity: 0; }
 /* Capsule rim and elevation: static geometry, fades in as the clip lands. */

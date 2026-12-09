@@ -41,9 +41,12 @@
 .badge { display: inline-flex; align-items: center; width: fit-content; padding: 5px 10px; margin-bottom: 16px; border: 1px solid color-mix(in srgb, var(--glass-accent) 55%, transparent); color: var(--glass-accent); border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 1.4; }
 .details { position: relative; min-width: 0; min-height: 0; height: 100%; max-height: 100%; }
 .card[data-solution='portfolio'] .content, .card[data-solution='suporte'] .content { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 32px; }
-.card[data-solution='portfolio'] .intro, .card[data-solution='suporte'] .intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 36px; }
-.card[data-solution='portfolio'] .intro > p, .card[data-solution='suporte'] .intro > p { margin: 0; justify-self: end; }
-.card[data-solution='portfolio'] .eyebrow, .card[data-solution='suporte'] .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+/* Two-column heading for the wide card only; phones stack like every other card. */
+@media (min-width: 768px) {
+  .card[data-solution='portfolio'] .intro, .card[data-solution='suporte'] .intro { display: grid; grid-template-columns: 1.1fr .9fr; align-items: end; gap: 36px; }
+  .card[data-solution='portfolio'] .intro > p, .card[data-solution='suporte'] .intro > p { margin: 0; justify-self: end; }
+  .card[data-solution='portfolio'] .eyebrow, .card[data-solution='suporte'] .eyebrow { grid-column: 1 / -1; margin-bottom: 0; }
+}
 .card[data-solution='menu'] .content { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
 .card[data-solution='landing'] .content { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
 .card[data-solution='landing'] .intro { grid-column: 2; grid-row: 1; }

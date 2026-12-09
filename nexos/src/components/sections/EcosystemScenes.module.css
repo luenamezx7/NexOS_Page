@@ -141,6 +141,15 @@
   .folioPill { font-size: 1.5cqi; padding: 1.3cqi 2.2cqi; }
 }
 
+/* Phone cards are tall: the folio fills the space with a 2×2 wall of work. */
+@media (max-width: 767px) {
+  .portfolio { align-items: stretch; }
+  .folio { display: flex; flex-direction: column; }
+  .folioGrid { flex: 1; min-height: 0; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .shot0 { grid-row: auto; }
+  .shot3 { display: block; }
+}
+
 /* ---------- Landing: Pulse Studio ---------- */
 .landing { display: flex; align-items: center; }
 .landing .browser { width: 100%; }
