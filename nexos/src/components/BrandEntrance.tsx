@@ -36,8 +36,11 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
-    // The intro plays once per browser session; the footer can replay it.
-    if (motionMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.introSeen) {
+    // The intro plays once per browser session; the footer can replay it. When the
+    // scripts arrive after the CSS cover already expired, the visitor is reading
+    // the page: never put the cover back over it.
+    if (motionMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.introSeen
+      || getComputedStyle(dialog).visibility === 'hidden') {
       dialog.dataset.dismissed = 'true';
       dialog.close();
       onComplete(true);
