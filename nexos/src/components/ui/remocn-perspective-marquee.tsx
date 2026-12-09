@@ -73,7 +73,9 @@ export function PerspectiveMarquee({
             return <span key={`${entry.name}-${i}`} style={{
               display: 'inline-flex', alignItems: 'center', flexShrink: 0, paddingRight: itemPadding,
               fontFamily: 'var(--font-display), sans-serif', fontSize, fontWeight, color,
-              letterSpacing: '-.03em', filter: `blur(${distance * 6}px)`, opacity: 1 - distance * .4,
+              letterSpacing: '-.03em', opacity: 1 - distance * .4,
+              // Half-pixel steps are indistinguishable and skip most re-blurs.
+              filter: `blur(${Math.round(distance * 12) / 2}px)`,
             }}>
               {useLogos
                 // Local SVGs retain their original aspect ratios inside equal optical boxes.

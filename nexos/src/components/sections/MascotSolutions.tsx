@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { ScrollFillText } from '../ui/scroll-fill-headline';
@@ -85,7 +85,14 @@ function drawSupportCard(card: (typeof SUPPORT_CARDS)[number], title: string, de
   y = Math.max(y - titleSize * 1.06 + bodySize * 2, 828 - padBottom - (bodyRows.length - 1) * bodySize * 1.34);
   bodyRows.forEach(row => { ctx.fillText(row, padX, y); y += bodySize * 1.34; });
   ctx.globalAlpha = 1;
-  return canvas.toDataURL('image/png');
+  // toBlob encodes off the main thread; a data URL keeps the page's img-src policy.
+  return new Promise<string | null>(resolve => canvas.toBlob(blob => {
+    if (!blob) return resolve(null);
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result as string);
+    reader.onerror = () => resolve(null);
+    reader.readAsDataURL(blob);
+  }, 'image/png'));
 }
 
 export function MascotSolutions() {
@@ -97,23 +104,39 @@ export function MascotSolutions() {
     return { id: card.id, title, description, src: drawn[`${card.id}:${title}`] ?? supportImage(card, title, description) };
   }), [t, drawn]);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  const [near, setNear] = useState(false);
+
   useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { setNear(true); observer.disconnect(); }
+    }, { rootMargin: '150% 0px' });
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!near) return;
     let cancelled = false;
     const family = getComputedStyle(document.body).getPropertyValue('--font-display').trim() || 'sans-serif';
     const fonts = document.fonts;
-    Promise.all([fonts.load(`700 100px ${family}`), fonts.load(`400 72px ${family}`)]).catch(() => undefined).then(() => {
-      if (cancelled) return;
+    Promise.all([fonts.load(`700 100px ${family}`), fonts.load(`400 72px ${family}`)]).catch(() => undefined).then(async () => {
       const next: Record<string, string> = {};
-      SUPPORT_CARDS.forEach(card => {
-        const title = t(card.title), src = drawSupportCard(card, title, t(card.description), family);
+      for (const card of SUPPORT_CARDS) {
+        // Yield between cards so scrolling keeps its frames.
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (cancelled) return;
+        const title = t(card.title), src = await drawSupportCard(card, title, t(card.description), family);
         if (src) next[`${card.id}:${title}`] = src;
-      });
-      setDrawn(next);
+      }
+      if (!cancelled) setDrawn(next);
     });
     return () => { cancelled = true; };
-  }, [t]);
+  }, [near, t]);
 
-  return <section id="mascot-solutions" aria-labelledby="mascot-solutions-title" className={styles.section}>
+  return <section ref={sectionRef} id="mascot-solutions" aria-labelledby="mascot-solutions-title" className={styles.section}>
     <div className={`${styles.container} ${styles.head}`}>
       <div className={styles.guide} aria-hidden="true"><Image src="/images/avatars/Avatar_making_inviting_gesture_ecaa89cd_2K.png" alt="" width={1084} height={1451} sizes="(max-width: 767px) 120px, 200px" className={styles.guideImage} /></div>
       <div className={styles.headCopy}>

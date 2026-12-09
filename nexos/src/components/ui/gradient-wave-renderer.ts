@@ -110,7 +110,7 @@ export class Gradient {
     this.width = w; this.height = h; this.pixelRatio = dpr;
     // Keep curved edges sharp on retina displays, with a bounded pixel budget.
     const maxSize = this.gl.getParameter(this.gl.MAX_RENDERBUFFER_SIZE) as number;
-    const scale = Math.min(dpr, Math.sqrt((this.lowPower ? 4000000 : 8000000) / (w * h)), maxSize / w, maxSize / h);
+    const scale = Math.min(dpr, Math.sqrt((this.lowPower ? 1200000 : 8000000) / (w * h)), maxSize / w, maxSize / h);
     this.canvas.width = Math.max(1, Math.round(w * scale));
     this.canvas.height = Math.max(1, Math.round(h * scale));
     const gl = this.gl;

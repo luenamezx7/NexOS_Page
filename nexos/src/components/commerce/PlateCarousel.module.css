@@ -49,7 +49,7 @@
 /* The tilt gets its own lens so the focused plate reads as a solid object. */
 .slot { perspective: 900px; }
 .tilt {
-  --rx: 0deg; --ry: 0deg; --s: 1; --gx: 50%; --gy: 32%;
+  --rx: 0deg; --ry: 0deg; --s: 1;
   width: 100%; height: 100%;
   transform-style: preserve-3d;
   transform: none;
@@ -58,13 +58,16 @@
 .slot[data-focused] .tilt { transform: rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--s)); transition: none; }
 .slot[data-focused] .plate { box-shadow: 0 0 0 1px rgb(255 255 255 / 14%), calc(var(--ry) * -1.4) calc(30px + var(--rx) * 1.2) 70px -26px rgb(0 0 0 / 60%), 0 8px 18px -10px rgb(0 0 0 / 35%); }
 .glare {
-  position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: radial-gradient(circle at var(--gx) var(--gy), rgb(255 255 255 / 42%), rgb(255 255 255 / 0%) 46%);
+  /* Twice the plate, so the highlight can travel without showing an edge. */
+  position: absolute; inset: -50%; z-index: 2; pointer-events: none;
+  background: radial-gradient(circle closest-side, rgb(255 255 255 / 42%), rgb(255 255 255 / 0%) 38.8%);
+  /* Resting point (50%, 32% of the plate); the motion engine moves it. */
+  translate: 0 -9%;
   mix-blend-mode: soft-light;
   opacity: 0;
   transition: opacity 400ms;
 }
-.slot[data-focused] .glare { opacity: .8; }
+.slot[data-focused] .glare { opacity: .8; will-change: translate; }
 
 /* ---- Controls ---- */
 .footer { display: flex; align-items: center; justify-content: center; gap: 20px; margin-top: 12px; }

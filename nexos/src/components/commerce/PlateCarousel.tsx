@@ -106,8 +106,9 @@ export function PlateCarousel({ onChange }: { onChange?: (use: string) => void }
         el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
         el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
         el.style.setProperty('--s', scale.toFixed(4));
-        el.style.setProperty('--gx', `${(50 + ry * 3).toFixed(1)}%`);
-        el.style.setProperty('--gy', `${(32 - rx * 3).toFixed(1)}%`);
+        // Percentages of the glare box, which is twice the plate.
+        const glare = el.querySelector<HTMLElement>(`.${styles.glare}`);
+        if (glare) glare.style.translate = `${(ry * 1.5).toFixed(2)}% ${(-9 - rx * 1.5).toFixed(2)}%`;
       }
       raf = requestAnimationFrame(tick);
     };
