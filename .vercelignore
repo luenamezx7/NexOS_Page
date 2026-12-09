@@ -1,0 +1,59 @@
+.cursor/
+.env*
+.vercel/
+.specify/
+main
+nexos/.env*
+nexos/.vercel/
+nexos/.next/
+nexos/node_modules/
+nexos/.agents/
+nexos/.autohand/
+nexos/agent-skills/
+nexos/skills-lock.json
+nexos/test-results/
+nexos/playwright-report/
+nexos/coverage/
+nexos/nul
+nexos/*.zip
+nexos/figma*.json
+nexos/OTIMIZAÇÃO/
+nexos/design-/*
+# Reopen each parent before filtering its children for build-time imports.
+!nexos/design-/FONTES
+nexos/design-/FONTES/*
+!nexos/design-/FONTES/raithon_realm
+nexos/design-/FONTES/raithon_realm/*
+!nexos/design-/FONTES/raithon_realm/Raithon Realm Trial.otf
+!nexos/design-/FONTES/unbounded
+nexos/design-/FONTES/unbounded/*
+!nexos/design-/FONTES/unbounded/Unbounded-VariableFont_wght.ttf
+!nexos/design-/rebrand-nexos
+nexos/design-/rebrand-nexos/*
+!nexos/design-/rebrand-nexos/nexbotlogo.animated.svg
+!nexos/design-/rebrand-nexos/nexbotlogostatic.svg
+!nexos/design-/rebrand-nexos/ezwayghostblack1animated.svg
+!nexos/design-/rebrand-nexos/nfcs
+nexos/design-/rebrand-nexos/nfcs/*
+!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS
+nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/*
+!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/imgg1.png
+!nexos/design-/rebrand-nexos/nfcs/CONTEXT-AI-VIDEOS/imgg2.png
+!nexos/design-/rebrand-nexos/Glossy Black Flame Mascot1.png
+!nexos/design-/rebrand-nexos/download (1).png
+!nexos/design-/rebrand-nexos/download (2).png
+!nexos/design-/rebrand-nexos/download (3).png
+!nexos/design-/rebrand-nexos/download (4).png
+!nexos/design-/rebrand-nexos/Create_an_animated_3D_brand_f300f145_2K.jpg
+!nexos/design-/img-ref
+nexos/design-/img-ref/*
+!nexos/design-/img-ref/tigre_albino_capuz_fino.svg
+!nexos/design-/VIDEOS-IA
+nexos/design-/VIDEOS-IA/*
+!nexos/design-/VIDEOS-IA/tiger-pic-2k-purp.jpg
+nexos/PRINTS-IA/
+nexos/-/
+
+nexos/MODELO-WHITE/
+
+nexos/docs/
