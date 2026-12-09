@@ -75,15 +75,19 @@ function useScrollFill(ref: React.RefObject<HTMLElement | null>, enabled: boolea
   }, [ref, enabled]);
 }
 
-function FillWords({ lines, reduced }: { lines: readonly string[]; reduced: boolean }) {
+/** A trailing part of a word styled on its own, without splitting the word. */
+type Accent = { text: string; className: string };
+
+function FillWords({ lines, reduced, accent }: { lines: readonly string[]; reduced: boolean; accent?: Accent }) {
   const total = lines.reduce((count, line) => count + line.trim().split(/\s+/).length, 0);
   let index = 0;
   return <>{lines.map((line, lineIndex) => <span className={styles.line} key={lineIndex}>
     {line.trim().split(/\s+/).map((word, wordIndex) => {
       const current = index++;
+      const content = accent && word.endsWith(accent.text) ? <>{word.slice(0, -accent.text.length)}<span className={accent.className}>{accent.text}</span></> : word;
       const style = { '--fill-a': (current / total).toFixed(4), '--fill-b': Math.min(1, (current + 1.5) / total).toFixed(4) } as React.CSSProperties;
       return <React.Fragment key={wordIndex}>
-        {reduced ? <span>{word}</span> : <span className={styles.word} style={style} data-scroll-fill-word>{word}</span>}
+        {reduced ? <span>{content}</span> : <span className={styles.word} style={style} data-scroll-fill-word>{content}</span>}
         {' '}
       </React.Fragment>;
     })}
@@ -91,12 +95,12 @@ function FillWords({ lines, reduced }: { lines: readonly string[]; reduced: bool
 }
 
 /** The word-fill treatment for an existing heading, without nesting headings. */
-export function ScrollFillText({ lines, className }: { lines: readonly string[]; className?: string }) {
+export function ScrollFillText({ lines, className, accent }: { lines: readonly string[]; className?: string; accent?: Accent }) {
   const ref = React.useRef<HTMLSpanElement>(null);
   const reduced = usePrefersReducedMotion();
   useScrollFill(ref, !reduced);
   return <span ref={ref} className={cn(styles.text, styles.timeline, className)} data-scroll-fill>
-    <FillWords lines={lines} reduced={reduced} />
+    <FillWords lines={lines} reduced={reduced} accent={accent} />
   </span>;
 }
 

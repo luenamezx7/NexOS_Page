@@ -4,7 +4,10 @@
 .statusBadge { border: 1px solid var(--palette-highlight); background: var(--palette-bg); color: var(--palette-ink); font-size: 12px; line-height: 1.4; }
 .layout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 100px); align-items: center; }
 .copy { min-width: 0; }
-.name { font: 600 clamp(46px, 5.6vw, 80px)/1 var(--font-display); letter-spacing: -.055em; margin-bottom: 36px; }
+.name { font: italic 600 clamp(46px, 5.6vw, 80px)/1 var(--font-display); letter-spacing: -.055em; margin-bottom: 36px; }
+/* The padding keeps the slanted last letter inside the clipped gradient box. */
+.name .nameAccent { padding: 0 .1em .08em 0; margin-right: -.1em; background: linear-gradient(100deg, #8ccf12, #63b514 45%, #1f9648); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
+@media (forced-colors: active) { .name .nameAccent { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; } }
 .name > span:not([data-scroll-fill]) { display: block; margin: 14px 0 0 4px; font: 13px/1.5 var(--font-sans); letter-spacing: normal; color: var(--text-tertiary); }
 .heading { max-width: 18ch; font: 600 clamp(30px, 3.1vw, 44px)/1.14 var(--font-display); letter-spacing: -.035em; }
 .description { margin-top: 24px; max-width: 44ch; color: var(--text-secondary); line-height: 1.8; font-size: 16px; }
