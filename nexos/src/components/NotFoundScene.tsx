@@ -2,9 +2,8 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
-import { Mascot } from './Mascot';
 import { PageFooter, PageHeader } from './PageChrome';
 import { useLocale } from '@/lib/locale';
 import styles from './StatusScene.module.css';
@@ -19,7 +18,6 @@ const SHORTCUTS = [
 export function NotFoundScene() {
   const { t } = useLocale();
   const pathname = usePathname();
-  const [awake, setAwake] = useState(false);
   const attempted = pathname && pathname !== '/' ? pathname : null;
 
   return (
@@ -28,11 +26,7 @@ export function NotFoundScene() {
       <main className={`page-narrow ${styles.scene}`} id="main-content">
         <div className={styles.numbers} aria-hidden="true">
           <span className={styles.digit}>4</span>
-          <button type="button" className={styles.zero} tabIndex={-1}
-            onPointerEnter={() => setAwake(true)} onPointerLeave={() => setAwake(false)}
-            onPointerDown={() => setAwake(value => !value)}>
-            <Mascot state={awake ? 'feliz' : 'dormindo'} size={150} />
-          </button>
+          <span className={styles.digit}>0</span>
           <span className={styles.digit}>4</span>
         </div>
         <p className={styles.kicker}>B2WIDE / 404</p>

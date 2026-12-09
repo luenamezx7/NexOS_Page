@@ -1,9 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+
 import { ArrowUpRight, RotateCcw } from 'lucide-react';
-import { Mascot } from './Mascot';
 import { PageFooter, PageHeader } from './PageChrome';
 import { useLocale } from '@/lib/locale';
 import styles from './StatusScene.module.css';
@@ -11,7 +10,6 @@ import styles from './StatusScene.module.css';
 /** 500: the mascot glitches inside the zero; touch or hover calms it down. */
 export function ErrorScene({ digest, onRetry }: { digest?: string; onRetry: () => void }) {
   const { t } = useLocale();
-  const [calm, setCalm] = useState(false);
 
   return (
     <div className="interior-page">
@@ -19,11 +17,7 @@ export function ErrorScene({ digest, onRetry }: { digest?: string; onRetry: () =
       <main className={`page-narrow ${styles.scene}`} id="main-content">
         <div className={styles.numbers} aria-hidden="true">
           <span className={styles.digit}>5</span>
-          <button type="button" className={styles.zero} tabIndex={-1}
-            onPointerEnter={() => setCalm(true)} onPointerLeave={() => setCalm(false)}
-            onPointerDown={() => setCalm(value => !value)}>
-            <Mascot state={calm ? 'pensando' : 'crazy'} size={150} />
-          </button>
+          <span className={styles.digit}>0</span>
           <span className={styles.digit}>0</span>
         </div>
         <p className={styles.kicker}>B2WIDE / 500</p>

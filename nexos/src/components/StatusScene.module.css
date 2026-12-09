@@ -5,9 +5,6 @@
 /* The first 4 fades out and the last one fades in, so the pair reads as one drifting number. */
 .digit:first-child { -webkit-mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(90deg, #000 40%, rgba(0, 0, 0, .35)); }
 .digit:last-child { -webkit-mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); mask-image: linear-gradient(270deg, #000 40%, rgba(0, 0, 0, .35)); }
-.zero { display: grid; place-items: center; width: clamp(88px, 17vw, 190px); padding: 0; border: 0; background: none; cursor: pointer; transition: transform 260ms var(--ease-fluid, cubic-bezier(.22, 1, .36, 1)); }
-.zero > span { width: 100% !important; height: auto !important; aspect-ratio: 660 / 760; }
-.zero:hover { transform: translateY(-6px) rotate(-3deg); }
 
 .kicker { margin: 8px 0 0; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: #ff3f9f; }
 .title { margin: 14px 0 0; font: 900 clamp(30px, 5vw, 52px)/1.05 'Satoshi', var(--font-display), sans-serif; letter-spacing: -.035em; color: #f8f8fa; }
@@ -19,5 +16,5 @@
 .shortcuts a { color: #f4f3ee; text-underline-offset: 4px; }
 .shortcuts a:hover { text-decoration: underline; }
 
-@media (prefers-reduced-motion: reduce) { .zero { transition: none; } .zero:hover { transform: none; } }
+@media (prefers-reduced-motion: reduce) { }
 @media (max-width: 480px) { .scene { padding-block: 32px 48px; } }

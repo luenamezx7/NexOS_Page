@@ -1,5 +1,0 @@
-.mascot { position: relative; display: inline-block; flex-shrink: 0; line-height: 0; }
-.mascot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.onDark { display: none !important; }
-:global(.dark) .onLight { display: none !important; }
-:global(.dark) .onDark { display: block !important; }
