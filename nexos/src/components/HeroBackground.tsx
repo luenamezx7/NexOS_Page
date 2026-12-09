@@ -15,17 +15,25 @@ export function HeroBackground() {
     if (!background) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
+    let onScreen = true;
     const apply = () => {
       frame = 0;
       const scrolled = Math.min(Math.max(window.scrollY, 0), background.parentElement!.offsetHeight);
       background.style.setProperty('--hero-parallax', `${reduced.matches ? 0 : scrolled * LAG}px`);
     };
-    const schedule = () => { frame ||= requestAnimationFrame(apply); };
+    const schedule = () => { if (onScreen) frame ||= requestAnimationFrame(apply); };
+    const observer = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      // One last write on the way out leaves the landscape where a fast fling ended.
+      frame ||= requestAnimationFrame(apply);
+    });
+    observer.observe(background);
     apply();
     window.addEventListener('scroll', schedule, { passive: true });
     reduced.addEventListener('change', schedule);
     return () => {
       cancelAnimationFrame(frame);
+      observer.disconnect();
       window.removeEventListener('scroll', schedule);
       reduced.removeEventListener('change', schedule);
     };
