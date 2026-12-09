@@ -172,16 +172,25 @@ export default function GradualBlur({
       // Overlapping bands crossfade between radii, rather than leaving each
       // weaker layer active all the way to the edge. The last bands stay opaque
       // at the outer edge so sharp details cannot leak through the strongest blur.
-      const stops = [
-        `transparent ${((i / count) * 100).toFixed(2)}%`,
-        `#000 ${(((i + 1) / count) * 100).toFixed(2)}%`,
-      ];
-      if (i + 2 <= count) stops.push(`#000 ${(((i + 2) / count) * 100).toFixed(2)}%`);
-      if (i + 3 <= count) stops.push(`transparent ${(((i + 3) / count) * 100).toFixed(2)}%`);
+      // A backdrop filter costs as much as its box, so each layer covers only the
+      // band its mask reveals; stops are expressed relative to that band.
+      const from = i / count;
+      const size = Math.min((i + 3) / count, 1) - from;
+      const at = (k: number) => `${((((i + k) / count - from) / size) * 100).toFixed(2)}%`;
+      const stops = [`transparent ${at(0)}`, `#000 ${at(1)}`];
+      if (i + 2 <= count) stops.push(`#000 ${at(2)}`);
+      if (i + 3 <= count) stops.push(`transparent ${at(3)}`);
+      const start = `${(from * 100).toFixed(3)}%`;
+      const length = `${(size * 100).toFixed(3)}%`;
+      const band: CSSProperties =
+        edge === 'bottom' ? { left: 0, right: 0, top: start, height: length }
+        : edge === 'top' ? { left: 0, right: 0, bottom: start, height: length }
+        : edge === 'right' ? { top: 0, bottom: 0, left: start, width: length }
+        : { top: 0, bottom: 0, right: start, width: length };
       const mask = `linear-gradient(${direction}, ${stops.join(', ')})`;
       steps.push({
         position: 'absolute',
-        inset: 0,
+        ...band,
         borderRadius: 'inherit',
         backdropFilter: filter,
         WebkitBackdropFilter: filter,
