@@ -1,8 +1,7 @@
 .wordmark {
   position: relative;
   display: block;
-  width: fit-content;
-  max-width: 100%;
+  width: 100%;
   margin-inline: auto;
   font: 900 22cqi/.95 'Satoshi', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif;
   font-synthesis: none;
@@ -11,6 +10,7 @@
   white-space: nowrap;
   color: var(--color-ink);
 }
-.way { color: var(--brand-wordmark-accent); }
-.registered { position: absolute; top: 56%; left: calc(100% + .22em); transform: translateY(-50%); width: 1em; color: var(--color-ink); -webkit-text-fill-color: currentColor; font: 400 .16em/1 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; pointer-events: none; }
+.art { display: block; width: 100%; height: auto; }
+.way { color: var(--brand-wordmark-accent); fill: currentColor; }
+.registered { position: absolute; top: 62%; left: calc(100% + .22em); transform: translateY(-50%); width: 1em; color: var(--color-ink); -webkit-text-fill-color: currentColor; font: 400 .16em/1 Arial, Helvetica, sans-serif; letter-spacing: 0; text-align: center; pointer-events: none; }
 @media (forced-colors: active) { .wordmark, .way { color: CanvasText; } }
