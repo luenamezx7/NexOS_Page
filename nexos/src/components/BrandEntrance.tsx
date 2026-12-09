@@ -3,9 +3,7 @@
 import { motionMedia } from '@/lib/motion-policy';
 
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { presentationBootstrap } from './ui/presentation-bootstrap.generated';
-import { startPresentationRuntime } from './ui/presentation-runtime';
-import Image from 'next/image';
+import { LOGO_B2_PATH, LOGO_VIEWBOX, LOGO_WIDE_PATH } from '@/lib/brand-logo-paths';
 import { useScrollContext } from './SmoothScrollProvider';
 import styles from './BrandEntrance.module.css';
 import { useLocale } from '@/lib/locale';
@@ -15,6 +13,9 @@ interface BrandEntranceProps {
   onComplete: (entered: boolean) => void;
   nonce?: string;
 }
+
+/** The shine is clipped to the letters themselves; a data URI needs no request. */
+const logoMask = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='${LOGO_VIEWBOX}'><path d='${LOGO_B2_PATH}${LOGO_WIDE_PATH}'/></svg>`)}")`;
 
 /** Server-rendered cover prevents the hero flashing before the opening fade. */
 export const INTRO_SEEN_KEY = 'b2wide-intro-seen';
@@ -42,7 +43,6 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       onComplete(true);
       return;
     }
-    const runtime = startPresentationRuntime(dialog);
     let disposed = false;
     let completed = false;
     let leaving = false;
@@ -57,15 +57,12 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       if (!Number.isFinite(amount) || amount <= 0) return fallback;
       return value.endsWith('ms') ? amount : value.endsWith('s') ? amount * 1000 : fallback;
     };
-    const duration = durationInMs('--entry-duration', 2400);
+    const duration = durationInMs('--entry-duration', 2600);
     const exitDuration = durationInMs('--exit-duration', 900);
-    // Wall-clock origin: the first paint of the cover, never the GPU-ready time.
-    // A slow worker shortens the animated part instead of extending the wait.
-    const openedAt = runtime?.startedAt ?? performance.now();
-    // A late renderer still gets enough time to finish the reveal + blink…
-    const minimumAfterReady = 1700;
-    // …but the cover never outlives this hard ceiling.
-    const ceiling = duration + 700;
+    // The CSS timeline starts at first paint, before hydration: time already
+    // played there counts, so a slow phone never waits for the intro twice.
+    const played = Number(dialog.getAnimations()[0]?.currentTime ?? 0);
+    const openedAt = performance.now() - Math.min(played, duration);
     const htmlOverflow = document.documentElement.style.overflow;
     const bodyOverflow = document.body.style.overflow;
     const notify = () => document.dispatchEvent(new Event('b2wide-entry-change'));
@@ -132,24 +129,21 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       if (warmTimer) { clearTimeout(warmTimer); timers.delete(warmTimer); }
       if (revealTimer) { clearTimeout(revealTimer); timers.delete(revealTimer); }
       const now = performance.now();
-      const readyAt = runtime && runtime.startedAt > openedAt ? runtime.startedAt : openedAt;
-      const deadline = Math.min(openedAt + ceiling, Math.max(openedAt + duration, readyAt + minimumAfterReady));
-      entryTimer = later(beginExit, Math.max(0, deadline - now));
-      // The mascot is an animated image (off the main thread), so the page may do its
-      // heavy setup behind the opaque cover: scroll scenes first, then the hero itself
-      // well before the fade (its WebGL setup takes over a second), leaving the fade nothing to compete with.
+      // Leave the hero a moment to settle even when hydration arrived very late.
+      const deadline = Math.max(openedAt + duration, now + 900);
+      entryTimer = later(beginExit, deadline - now);
+      // The intro animates only opacity and transform (off the main thread), so the
+      // page does its heavy setup behind the opaque cover: scroll scenes first, then
+      // the hero well before the fade, leaving the fade nothing to compete with.
       warmTimer = later(warm, 120);
       revealTimer = later(reveal, Math.max(120, deadline - now - 1700));
     };
-    dialog.addEventListener('b2wide-presentation-ready', scheduleEnd);
     const start = () => {
       if (disposed || completed || leaving || started) return;
       started = true;
       setPhase('entering');
       recordMotion('presentation', 'entering', `effectiveMotion=full; durationMs=${duration}`);
-      // Preserve the existing wall-clock deadline, independently of GPU readiness.
       scheduleEnd();
-
     };
 
     exitRef.current = beginExit;
@@ -170,12 +164,8 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       disposed = true;
       cancelAnimationFrame(frame);
       timers.forEach(clearTimeout);
-      dialog.removeEventListener('b2wide-presentation-ready', scheduleEnd);
       exitRef.current = null;
       completeRef.current = null;
-      // Strict Mode replays effects while retaining the same DOM. Keep that
-      // running renderer; dispose only when the dialog actually leaves the tree.
-      queueMicrotask(() => { if (!dialog.isConnected) runtime?.dispose(); });
       dialog.close();
       releaseScroll();
       notify();
@@ -209,18 +199,13 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       }}
     >
       <div className={styles.stage}>
-        <div className={styles.frame}>
-          <div role="img" aria-label={t('Mascote B2WIDE')} className={styles.reveal}>
-            {/* The header mark's own animation (flame + blink), pre-rendered to an animated WebP
-                (public/mascot-intro.webp, 2.4s, plays once). The browser animates images off the
-                main thread, so it stays smooth while the page hydrates behind the cover. */}
-            <Image src="/mascot-intro.webp" alt="" width={420} height={420} priority unoptimized draggable={false} className={styles.mascot} />
-          </div>
+        <div role="img" aria-label="B2WIDE" className={styles.lockup}>
+          <span className={styles.glow} aria-hidden="true" />
+          <svg className={styles.logo} viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={`${LOGO_B2_PATH}${LOGO_WIDE_PATH}`} /></svg>
+          <span className={styles.shine} style={{ maskImage: logoMask, WebkitMaskImage: logoMask }} aria-hidden="true"><i /></span>
         </div>
       </div>
       <button type="button" className={styles.skip} onClick={event => { event.stopPropagation(); exitRef.current?.(); }}>{t('Pular introdução')}</button>
     </dialog>
-    {/* Parser-time startup is intentional: the same engines are adopted by React. */}
-    <script nonce={nonce} dangerouslySetInnerHTML={{ __html: presentationBootstrap }} />
   </>;
 }
