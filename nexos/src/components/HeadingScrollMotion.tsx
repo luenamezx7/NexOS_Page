@@ -11,6 +11,21 @@ import { motionError, recordMotion } from '@/lib/motion-diagnostics';
 const HEADINGS = 'h1, h2, h3, h4, h5, h6';
 const hasOwnMotion = (heading: Element) => heading.hasAttribute('data-heading-static') || heading.hasAttribute('data-scroll-fill-heading') || Boolean(heading.closest('dialog, [aria-hidden="true"], .sr-only'));
 
+/** A view() timeline follows the nearest scroll box, so it only matches the page
+ *  when no ancestor between the heading and the root creates one. */
+const followsPage = (heading: Element, root: Element) => {
+  for (let node = heading.parentElement; node && node !== root; node = node.parentElement) {
+    if (/(hidden|auto|scroll)/.test(getComputedStyle(node).overflow)) return false;
+  }
+  return true;
+};
+/** Layout position, ignoring the transforms the animations themselves apply. */
+const layoutTop = (element: HTMLElement) => {
+  let top = 0;
+  for (let node: HTMLElement | null = element; node; node = node.offsetParent as HTMLElement | null) top += node.offsetTop;
+  return top;
+};
+
 /** One scroll animation per heading, including headings mounted by lazy sections. */
 export function HeadingScrollMotion() {
   const reduce = usePrefersReducedMotion();
@@ -29,16 +44,36 @@ export function HeadingScrollMotion() {
       let frame = 0;
       let lastWidth = -1;
       let lastHeight = -1;
+      let settle: ReturnType<typeof setTimeout> | undefined;
+      let positions = '';
+      const native = CSS.supports('animation-timeline: view()');
+      const measure = () => ScrollTrigger.getAll().map(item => {
+        const element = (item.pin?.parentElement ?? item.trigger) as HTMLElement | undefined;
+        return element ? layoutTop(element) : 0;
+      }).join(',');
+      const remember = () => { positions = measure(); };
+      ScrollTrigger.addEventListener('refresh', remember);
 
       const sync = () => {
         frame = 0;
         if (disposed) return;
         let changed = false;
         headings.forEach((revert, heading) => {
-          if (!root.contains(heading) || hasOwnMotion(heading)) { revert(); headings.delete(heading); changed = true; }
+          if (!root.contains(heading) || hasOwnMotion(heading)) {
+            // Only GSAP headings leave a ScrollTrigger behind to recompute.
+            if (heading.dataset.headingNative === undefined) changed = true;
+            revert(); headings.delete(heading);
+          }
         });
         root.querySelectorAll<HTMLElement>(HEADINGS).forEach(heading => {
           if (headings.has(heading) || hasOwnMotion(heading)) return;
+          // Native scroll-driven motion needs no ScrollTrigger and never refreshes.
+          if (native && followsPage(heading, root)) {
+            heading.dataset.headingScroll = 'ready';
+            heading.dataset.headingNative = '';
+            headings.set(heading, () => { delete heading.dataset.headingScroll; delete heading.dataset.headingNative; });
+            return;
+          }
           const context = gsap.context(() => {
             gsap.fromTo(heading, { autoAlpha: .65, y: 24 }, {
               autoAlpha: 1, y: 0, ease: 'none',
@@ -57,7 +92,16 @@ export function HeadingScrollMotion() {
         const height = root.offsetHeight;
         // The initial ResizeObserver delivery and fonts.ready often describe
         // the same layout. Avoid refreshing every trigger repeatedly at startup.
-        if (changed || width !== lastWidth || height !== lastHeight) scheduleScrollRefresh(ScrollTrigger);
+        clearTimeout(settle);
+        // A trigger measures itself when created, so only the first pass and a width
+        // change need everything recomputed.
+        if (width !== lastWidth) scheduleScrollRefresh(ScrollTrigger);
+        else if (height !== lastHeight) {
+          // Drawers and tabs resize the page on every frame: wait until they settle,
+          // then recompute only if something animated actually moved.
+          settle = setTimeout(() => { if (!disposed && measure() !== positions) scheduleScrollRefresh(ScrollTrigger); }, 220);
+        }
+        else if (changed) remember();
         lastWidth = width;
         lastHeight = height;
         recordMotion('headingGsap', 'initialized', `${headings.size} headings`);
@@ -73,6 +117,8 @@ export function HeadingScrollMotion() {
       resize.observe(root);
       cleanup = () => {
         cancelAnimationFrame(frame);
+        clearTimeout(settle);
+        ScrollTrigger.removeEventListener('refresh', remember);
         observer.disconnect(); resize.disconnect();
         headings.forEach(revert => revert()); headings.clear();
       };

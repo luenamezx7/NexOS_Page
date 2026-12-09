@@ -157,3 +157,7 @@
   .preview, .tabs button[aria-pressed='true'] { background: Canvas !important; color: CanvasText !important; border-color: CanvasText; }
   .tabs button[aria-pressed='true'] { outline: 2px solid Highlight; }
 }
+
+/* Same height on every tab: switching must not move the page below. */
+@media (min-width: 1100px) { .grid { min-height: 277px; } }
+@media (max-width: 479px) { .grid { min-height: 507px; } }
