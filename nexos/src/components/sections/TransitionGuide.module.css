@@ -1,7 +1,0 @@
-.guide { --color-ink: #f8f7f8; display: grid; place-items: center; min-height: 52svh; padding: clamp(96px, 13svh, 160px) 24px; text-align: center; background: var(--bg-base); color: var(--color-ink); }
-.title { max-width: 22ch; }
-/* Marketing headings use transparent gradient-clipped ink globally. The reveal
-   paints individual words, so its heading and pieces need solid foreground ink. */
-:global(.landing-page) .guide h2.title { background-image: none; background-clip: border-box; -webkit-background-clip: border-box; color: var(--color-ink); -webkit-text-fill-color: var(--color-ink); }
-:global(.landing-page) .guide .title span { -webkit-text-fill-color: currentColor; }
-@media (max-width: 767px) { .guide { min-height: 38svh; padding: 80px 24px; } }
