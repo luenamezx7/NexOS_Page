@@ -68,10 +68,11 @@ test('logos loop twice without a blank cycle and pause offscreen', async ({ page
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await expect(marquee).toHaveAttribute('data-playing', 'false');
   const track = marquee.locator('[data-marquee-track]');
-  const stopped = await track.getAttribute('style');
+  const position = () => track.evaluate(element => new DOMMatrixReadOnly(getComputedStyle(element).transform).m41);
+  const stopped = await position();
   await page.waitForTimeout(300);
-  expect(await track.getAttribute('style')).toBe(stopped);
+  expect(await position()).toBe(stopped);
   await marquee.scrollIntoViewIfNeeded();
   await expect(marquee).toHaveAttribute('data-playing', 'true');
-  await expect.poll(() => track.getAttribute('style')).not.toBe(stopped);
+  await expect.poll(position).not.toBe(stopped);
 });

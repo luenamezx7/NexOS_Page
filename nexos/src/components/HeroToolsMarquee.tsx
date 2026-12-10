@@ -2,10 +2,9 @@
 
 import { motionMedia } from '@/lib/motion-policy';
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
-import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { usePresentationActive } from '@/lib/use-presentation-active';
-import type { MarqueeLogo } from './ui/remocn-perspective-marquee';
+import { PerspectiveMarquee, type MarqueeLogo } from './ui/perspective-marquee';
 import styles from './HeroToolsMarquee.module.css';
 
 const logos: MarqueeLogo[] = [
@@ -20,10 +19,6 @@ function StaticLogos() {
     {logos.map(logo => <Image key={logo.name} src={logo.src} alt="" width={76} height={76} />)}
   </div>;
 }
-
-const MarqueePlayer = dynamic(() => import('./ui/perspective-marquee-player'), {
-  ssr: false, loading: StaticLogos,
-});
 
 const subscribeReduced = (callback: () => void) => {
   const media = motionMedia('(prefers-reduced-motion: reduce)');
@@ -41,7 +36,7 @@ export function HeroToolsMarquee() {
   const ref = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
   const [inView, setInView] = useState(false);
-  const [size, setSize] = useState({ width: 1200, height: 260 });
+  const [width, setWidth] = useState(1200);
   const reduced = useSyncExternalStore(subscribeReduced, getReduced, () => false);
   const visible = useSyncExternalStore(subscribeVisibility, getVisible, () => true);
   const presenting = usePresentationActive();
@@ -54,7 +49,7 @@ export function HeroToolsMarquee() {
       if (entry.isIntersecting) { setNear(true); preloadObserver.disconnect(); }
     }, { rootMargin: '300px' });
     const visibilityObserver = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: .05 });
-    const resizeObserver = new ResizeObserver(([entry]) => setSize({ width: entry.contentRect.width, height: entry.contentRect.height }));
+    const resizeObserver = new ResizeObserver(([entry]) => setWidth(entry.contentRect.width));
     preloadObserver.observe(element);
     visibilityObserver.observe(element);
     resizeObserver.observe(element);
@@ -65,11 +60,7 @@ export function HeroToolsMarquee() {
     <ul className="sr-only">{logos.map(logo => <li key={logo.name}>{logo.name}</li>)}</ul>
     <div className={styles.visual} aria-hidden="true">
       {near && !reduced
-        ? <MarqueePlayer width={size.width} height={size.height} playing={playing} inputProps={{
-          logos, logoSize: size.width < 768 ? 48 : 76,
-          background: '#000000', fadeColor: '#000000',
-          rotateY: -28, rotateX: 8, perspective: 1200, pixelsPerFrame: 2, speed: 1,
-        }} />
+        ? <PerspectiveMarquee logos={logos} width={width} playing={playing} logoSize={width < 768 ? 48 : 76} />
         : <StaticLogos />}
     </div>
   </div>;

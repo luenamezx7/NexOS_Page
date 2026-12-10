@@ -1,0 +1,72 @@
+.root {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  perspective: 1200px;
+}
+
+/* Three copies of the strip at increasing blur, each revealed where its focus
+   applies. The masks sum to one at every point and the copies add up, so the
+   result is a smooth fall-off from sharp in the centre to soft at the sides,
+   and every copy is rasterised once: the animation only moves it. */
+.layer { mix-blend-mode: plus-lighter; }
+.sharp { mask-image: linear-gradient(90deg, transparent 25%, #000 42.5%, #000 57.5%, transparent 75%); }
+.mid {
+  opacity: .8;
+  mask-image: linear-gradient(90deg, transparent, #000 25%, transparent 42.5%, transparent 57.5%, #000 75%, transparent);
+}
+.far {
+  opacity: .6;
+  mask-image: linear-gradient(90deg, #000, transparent 25%, transparent 75%, #000);
+}
+/* The blur sits inside the tilted plane, so the perspective scales it like the logos. */
+.mid .group { filter: blur(3px); }
+.far .group { filter: blur(6px); }
+
+.tilt {
+  width: 100%;
+  transform: rotateX(8deg) rotateY(-28deg);
+  transform-style: preserve-3d;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: travel var(--duration) linear infinite;
+  will-change: transform;
+}
+.root[data-playing='false'] .track { animation-play-state: paused; }
+
+.group { display: flex; flex-shrink: 0; }
+
+.item {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  padding-right: var(--logo-gap);
+}
+.item img {
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+}
+
+.fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #000, transparent 18%, transparent 82%, #000),
+    linear-gradient(180deg, #000, transparent 25%, transparent 75%, #000);
+}
+
+@keyframes travel {
+  to { transform: translateX(calc(-1 * var(--cycle))); }
+}
