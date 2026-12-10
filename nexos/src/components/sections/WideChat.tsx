@@ -32,6 +32,12 @@ export function WideChat() {
     const timeout = window.setTimeout(() => setShown(value => value + 1), shown === 0 ? 250 : 950);
     return () => window.clearTimeout(timeout);
   }, [inView, documentVisible, reducedMotion, shown]);
+  const notes = [
+    { side: 'left', step: 1, title: 'Você solicita', text: 'Uma tarefa pela conversa.' },
+    { side: 'right', step: 2, title: 'A IA prepara', text: 'Um rascunho organizado.' },
+    { side: 'left', step: 3, title: 'Você revisa', text: 'Antes de compartilhar.' },
+    { side: 'right', step: 4, title: 'Você decide', text: 'Quando compartilhar.' },
+  ];
   const capabilities = [
     { icon: FileText, label: 'Criar propostas e contratos para revisão antes de compartilhar' },
     { icon: ReceiptText, label: 'Ler e organizar notas fiscais e documentos enviados' },
@@ -44,12 +50,10 @@ export function WideChat() {
       <div className={styles.top}><span>{t('Assistente administrativo com IA')}</span><GlowingBadge variant="neutral" className={styles.statusBadge} dotColor="#ff3f9f" glowColor="rgb(255 63 159 / 28%)">{t('Em desenvolvimento')}</GlowingBadge></div>
       <PhoneScrollHero titleComponent={<div className={styles.intro}><p className={styles.name}><ScrollFillText lines={[widechat.name]} accent={{ text: 'Chat', className: styles.nameAccent }} /></p><h2 data-heading-static data-scroll-fill-heading id="widechat-title" className={styles.heading}><ScrollFillText lines={[t('Menos tarefas.'), t('Mais tempo para o negócio.')]} /></h2><ScrollReveal as="p" className={styles.description}>{t('Uma ideia para organizar tarefas pelo WhatsApp com apoio de IA. Você revisa cada documento antes de compartilhar.')}</ScrollReveal></div>}>
         <figure className={styles.mockup} data-journey-visual>
-          <ol className={styles.workflow} aria-label={t('Prévia do fluxo WideChat')}>
-            <li data-ready={reducedMotion || shown >= 1}><span>1</span><div><strong>{t('Você solicita')}</strong><small>{t('Uma tarefa pela conversa.')}</small></div></li>
-            <li data-ready={reducedMotion || shown >= 3}><span>2</span><div><strong>{t('A IA prepara')}</strong><small>{t('Um rascunho organizado.')}</small></div></li>
-            <li data-ready={reducedMotion || shown >= 4}><span>3</span><div><strong>{t('Você revisa')}</strong><small>{t('Antes de compartilhar.')}</small></div></li>
-          </ol>
-          <aside className={styles.documentPreview} data-ready={reducedMotion || shown >= 3} aria-hidden="true"><FileText size={26} /><strong>{t('Contrato para revisão')}</strong><span>{t('Rascunho ilustrativo')}</span><div><i /><i /><i /></div><p>{t('Você confere. Você decide quando compartilhar.')}</p></aside>
+          {/* Each line slides in from its side of the phone as its chat message arrives. */}
+          <ul className={styles.notes} aria-label={t('Prévia do fluxo WideChat')}>
+            {notes.map(note => <li key={note.title} data-side={note.side} data-ready={reducedMotion || shown >= note.step}><strong>{t(note.title)}</strong><small>{t(note.text)}</small></li>)}
+          </ul>
           <div ref={conversationRef} className={styles.phonePreview} role="img" aria-label={t('Conversa do WideChat com documento para revisar')}>
             <Iphone15Pro className={styles.device}>
               <div className={styles.phoneScreen}>
