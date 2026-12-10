@@ -6,6 +6,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { LOGO_B2_PATH, LOGO_VIEWBOX, LOGO_WIDE_PATH } from '@/lib/brand-logo-paths';
 import { useScrollContext } from './SmoothScrollProvider';
 import styles from './BrandEntrance.module.css';
+import { BrandSymbol } from './BrandSymbol';
 import { useLocale } from '@/lib/locale';
 import { recordMotion } from '@/lib/motion-diagnostics';
 
@@ -202,10 +203,13 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
       }}
     >
       <div className={styles.stage}>
-        <div role="img" aria-label="B2WIDE" className={styles.lockup}>
+        <div role="img" aria-label="B2WIDE" className={styles.brandRow}>
+        <BrandSymbol className={styles.symbol} />
+        <div className={styles.lockup}>
           <span className={styles.glow} aria-hidden="true" />
           <svg className={styles.logo} viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={`${LOGO_B2_PATH}${LOGO_WIDE_PATH}`} /></svg>
           <span className={styles.shine} style={{ maskImage: logoMask, WebkitMaskImage: logoMask }} aria-hidden="true"><i /></span>
+        </div>
         </div>
       </div>
       <button type="button" className={styles.skip} onClick={event => { event.stopPropagation(); exitRef.current?.(); }}>{t('Pular introdução')}</button>

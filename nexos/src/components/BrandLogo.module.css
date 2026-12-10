@@ -21,3 +21,13 @@
 .root[data-surface='page'] .onDark { display: block; }
 :global([data-client-portal]:not([data-portal-theme='dark'])) .root[data-surface='page'] .onLight { display: block; }
 :global([data-client-portal]:not([data-portal-theme='dark'])) .root[data-surface='page'] .onDark { display: none; }
+
+/* The cube symbol sits left of the wordmark, matching its color on each surface. */
+.root { gap: .42em; font-size: 26px; color: #0B0B0C; }
+.symbol { display: block; height: 1.24em; width: auto; flex: none; }
+.root[data-surface='dark'], .root[data-surface='page'] { color: #fff; }
+:global(.dark) .root[data-surface='auto'], :global([data-portal-theme='dark']) .root[data-surface='auto'] { color: #fff; }
+:global([data-client-portal]:not([data-portal-theme='dark'])) .root[data-surface='page'] { color: #0B0B0C; }
+@media (max-width: 767px) { .root { font-size: 21px; } }
+@media (max-width: 359px) { .root { font-size: 18px; } }
+@media (forced-colors: active) { .symbol { color: CanvasText; } }
