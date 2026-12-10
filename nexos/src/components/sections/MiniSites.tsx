@@ -13,6 +13,7 @@ import { motionError, recordMotion } from '@/lib/motion-diagnostics';
 import { Button } from '../ui/cnippet-button';
 import { Iphone15Pro } from '../ui/iphone-15-pro';
 import { ScrollFillText } from '../ui/scroll-fill-headline';
+import { whenNear } from '@/lib/when-near';
 import styles from './MiniSites.module.css';
 
 /* Container units compose each preview at the shared frame's 393 × 852 screen
@@ -249,7 +250,8 @@ export function MiniSites() {
     if (presenting || reduced) return;
     let disposed = false;
     let revert = () => {};
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+    // Built when the stage is near: a new trigger measures itself, so nothing else is recomputed.
+    const cancel = stageRef.current ? whenNear(stageRef.current, () => void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
       const stage = stageRef.current;
       if (disposed || !stage) return;
       gsap.registerPlugin(ScrollTrigger);
@@ -264,8 +266,8 @@ export function MiniSites() {
       }, stage);
       stage.dataset.fanReady = 'true';
       revert = () => { context.revert(); delete stage.dataset.fanReady; };
-    }).catch(error => recordMotion('miniSitesGsap', 'initialization-error', motionError(error)));
-    return () => { disposed = true; revert(); };
+    }).catch(error => recordMotion('miniSitesGsap', 'initialization-error', motionError(error)))) : () => {};
+    return () => { disposed = true; cancel(); revert(); };
   }, [presenting, reduced]);
 
   return <section id="mini-sites" className={styles.section} aria-labelledby="mini-sites-title">

@@ -95,7 +95,8 @@ export function HeadingScrollMotion() {
         clearTimeout(settle);
         // A trigger measures itself when created, so only the first pass and a width
         // change need everything recomputed.
-        if (width !== lastWidth) scheduleScrollRefresh(ScrollTrigger);
+        // The first pass only needs it when it created GSAP headings.
+        if (width !== lastWidth && (lastWidth !== -1 || changed)) scheduleScrollRefresh(ScrollTrigger);
         else if (height !== lastHeight) {
           // Drawers and tabs resize the page on every frame: wait until they settle,
           // then recompute only if something animated actually moved.

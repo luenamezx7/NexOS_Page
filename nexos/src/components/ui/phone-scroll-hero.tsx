@@ -1,6 +1,6 @@
 'use client';
 
-import { scheduleScrollRefresh } from '@/lib/schedule-scroll-refresh';
+import { whenNear } from '@/lib/when-near';
 
 import { usePrefersReducedMotion } from '@/lib/use-prefers-reduced-motion';
 import { useEffect, useRef, type ReactNode } from 'react';
@@ -20,7 +20,9 @@ export function PhoneScrollHero({ titleComponent, children, className }: { title
     if (reduce || presenting) return;
     let disposed = false;
     let cleanup = () => {};
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
+    // Built when the section is near, after fonts and the sections above have settled,
+    // so the new trigger's own measurement is final and no global refresh is needed.
+    const cancel = sectionRef.current ? whenNear(sectionRef.current, () => void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(([{ gsap }, { ScrollTrigger }]) => {
       const section = sectionRef.current;
       const phone = phoneRef.current;
       const title = titleRef.current;
@@ -36,13 +38,11 @@ export function PhoneScrollHero({ titleComponent, children, className }: { title
           .fromTo(phone, { top: () => innerWidth < 768 ? 24 : 40 }, { top: -16, ease: 'none', modifiers: { top: integer } }, 0);
       }, section);
       cleanup = () => context.revert();
-      scheduleScrollRefresh(ScrollTrigger);
-      void document.fonts.ready.then(() => { if (!disposed) scheduleScrollRefresh(ScrollTrigger); });
     }).catch(error => {
       cleanup();
       recordMotion('widechatPhone', 'initialization-error', motionError(error));
-    });
-    return () => { disposed = true; cleanup(); };
+    })) : () => {};
+    return () => { disposed = true; cancel(); cleanup(); };
   }, [presenting, reduce]);
 
   return <div ref={sectionRef} data-phone-journey className={cn('relative mx-auto flex min-h-[650px] flex-col items-center justify-center py-16 text-center max-md:min-h-[520px]', className)}>

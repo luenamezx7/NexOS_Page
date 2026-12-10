@@ -1,6 +1,5 @@
 'use client';
 
-import { scheduleScrollRefresh } from '@/lib/schedule-scroll-refresh';
 
 import { useEffect, useRef, type CSSProperties, type ReactNode, type RefObject, Fragment } from 'react';
 import { usePresentationGate } from '@/lib/use-presentation-active';
@@ -29,6 +28,9 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
   const presenting = usePresentationGate();
   const reduced = usePrefersReducedMotion();
   const { lenis } = useScrollContext();
+  // Read at focus time: Lenis arriving after load must not rebuild the whole pinned stack.
+  const lenisRef = useRef(lenis);
+  useEffect(() => { lenisRef.current = lenis; }, [lenis]);
   const contentKey = items.map(item => `${item.id}:${item.title}:${item.description}`).join('|');
   useEffect(() => {
     const stage = stageRef.current;
@@ -112,6 +114,7 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
           const progress = timeline.labels[`card-${index}`] / timeline.duration();
           const trigger = timeline.scrollTrigger!;
           const target = trigger.start + (trigger.end - trigger.start) * progress;
+          const lenis = lenisRef.current;
           if (lenis) lenis.scrollTo(target, { immediate: true });
           else window.scrollTo({ top: target, behavior: 'instant' });
           trigger.getTween()?.progress(1);
@@ -133,10 +136,10 @@ export function StackedCards({ items, stageRef }: { items: GlassCardData[]; stag
           delete viewport.dataset.stacked;
         };
       }, stage);
-      scheduleScrollRefresh(ScrollTrigger);
+      // No explicit refresh: the pin already queues a full ScrollTrigger refresh.
     }).catch(error => { revert(); recordMotion('glassCards', 'initialization-error', motionError(error)); });
     return () => { disposed = true; revert(); };
-  }, [items.length, contentKey, lenis, presenting, reduced, stageRef]);
+  }, [items.length, contentKey, presenting, reduced, stageRef]);
 
   return <div ref={viewportRef} className={styles.viewport} data-ecosystem-viewport data-stack-reduced={reduced}>
     <div className={styles.stack} data-ecosystem-track>
