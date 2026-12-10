@@ -25,7 +25,7 @@ const subscribeReducedMotion = (onChange: () => void) => {
   return () => media.removeEventListener('change', onChange);
 };
 const getReducedMotion = () => motionMedia('(prefers-reduced-motion: reduce)').matches;
-const avatarWord = { pt: ['Presença', 'Digital'], en: ['Digital', 'Presence'], es: ['Presencia', 'Digital'] } as const;
+const avatarWord = { pt: 'Presença', en: 'Presence', es: 'Presencia' } as const;
 // Wide value range inside the brand pink (deep magenta → hot pink → blush)
 // so the moving spots read clearly inside the letters.
 const presenceColors: [number, number, number][] = [
@@ -94,9 +94,9 @@ export const Hero = forwardRef<HTMLElement, { className?: string }>(function Her
             className={styles.avatarWord}
             data-avatar-word
             role="img"
-            aria-label={avatarWord[locale].join(' ')}
+            aria-label={avatarWord[locale]}
             data-reduced-motion={reducedMotion}
-          ><span className={`${styles.presenceShape} ${rockSalt.className}`} data-presence-shape><span data-shader-text data-presence-line="1" aria-hidden="true">{avatarWord[locale][0]}</span><span data-shader-text data-presence-line="2" aria-hidden="true">{avatarWord[locale][1]}</span>
+          ><span className={`${styles.presenceShape} ${rockSalt.className}`} data-presence-shape><span data-shader-text data-presence-line="1" aria-hidden="true">{avatarWord[locale]}</span>
             <ShaderBackground key={locale} className={styles.presenceShader} colors={presenceColors} textMask paused={!showHero} />
             </span>
           </span>
