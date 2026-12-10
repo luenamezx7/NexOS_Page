@@ -15,6 +15,7 @@ import { landingEvidence } from '@/config/landing-evidence';
 import { PlateManagement } from '@/components/sections/PlateManagement';
 import { HomepageJourneyMotion } from '@/components/sections/HomepageJourneyMotion';
 import BrandEntrance from '@/components/BrandEntrance';
+import { OffscreenSections } from '@/components/OffscreenSections';
 import { useLocale } from '@/lib/locale';
 import { BusinessComparison } from '@/components/sections/BusinessComparison';
 import { MotionDiagnosticsLoader } from '@/components/MotionDiagnosticsLoader';
@@ -78,10 +79,17 @@ export default function HomeClient({ nonce }: { nonce?: string }) {
   useEffect(() => () => cancelAnimationFrame(focusRaf.current), []);
 
   return (
-    <><LandingPageBlur /><main data-motion-detail={reduce ? 'reduced' : 'full'} className="landing-page w-full max-w-full overflow-x-clip bg-canvas text-ink">
+    <>
+      {/* The landing owns its edges: the top has its own spring, the bottom ends still.
+          Native elastic overscroll is off from the first paint. Rendered by this page
+          instead of an html:has() rule, which made the browser re-check the whole
+          document on every DOM change. */}
+      <style>{'html, body { overscroll-behavior-y: none; }'}</style>
+      <LandingPageBlur /><main data-motion-detail={reduce ? 'reduced' : 'full'} className="landing-page w-full max-w-full overflow-x-clip bg-canvas text-ink">
       <HomepageJourneyMotion />
       <HeadingScrollMotion />
       <EdgeSpring />
+      <OffscreenSections />
       <MotionDiagnosticsLoader />
       {entrance.visible && <BrandEntrance nonce={nonce} key={entrance.key} onComplete={handleEntranceComplete} />}
       <div>

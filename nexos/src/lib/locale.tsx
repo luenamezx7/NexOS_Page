@@ -35,7 +35,9 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
   const locale = useSyncExternalStore(subscribe, storedLocale, serverLocale);
   const activeLocale = publicTranslationPaths.has(pathname) ? locale : 'pt';
   useEffect(() => {
-    document.documentElement.lang = activeLocale === 'pt' ? 'pt-BR' : activeLocale;
+    const lang = activeLocale === 'pt' ? 'pt-BR' : activeLocale;
+    // Writing the same value still restyles every element that :lang() could match.
+    if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
   }, [activeLocale]);
   const changeLocale = (value: Locale) => {
     try { localStorage.setItem(STORAGE_KEY, value); } catch { /* Storage can be disabled. */ }
