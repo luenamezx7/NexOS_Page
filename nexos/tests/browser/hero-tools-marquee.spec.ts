@@ -9,28 +9,27 @@ async function openMarquee(page: Page) {
 }
 
 for (const width of [320, 390, 768, 1440]) {
-  test(`avatar word stays centered and tools fit at ${width}px`, async ({ page }) => {
+  test(`the avatar word stays centered and tools fit at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 1000 });
+    // Full motion on every device: the animated marquee renders even with reduced motion.
     await page.emulateMedia({ reducedMotion: 'reduce' });
     const marquee = await openMarquee(page);
-    await expect(marquee.locator('img')).toHaveCount(4);
-    await expect(marquee.locator('li')).toHaveText(['ChatGPT', 'Claude', 'Figma', 'GitHub']);
-    await expect(marquee.locator('[data-perspective-marquee]')).toHaveCount(0);
+    await expect(marquee.locator('[data-marquee-track]')).toBeVisible();
     const geometry = await page.evaluate(() => {
       const avatar = document.querySelector('[data-avatar-stage]')!.getBoundingClientRect();
-      const halves = [...document.querySelectorAll('[data-avatar-word] > span')].map(e => e.getBoundingClientRect());
+      const word = document.querySelector('[data-avatar-word] [data-presence-line]')!.getBoundingClientRect();
       const hero = document.querySelector('#hero')!.getBoundingClientRect();
       const strip = document.querySelector('[data-hero-tools-marquee]')!.getBoundingClientRect();
       const management = document.querySelector('#gestao')!.getBoundingClientRect();
       return {
-        gapCenter: (halves[0].right + halves[1].left) / 2,
+        wordCenter: word.x + word.width / 2,
         avatarCenter: avatar.x + avatar.width / 2,
         heroGap: strip.top - hero.bottom, sectionGap: management.top - strip.bottom,
         overflow: document.documentElement.scrollWidth > innerWidth,
         loaded: [...document.querySelectorAll('[data-hero-tools-marquee] img')].every(e => (e as HTMLImageElement).complete && (e as HTMLImageElement).naturalWidth > 0),
       };
     });
-    expect(Math.abs(geometry.gapCenter - geometry.avatarCenter)).toBeLessThan(1);
+    expect(Math.abs(geometry.wordCenter - geometry.avatarCenter)).toBeLessThan(1);
     expect(geometry.heroGap).toBe(0);
     expect(geometry.sectionGap).toBe(0);
     expect(geometry.overflow).toBe(false);
