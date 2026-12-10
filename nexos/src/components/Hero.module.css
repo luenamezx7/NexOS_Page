@@ -185,5 +185,6 @@
 .avatarWord .presenceShape { grid-template-columns: auto; gap: 0; font-size: .74em; line-height: 1.15; }
 @media (max-width: 767px) { .avatarWord .presenceShape { font-size: 1.14em; } }
 /* A single word at head height: the narrow head hides far less than the shoulders. */
-.avatarWord { top: 21%; }
-@media (max-width: 767px) { .avatarWord { top: 20%; } }
+.avatarWord { top: 24%; }
+.avatarWord .presenceShape { font-size: .9em; }
+@media (max-width: 767px) { .avatarWord { top: 23%; } .avatarWord .presenceShape { font-size: 1.14em; } }
