@@ -13,13 +13,16 @@ async function expectFixedSheet(page: Page, size: { width: number; height: numbe
   expect(await page.evaluate(() => document.scrollingElement!.scrollHeight <= innerHeight)).toBe(true);
   const box = (await page.locator('[data-auth-sheet]').boundingBox())!;
   if (size.width >= 1024) {
-    // Desktop: split screen, showcase card on the left, access card on the right, 16px frame.
+    // Desktop: halves. Showcase card on the left; access sits loose (no card) on the right half.
     const showcase = (await page.getByRole('complementary', { name: 'Sobre a B2WIDE' }).boundingBox())!;
     await expect(page.getByRole('heading', { name: 'Mais clareza para gerir.' })).toBeVisible();
-    expect(Math.round(box.x + box.width)).toBe(size.width - 16);
-    expect(Math.round(box.y + box.height)).toBe(size.height - 16);
+    expect(Math.round(box.x)).toBe(size.width / 2);
+    expect(Math.round(box.x + box.width)).toBe(size.width);
+    expect(Math.round(box.y + box.height)).toBe(size.height);
     expect(Math.round(showcase.x)).toBe(16);
-    expect(Math.round(showcase.x + showcase.width + 16)).toBe(Math.round(box.x));
+    expect(Math.round(showcase.x + showcase.width)).toBe(size.width / 2);
+    await expect(page.locator('[data-auth-sheet]')).toHaveCSS('border-top-width', '0px');
+    await expect(page.locator('[data-auth-sheet]')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
     return;
   }
   await expect(page.locator('[data-auth-backdrop] img')).toBeVisible();
@@ -55,7 +58,8 @@ test('legal page scrolls with a fixed backdrop and the sheet reaching the page e
   await expect(page.locator('canvas')).toHaveCount(0);
 });
 
-test('forced colors keep the sheet and fields bordered', async ({ page }) => {
+test('forced colors keep the sheet and fields bordered on phones', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ forcedColors: 'active' });
   await page.goto('/portal/acesso');
   await expect(page.locator('[data-auth-sheet]')).not.toHaveCSS('border-top-style', 'none');

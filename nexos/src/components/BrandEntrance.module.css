@@ -48,11 +48,6 @@
   transition: transform var(--exit-duration) cubic-bezier(.4, 0, .2, 1);
 }
 .logo { position: absolute; inset: 0; width: 100%; height: 100%; fill: #e2e0e9; }
-.glow {
-  position: absolute; inset: -190% -35%; pointer-events: none;
-  background: radial-gradient(closest-side, rgb(255 63 159 / 20%), rgb(124 58 237 / 9%) 55%, transparent);
-  animation: brand-glow 2400ms ease-in-out 300ms both;
-}
 .shine { position: absolute; inset: 0; overflow: hidden; mask-size: 100% 100%; -webkit-mask-size: 100% 100%; mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat; }
 /* The light band is as wide as the logo and travels from fully left to fully right. */
 .shine i {
@@ -65,17 +60,16 @@
 @media (forced-colors: active) {
   .dialog { background: Canvas; color: CanvasText; }
   .logo { fill: CanvasText; }
-  .glow, .shine { display: none; }
+  .shine { display: none; }
 }
 
 /* CSS starts before hydration; the cover expires even if client chunks arrive late. */
 @keyframes brand-logo-enter { from { opacity: 0; transform: translateY(10px) scale(1.08); } to { opacity: 1; transform: none; } }
-@keyframes brand-glow { from { opacity: 0; transform: scale(.7); } 60% { opacity: 1; } to { opacity: .7; transform: scale(1); } }
 @keyframes brand-shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 @keyframes brand-cover-lifetime { from { visibility: visible; } to { visibility: hidden; pointer-events: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .lockup, .glow, .shine i { animation: none; }
+  .lockup, .shine i { animation: none; }
   .shine { display: none; }
 }
 

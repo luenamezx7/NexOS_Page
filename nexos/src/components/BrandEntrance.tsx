@@ -206,7 +206,6 @@ export default function BrandEntrance({ onComplete, nonce }: BrandEntranceProps)
         <div role="img" aria-label="B2WIDE" className={styles.brandRow}>
         <BrandSymbol className={styles.symbol} />
         <div className={styles.lockup}>
-          <span className={styles.glow} aria-hidden="true" />
           <svg className={styles.logo} viewBox={LOGO_VIEWBOX} aria-hidden="true"><path d={`${LOGO_B2_PATH}${LOGO_WIDE_PATH}`} /></svg>
           <span className={styles.shine} style={{ maskImage: logoMask, WebkitMaskImage: logoMask }} aria-hidden="true"><i /></span>
         </div>

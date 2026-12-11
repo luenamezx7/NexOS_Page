@@ -22,11 +22,11 @@ for (const width of [320, 390, 932, 1440]) {
         return { center: bounds.x + bounds.width / 2, right: bounds.right, bottom: bounds.y + bounds.height, width: bounds.width, inset: parseFloat(getComputedStyle(sheet).paddingLeft), overflow: document.documentElement.scrollWidth > innerWidth };
       });
       expect(geometry.overflow).toBe(false);
-      expect(geometry.width).toBeLessThanOrEqual(560);
+      expect(geometry.width).toBeLessThanOrEqual(width >= 1024 ? width / 2 : 440);
       expect(geometry.inset).toBeGreaterThanOrEqual(18);
       if (width >= 1024) {
-        expect(Math.round(geometry.right)).toBe(width - 16);
-        expect(Math.round(geometry.bottom)).toBe(900 - 16);
+        expect(Math.round(geometry.right)).toBe(width);
+        expect(Math.round(geometry.bottom)).toBe(900);
       } else {
         expect(Math.abs(geometry.center - width / 2)).toBeLessThan(1);
         expect(Math.round(geometry.bottom)).toBe(900);
