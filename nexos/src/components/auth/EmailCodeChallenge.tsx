@@ -2,10 +2,9 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { OtpInput, type OtpInputHandle } from '@/components/ui/otp-input';
-import { Button } from '@/components/ui/cnippet-button';
-import { Field, FieldGroup } from '@/components/ui/field';
+import { AuthSubmit, AuthTextButton } from './AuthFields';
 import { authClient, authErrorMessage } from '@/lib/auth/client';
-import styles from './LoginForm.module.css';
+import styles from './AuthForm.module.css';
 
 interface Props {
   email: string;
@@ -50,18 +49,16 @@ export function EmailCodeChallenge({ email, onSuccess, onAuthenticating, onError
     try { if (await onResend()) { input.current?.clear(); setRemaining(60); } }
     finally { setResending(false); }
   }
-  return <form onSubmit={event => { event.preventDefault(); void verify(code); }} data-email-code-challenge>
-    <FieldGroup className={styles.formGroup}>
-      <p className={styles.codeRecipient}>Se houver uma conta para <strong>{email}</strong>, o código chega em instantes e vale por 10 minutos.</p>
-      <Field data-invalid={!!error || undefined}>
+  return <form className={styles.form} onSubmit={event => { event.preventDefault(); void verify(code); }} data-email-code-challenge>
+      <p className={styles.recipient}>Se houver uma conta para <strong>{email}</strong>, o código chega em instantes e vale por 10 minutos.</p>
+      <div className={styles.code} data-invalid={!!error || undefined}>
         <OtpInput ref={input} length={6} label="Código de verificação" autoFocus disabled={busy || resending} status={error ? 'error' : 'idle'} errorMessage={error} onChange={value => { setCode(value); setError(''); }} onComplete={value => void verify(value)} />
-      </Field>
-      <Button type="submit" className={styles.primarySubmit} loading={busy} disabled={busy || resending || code.length !== 6}>Confirmar código</Button>
-      {captcha}
-      <div className={styles.codeActions}>
-        <button type="button" disabled={busy || resending || remaining > 0 || resendBlocked} onClick={() => void resend()}>{resending ? 'Enviando…' : remaining > 0 ? `Reenviar em ${remaining}s` : 'Reenviar código'}</button>
-        <button type="button" disabled={busy || resending} onClick={onChangeEmail}>Usar outro e-mail</button>
       </div>
-    </FieldGroup>
+      <AuthSubmit loading={busy} disabled={busy || resending || code.length !== 6}>Confirmar código</AuthSubmit>
+      {captcha}
+      <div className={styles.actions}>
+        <AuthTextButton disabled={busy || resending || remaining > 0 || resendBlocked} onClick={() => void resend()}>{resending ? 'Enviando…' : remaining > 0 ? `Reenviar em ${remaining}s` : 'Reenviar código'}</AuthTextButton>
+        <AuthTextButton disabled={busy || resending} onClick={onChangeEmail}>Usar outro e-mail</AuthTextButton>
+      </div>
   </form>;
 }

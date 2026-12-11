@@ -3,7 +3,7 @@ import { randomBytes } from 'node:crypto';
 import { createAuthMiddleware } from 'better-auth/api';
 import { deleteSessionCookie } from 'better-auth/cookies';
 import type { BetterAuthPlugin } from 'better-auth';
-import { isMfaSignIn, loginPathFor, mfaDestination } from './policy';
+import { isMfaSignIn, LOGIN_PATH, mfaDestination } from './policy';
 import { enqueueNotification, retryNotifications } from '@/lib/emails/notifications';
 
 /** Após twoFactor: estende o desafio nativo a OAuth, Magic Link e Passkeys. */
@@ -33,7 +33,7 @@ export function securityPlugin(notifications = true): BetterAuthPlugin {
           const cookie = ctx.context.createAuthCookie('two_factor', { maxAge: 600 });
           await ctx.setSignedCookie(cookie.name, identifier, ctx.context.secret, cookie.attributes);
           if (ctx.path === '/passkey/verify-authentication' || ctx.path === '/sign-in/email-otp') return ctx.json({ twoFactorRedirect: true });
-          const url = new URL(loginPathFor(destination), ctx.context.baseURL);
+          const url = new URL(LOGIN_PATH, ctx.context.baseURL);
           url.searchParams.set('mfa', 'required');
           url.searchParams.set('callbackUrl', destination);
           throw ctx.redirect(url.href);

@@ -7,8 +7,8 @@ async function credentials(page: Page) {
   await page.getByLabel('E-mail', { exact: true }).fill('member@example.test');
   await page.getByLabel('Senha', { exact: true }).fill('valid-password');
   await page.evaluate(() => document.fonts.ready);
-  await page.locator('[data-resize-transition]').evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-  await expect.poll(() => page.locator('[data-resize-transition]').evaluate(el => el.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
+  await page.locator('[data-auth-card]').evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
+  await expect.poll(() => page.locator('[data-auth-card]').evaluate(el => el.getAnimations().filter(animation => animation.playState === 'running').length)).toBe(0);
 }
 async function geometry(page: Page) {
   return page.locator('[data-auth-card]').evaluate(element => {
@@ -87,8 +87,9 @@ test('first factor requests MFA without showing confirmation; only verified MFA 
   await credentials(page); await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Verificação em duas etapas'})).toBeVisible();
   await expect(page.locator('[data-auth-confirmation="success"]')).toHaveCount(0);
-  await page.getByLabel('Código do autenticador',{exact:true}).fill('123456');
-  await page.getByRole('button',{name:'Confirmar acesso',exact:true}).click();
+  // Six digits complete the code and submit it on their own.
+  await page.getByRole('textbox',{name:'Código do autenticador, dígito 1 de 6'}).click();
+  await page.keyboard.type('123456');
   await expect(page.locator('[data-auth-confirmation]')).toHaveAttribute('data-auth-confirmation','loading');
   release(); await expect(page.locator('[data-auth-confirmation]')).toHaveAttribute('data-auth-confirmation','success');
   await expect(page).toHaveURL(/\/conta\?section=security$/);
@@ -100,8 +101,10 @@ test('an OS reduced motion request keeps the full confirmation animation',async(
   await page.route('**/api/auth/sign-in/email',async route=>{await pending;await route.fulfill({json:successResponse});});
   await credentials(page); await page.getByRole('button',{name:'Entrar',exact:true}).click();
   await expect(page.locator('[data-auth-content]')).toHaveCSS('filter','blur(4px)');
-  const spinning=await page.locator('[data-auth-rotor]').evaluate(el=>el.getAnimations().filter(a=>a.playState==='running').length);
-  expect(spinning).toBeGreaterThan(0); release();
+  // motion drives the rotor from JS, so sample the rendered angle twice instead of asking the Web Animations API.
+  const angle=()=>page.locator('[data-auth-rotor]').evaluate(el=>getComputedStyle(el).transform);
+  const first=await angle();
+  await expect.poll(angle).not.toBe(first); release();
   await expect(page.locator('[data-auth-confirmation]')).toHaveAttribute('data-auth-confirmation','success');
   await expect(page.locator('[data-auth-check]')).toHaveCSS('filter','none');
   await expect(page).toHaveURL(/\/conta\?section=security$/);
@@ -128,7 +131,7 @@ for (const width of [320, 390, 1440]) {
     for (const [path,inputName] of [['/portal/acesso','Senha'],['/portal/redefinir?token=alignment-fixture','Nova senha']]) {
       await page.goto(path);
       const input=page.getByLabel(inputName,{exact:true});
-      const button=page.getByRole('button',{name:'Mostrar senha',exact:true});
+      const button=page.getByRole('button',{name:'Mostrar senha',exact:true}).first();
       const field=await input.boundingBox(), toggle=await button.boundingBox();
       expect(Math.abs(toggle!.y+toggle!.height/2-field!.y-field!.height/2)).toBeLessThan(1);
       expect(toggle!.x).toBeGreaterThan(field!.x);
@@ -137,7 +140,7 @@ for (const width of [320, 390, 1440]) {
       await input.fill('Visible-password-123!');
       await button.click();
       await expect(input).toHaveAttribute('type','text');
-      await page.getByRole('button',{name:'Ocultar senha',exact:true}).click();
+      await page.getByRole('button',{name:'Ocultar senha',exact:true}).first().click();
       await expect(input).toHaveAttribute('type','password');
       await page.screenshot({path:`/tmp/password-toggle-${width}-${inputName==='Senha'?'login':'reset'}.png`});
     }

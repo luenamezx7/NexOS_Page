@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 for (const width of [320, 390, 932, 1440]) {
-  test(`Silk recovery keeps one centered panel across form, success and missing link at ${width}px`, async ({ page }, info) => {
+  test(`recovery keeps the access sheet in place across form, success and missing link at ${width}px`, async ({ page }, info) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
@@ -14,27 +14,28 @@ for (const width of [320, 390, 932, 1440]) {
     await page.goto('/portal/redefinir?token=layout-fixture');
     await expect(page.getByRole('heading', { name: 'Defina nova senha' })).toBeVisible();
     const checkLayout = async () => {
-      await expect(page.locator('[data-silk-background]')).toHaveAttribute('data-silk-state', 'running');
+      await expect(width >= 1024 ? page.getByRole('complementary', { name: 'Sobre a B2WIDE' }) : page.locator('[data-auth-backdrop] img')).toBeVisible();
       await expect(page.getByRole('banner')).toHaveCount(0);
-      await expect(page.getByRole('contentinfo')).toHaveCount(0);
       await expect(page.locator('main aside')).toHaveCount(0);
-      const geometry = await page.locator('section[aria-labelledby] > div').evaluate(element => {
-        const bounds = element.getBoundingClientRect();
-        const frame = document.querySelector('[data-silk-frame]')!.getBoundingClientRect();
-        const logo = element.querySelector('a[aria-label="B2WIDE — página inicial"]')!.getBoundingClientRect();
-        return { center: bounds.x + bounds.width / 2, frameCenter: frame.x + frame.width / 2, logoCenter: logo.x + logo.width / 2, vertical: bounds.y + bounds.height / 2, frameVertical: frame.y + frame.height / 2, inset: parseFloat(getComputedStyle(element).paddingLeft), width: bounds.width, overflow: document.documentElement.scrollWidth > innerWidth };
+      const geometry = await page.locator('[data-auth-sheet]').evaluate(sheet => {
+        const bounds = sheet.getBoundingClientRect();
+        return { center: bounds.x + bounds.width / 2, right: bounds.right, bottom: bounds.y + bounds.height, width: bounds.width, inset: parseFloat(getComputedStyle(sheet).paddingLeft), overflow: document.documentElement.scrollWidth > innerWidth };
       });
       expect(geometry.overflow).toBe(false);
-      expect(geometry.width).toBeLessThanOrEqual(480);
+      expect(geometry.width).toBeLessThanOrEqual(560);
       expect(geometry.inset).toBeGreaterThanOrEqual(18);
-      expect(Math.abs(geometry.center - geometry.frameCenter)).toBeLessThan(1);
-      expect(Math.abs(geometry.vertical - geometry.frameVertical)).toBeLessThan(1);
-      expect(Math.abs(geometry.logoCenter - geometry.frameCenter)).toBeLessThan(1);
+      if (width >= 1024) {
+        expect(Math.round(geometry.right)).toBe(width - 16);
+        expect(Math.round(geometry.bottom)).toBe(900 - 16);
+      } else {
+        expect(Math.abs(geometry.center - width / 2)).toBeLessThan(1);
+        expect(Math.round(geometry.bottom)).toBe(900);
+      }
     };
     await checkLayout();
     await page.screenshot({ path: info.outputPath('recovery-form.png'), fullPage: true });
     await page.getByLabel('Nova senha', { exact: true }).fill('Layout-Password-12345!');
-    await page.getByRole('button', { name: 'Mostrar senha', exact: true }).click();
+    await page.getByRole('button', { name: 'Mostrar senha', exact: true }).first().click();
     await expect(page.getByLabel('Nova senha', { exact: true })).toHaveAttribute('type', 'text');
     await page.getByLabel('Confirmar nova senha', { exact: true }).fill('Layout-Password-12345!');
     await page.getByRole('button', { name: 'Salvar nova senha' }).click();
@@ -58,7 +59,9 @@ test('invalid recovery links retain the same glass panel and allow returning to 
   await page.getByRole('button', { name: 'Salvar nova senha' }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'expirou ou já foi usado' })).toBeVisible();
   await expect(page.locator('[data-client-portal]')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Salvar nova senha' })).toBeEnabled();
+  // An expired link cannot be retried: saving stays off and a new link is offered.
+  await expect(page.getByRole('button', { name: 'Salvar nova senha' })).toBeDisabled();
+  await expect(page.getByRole('link', { name: 'Pedir novo link' })).toBeVisible();
   await page.screenshot({ path: info.outputPath('recovery-invalid-link.png'), fullPage: true });
   await page.getByRole('link', { name: 'Voltar ao login', exact: true }).click();
   await expect(page).toHaveURL('/portal/acesso');

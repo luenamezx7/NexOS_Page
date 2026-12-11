@@ -83,9 +83,8 @@ test('resend cooldown prevents duplicate sends and keeps the email', async ({ pa
   await openChallenge(page);
   await expect(page.getByRole('button', { name: /Reenviar em/ })).toBeDisabled();
   expect(sends).toBe(1);
-  await page.clock.fastForward(61000);
-  // Timers deliberately tick once per elapsed second; runFor exercises the countdown.
-  await page.clock.runFor(61000);
+  // The countdown ticks once per second and React renders between ticks.
+  for (let second = 0; second < 61; second++) await page.clock.runFor(1000);
   await page.getByRole('button', { name: 'Reenviar código', exact: true }).click();
   expect(sends).toBe(2);
   await expect(page.getByText('member@example.test', { exact: true })).toBeVisible();
@@ -97,7 +96,7 @@ test('send failure leaves a recoverable form without claiming a code was sent', 
   await page.getByRole('button', { name: 'Entrar com código por e-mail', exact: true }).click();
   await page.getByLabel('E-mail', { exact: true }).fill('member@example.test');
   await page.getByRole('button', { name: 'Enviar código de verificação', exact: true }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('temporariamente indisponível');
+  await expect(page.locator('#login-feedback')).toContainText('temporariamente indisponível');
   await expect(page.getByRole('button', { name: 'Enviar código de verificação' })).toBeEnabled();
   await expect(page.locator('[data-otp-input]')).toHaveCount(0);
 });

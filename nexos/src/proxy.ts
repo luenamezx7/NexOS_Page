@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { randomBytes } from 'node:crypto';
 import { isSameOrigin } from './lib/request-security';
 import { getSessionCookie } from 'better-auth/cookies';
-import { isPrivatePage, loginPathFor } from './lib/auth/policy';
+import { isPrivatePage, LOGIN_PATH } from './lib/auth/policy';
 import { ENTRY_PATH, entryCookies, entryNetworkMoved, isEntryProtectedPath, readEntryToken, siteEntryEnforced } from './lib/site-entry';
 import { trustedClientAddress } from './lib/rate-limit';
 
@@ -83,7 +83,7 @@ export async function proxy(req: NextRequest) {
   }
   // Filtro otimista: os RSC/handlers validam a sessão no banco.
   if (isPrivatePage(pathname) && !getSessionCookie(req, { cookiePrefix: 'b2wide' })) {
-    const login = new URL(loginPathFor(pathname), req.url);
+    const login = new URL(LOGIN_PATH, req.url);
     login.searchParams.set('callbackUrl', `${pathname}${req.nextUrl.search}`);
     const response = NextResponse.redirect(login);
     response.headers.set('Cache-Control', 'private, no-store');

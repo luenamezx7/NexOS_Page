@@ -4,17 +4,16 @@ import Link from 'next/link';
 import { ShieldCheck } from 'lucide-react';
 import { LEGAL_DOCS, getLegalDoc } from './legal-content';
 import { CloudflareEmailBoundary } from './CloudflareEmailBoundary';
-import { ClientPortalSurface } from './auth/ClientPortalSurface';
+import { AuthShell } from './auth/AuthShell';
 import { PageFooter, PageHeader } from './PageChrome';
 
 export function LegalPage({ slug }: { slug: string }) {
   const doc = getLegalDoc(slug);
 
   return (
-    <ClientPortalSurface>
+    <AuthShell mode="scroll" header={<PageHeader />}>
     <CloudflareEmailBoundary>
     <div className="interior-page">
-    <PageHeader />
     <main id="main-content" className="page-narrow">
         <div className="page-intro">
           <p className="page-kicker">B2WIDE / Legal</p>
@@ -55,7 +54,7 @@ export function LegalPage({ slug }: { slug: string }) {
     <PageFooter />
     </div>
     </CloudflareEmailBoundary>
-    </ClientPortalSurface>
+    </AuthShell>
   );
 }
 

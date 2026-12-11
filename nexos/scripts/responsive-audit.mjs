@@ -11,7 +11,7 @@ const page = await context.newPage();
 const errors = [];
 page.on('pageerror', error => errors.push(error.message));
 const widths = [320, 360, 375, 390, 414, 430, 480, 600, 767, 768, 820, 1024, 1099, 1100, 1199, 1200, 1280, 1366, 1440, 1536, 1920, 2560, 3440];
-const routes = ['/', '/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/portal/acesso', '/portal/redefinir', '/admin-dashboard-su/secure-entry', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/conta', '/dashboard', '/portal/seguranca', '/verificar', '/pagina-inexistente'];
+const routes = ['/', '/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/portal/acesso', '/portal/redefinir', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/conta', '/portal/seguranca', '/verificar', '/pagina-inexistente'];
 const results = [];
 try {
   for (const route of routes) {
@@ -41,7 +41,7 @@ try {
         return { scrollWidth: document.documentElement.scrollWidth, outside, headerControls: links };
       });
       results.push({ route, destination, status: response?.status(), width, ...geometry });
-      if ([320, 768, 1440].includes(width) && !['/conta','/dashboard','/portal/seguranca'].includes(route)) await page.screenshot({ path: `${directory}/${route === '/' ? 'home' : route.slice(1).replaceAll('/','-')}-${width}.png`, fullPage: route !== '/' });
+      if ([320, 768, 1440].includes(width) && !['/conta','/portal/seguranca'].includes(route)) await page.screenshot({ path: `${directory}/${route === '/' ? 'home' : route.slice(1).replaceAll('/','-')}-${width}.png`, fullPage: route !== '/' });
     }
     console.log(route, destination, 'overflow:', results.filter(r=>r.route===route && (r.scrollWidth>r.width || r.outside.length)).map(r=>`${r.width}:${r.outside.map(e=>e.class||e.tag).join(',')}`).join(' '));
     await writeFile(`${directory}/results.json`, JSON.stringify({ widths, results, errors }, null, 2));

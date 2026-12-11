@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
       { source: '/landing-pages', destination: '/#services', permanent: true },
       { source: '/favicon.ico', destination: '/favicon.png', permanent: true },
       { source: '/mascote-lobo-roxo.svg', destination: '/mascote-tigre-albino.svg', permanent: true },
-      { source: '/login', destination: '/admin-dashboard-su/secure-entry', permanent: true },
+      { source: '/login', destination: '/portal/acesso', permanent: true },
     ];
   },
   async headers() {

@@ -9,7 +9,7 @@ const request = (path, options = {}) => fetch(new URL(path, origin), {
 });
 
 test('produção: nenhuma página é entregue antes da verificação Turnstile', async () => {
-  for (const path of ['/', '/portal/acesso', '/admin-dashboard-su/secure-entry', '/portal/redefinir']) {
+  for (const path of ['/', '/portal/acesso', '/portal/redefinir']) {
     const response = await request(path);
     assert.equal(response.status, 303, path);
     const gate = new URL(response.headers.get('location'), origin);
@@ -36,7 +36,7 @@ test('produção: nenhuma página é entregue antes da verificação Turnstile',
 });
 
 test('produção: cookies forjados não contornam a entrada nem autenticam APIs', async () => {
-  for (const path of ['/conta', '/dashboard', '/portal/seguranca']) {
+  for (const path of ['/conta', '/portal/seguranca']) {
     const response = await request(path);
     assert.equal(response.status, 303);
     assert.equal(new URL(response.headers.get('location'), origin).searchParams.get('next'), path);

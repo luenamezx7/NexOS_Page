@@ -36,7 +36,7 @@ import { LogoutButton } from '@/components/LogoutButton';
 import { PageFooter, PageHeader } from '@/components/PageChrome';
 import { updateProfileAction } from '@/lib/account/actions';
 import styles from './AccountClient.module.css';
-import { ClientPortalSurface } from '@/components/auth/ClientPortalSurface';
+import { AuthShell } from '@/components/auth/AuthShell';
 
 interface Profile {
   email: string;
@@ -59,8 +59,7 @@ function formatDateTime(date: string | null) {
 }
 
 function AccountShell({ children, email, loading = false }: { children?: ReactNode; email?: string; loading?: boolean }) {
-  return <ClientPortalSurface><div className={`interior-page ${styles.shell}`}>
-    <PageHeader accountOnly>{email && <><span className="page-session-email">{email}</span><LogoutButton /></>}</PageHeader>
+  return <AuthShell mode="scroll" header={<PageHeader accountOnly>{email && <><span className="page-session-email">{email}</span><LogoutButton /></>}</PageHeader>}><div className={`interior-page ${styles.shell}`}>
     <main className={`page-container account-content ${styles.content}`} id="main-content">
       <div className={`page-intro ${styles.intro}`}><h1 className="page-title">Minha conta</h1><p>Seu espaço para cuidar dos seus dados e do acesso à B2WIDE.</p></div>
       <SkeletonReveal loading={loading} skeleton={<Card data-portal-glass className={styles.card} role="status" aria-label="Carregando sua conta"><CardHeader><Skeleton className="h-6 w-40" /><Skeleton className="h-4 w-64 max-w-full" /></CardHeader><CardContent className="flex flex-col gap-4"><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><span className="sr-only">Carregando sua conta…</span></CardContent></Card>}>
@@ -68,7 +67,7 @@ function AccountShell({ children, email, loading = false }: { children?: ReactNo
       </SkeletonReveal>
     </main>
     <PageFooter />
-  </div></ClientPortalSurface>;
+  </div></AuthShell>;
 }
 
 export default function ContaPage() {

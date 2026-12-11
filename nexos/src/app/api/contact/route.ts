@@ -3,9 +3,7 @@ import { NextResponse } from 'next/server';
 import { Client } from '@notionhq/client';
 import { z } from 'zod';
 import { isTurnstileConfigured, isTurnstileEnforced, verifyTurnstileToken } from '@/lib/turnstile';
-import { getAdminAccess } from '@/lib/auth/session';
-import { deniedJson, privateJson } from '@/lib/auth/http';
-import { notionHealth } from '@/lib/admin-health';
+import { privateJson } from '@/lib/auth/http';
 import { isSameOrigin, readJsonBody, RequestError } from '@/lib/request-security';
 import { LEAD_QUESTIONS } from '@/lib/lead-quiz';
 
@@ -29,12 +27,6 @@ function getNotionClient(): Client | null {
   const token = process.env.NOTION_TOKEN;
   if (!token) return null;
   return new Client({ auth: token });
-}
-
-export async function GET() {
-  const access = await getAdminAccess();
-  if (!access.ok) return deniedJson(access.status);
-  return privateJson(await notionHealth());
 }
 
 export async function POST(req: Request) {

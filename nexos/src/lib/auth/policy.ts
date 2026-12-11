@@ -4,13 +4,11 @@ export function isMfaSignIn(path: string): boolean {
     path === '/magic-link/verify' || path === '/sign-in/email-otp' || path === '/passkey/verify-authentication' || path === '/supabase/callback';
 }
 
-export function loginPathFor(path: string): string {
-  return path === '/dashboard' || path.startsWith('/dashboard/')
-    ? '/admin-dashboard-su/secure-entry' : '/portal/acesso';
-}
+/** O painel de operadores vive fora deste site; todo login aqui é de cliente. */
+export const LOGIN_PATH = '/portal/acesso';
 
 export function isPrivatePage(path: string): boolean {
-  return ['/conta', '/dashboard', '/portal/seguranca'].some(p => path === p || path.startsWith(`${p}/`));
+  return ['/conta', '/portal/seguranca'].some(p => path === p || path.startsWith(`${p}/`));
 }
 
 export function mfaDestination(location: string | null, origin: string): string {

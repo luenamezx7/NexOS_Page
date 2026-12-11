@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const routes = ['/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/portal/acesso', '/portal/redefinir', '/admin-dashboard-su/secure-entry', '/pagina-inexistente-b2wide'];
+const routes = ['/placa-nfc', '/criacao-de-sites', '/landing-pages', '/cardapio-digital', '/privacidade', '/termos', '/cookies', '/lgpd', '/reembolso', '/portal/acesso', '/portal/redefinir', '/pagina-inexistente-b2wide'];
 
 for (const theme of ['dark'] as const) {
   for (const width of [390, 1366]) {

@@ -22,7 +22,7 @@ test('login and account recovery describe access instead of orders', async ({ pa
   await expect(header.getByRole('navigation', { name: 'Navegação de páginas' })).toHaveCount(0);
 });
 
-for (const path of ['/portal/acesso', '/admin-dashboard-su/secure-entry']) {
+for (const path of ['/portal/acesso']) {
   test(`login identity has only branding and a home link on ${path}`, async ({ page }, testInfo) => {
     await page.addInitScript(() => localStorage.setItem('b2wide-cookie-consent-v1', JSON.stringify({ necessary: true, functional: false, analytics: false, marketing: false, updatedAt: new Date().toISOString() })));
     for (const width of [320, 1366]) {

@@ -8,7 +8,7 @@ test('login hydrates with nonce CSP; controls work in desktop and mobile themes'
   const violations: string[] = [];
   page.on('pageerror', error => violations.push(error.message));
   page.on('console', message => { if (/violates.*Content Security Policy|hydration/i.test(message.text())) violations.push(message.text()); });
-  const response = await page.goto('/admin-dashboard-su/secure-entry');
+  const response = await page.goto('/portal/acesso');
   expect(response?.headers()['content-security-policy']).toContain("'nonce-");
   expect(response?.headers()['content-security-policy']).not.toContain("'unsafe-eval'");
   expect(response?.headers()['cache-control']).toContain('no-store');
@@ -25,12 +25,19 @@ test('login hydrates with nonce CSP; controls work in desktop and mobile themes'
 test('legacy auth URLs redirect to the canonical routes', async ({ request }) => {
   const user = await request.get('/entrar', { maxRedirects: 0 });
   expect(user.status()).toBe(308); expect(user.headers().location).toContain('/portal/acesso');
-  const admin = await request.get('/login', { maxRedirects: 0 });
-  expect(admin.status()).toBe(308); expect(admin.headers().location).toContain('/admin-dashboard-su/secure-entry');
+  const login = await request.get('/login', { maxRedirects: 0 });
+  expect(login.status()).toBe(308); expect(login.headers().location).toContain('/portal/acesso');
+});
+
+test('the operator area is not served by the public site', async ({ request }) => {
+  for (const path of ['/admin-dashboard-su/secure-entry', '/dashboard']) {
+    expect((await request.get(path, { maxRedirects: 0 })).status()).toBe(404);
+  }
+  expect(await (await request.get('/robots.txt')).text()).not.toMatch(/admin-dashboard-su|\/dashboard/);
 });
 
 test('private pages preserve callback and a forged cookie cannot authorize RSC', async ({ request }) => {
-  for (const path of ['/conta', '/portal/seguranca', '/dashboard']) {
+  for (const path of ['/conta', '/portal/seguranca']) {
     const response = await request.get(path, { maxRedirects: 0 });
     expect(response.status()).toBe(307);
     expect(new URL(response.headers().location, 'http://localhost:3100').searchParams.get('callbackUrl')).toBe(path);
@@ -50,27 +57,12 @@ test('password and MFA errors render accessibly against current Better Auth endp
   await page.getByLabel('Senha', { exact: true }).fill('Test-Password-12345!');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Verificação em duas etapas' })).toBeVisible();
-  await page.getByLabel('Código do autenticador').fill('123456');
-  await page.getByRole('button', { name: 'Confirmar acesso' }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('Código inválido ou expirado');
+  // Six digits complete the code and submit it on their own.
+  await page.getByRole('textbox', { name: 'Código do autenticador, dígito 1 de 6' }).click();
+  await page.keyboard.type('123456');
+  await expect(page.locator('#login-feedback')).toContainText('Código inválido ou expirado');
   await page.getByRole('button', { name: 'Usar código de recuperação' }).click();
   await expect(page.getByLabel('Código de recuperação')).toBeVisible();
-});
-
-test('signup validates passwords and shows email confirmation', async ({ page }) => {
-  await page.route('**/api/auth/sign-up/email', route => route.fulfill({ json: { user: { email: 'customer@example.test' } } }));
-  await page.goto('/portal/acesso');
-  await page.getByRole('button', { name: 'Criar uma conta', exact: true }).click();
-  await page.getByLabel('Nome', { exact: true }).fill('Cliente Teste');
-  await page.getByLabel('E-mail', { exact: true }).fill('customer@example.test');
-  await page.getByLabel('Senha', { exact: true }).fill('Test-Password-12345!');
-  await page.getByLabel('Confirmar senha', { exact: true }).fill('Different-Password-12345!');
-  await page.getByRole('button', { name: 'Criar conta', exact: true }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('As senhas precisam ser iguais');
-  await page.getByLabel('Confirmar senha', { exact: true }).fill('Test-Password-12345!');
-  await page.getByRole('button', { name: 'Criar conta', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Confirme seu e-mail' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Reenviar e-mail de confirmação' })).toBeVisible();
 });
 
 test('forgot password and email code submit to current endpoints; errors never stick busy state', async ({ page }) => {
@@ -85,6 +77,17 @@ test('forgot password and email code submit to current endpoints; errors never s
   await page.getByRole('button', { name: 'Entrar com código por e-mail' }).click();
   await page.getByLabel('E-mail', { exact: true }).fill('customer@example.test');
   await page.getByRole('button', { name: 'Enviar código de verificação' }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('temporariamente indisponível');
+  await expect(page.locator('#login-feedback')).toContainText('temporariamente indisponível');
   await expect(page.getByRole('button', { name: 'Enviar código de verificação' })).toBeEnabled();
+});
+
+test('fields and the main action are 48px pills; a filled email stays legible on the glass', async ({ page }) => {
+  await page.goto('/portal/acesso');
+  const email = page.getByLabel('E-mail', { exact: true });
+  await expect(email).toHaveCSS('height', '48px');
+  await expect(email).toHaveCSS('border-top-left-radius', '999px');
+  await expect(page.getByLabel('Senha', { exact: true })).toHaveCSS('border-top-left-radius', '999px');
+  await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toHaveCSS('border-top-left-radius', '999px');
+  await email.fill('person@example.com');
+  await expect(email).toHaveCSS('color', 'rgb(255, 255, 255)');
 });

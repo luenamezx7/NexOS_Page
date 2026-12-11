@@ -8,7 +8,7 @@ async function setTheme(page: Page, theme: 'light' | 'dark') {
   }, theme);
 }
 
-const publicRoutes = ['/portal/acesso', '/admin-dashboard-su/secure-entry', '/portal/redefinir', '/portal/redefinir?token=identity-test', '/termos', '/privacidade', '/cookies', '/lgpd', '/reembolso', '/cancelado', '/sucesso', '/missing-identity-test'];
+const publicRoutes = ['/portal/acesso', '/portal/redefinir', '/portal/redefinir?token=identity-test', '/termos', '/privacidade', '/cookies', '/lgpd', '/reembolso', '/cancelado', '/sucesso', '/missing-identity-test'];
 
 for (const theme of ['light', 'dark'] as const) {
   test(`${theme}: every public screen inherits cream/OLED and stars without mobile overflow`, async ({ page }) => {

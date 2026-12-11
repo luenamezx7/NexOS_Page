@@ -2,24 +2,20 @@
 
 import { useRef, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Eye, EyeOff } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PasswordStrengthMeter } from './PasswordStrengthMeter';
 import { evaluatePassword } from '@/lib/auth/password-strength';
 import { authClient, authErrorMessage } from '@/lib/auth/client';
 import { type AuthPhase } from './AuthTransition';
 import { CustomerAuthPanel } from './CustomerAuthPanel';
-import { Button } from '../ui/cnippet-button';
-import { Input } from '../ui/input';
-import { Field, FieldGroup, FieldLabel } from '../ui/field';
-import { Alert, AlertDescription } from '../ui/alert';
-import styles from './LoginForm.module.css';
+import { AuthError, AuthSubmit, PasswordField } from './AuthFields';
+import styles from './AuthForm.module.css';
 
 export function ResetPasswordForm({ token }: { token: string }) {
   const busyRef = useRef(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [phase, setPhase] = useState<AuthPhase>('idle');
   const [expired, setExpired] = useState(false);
 
@@ -60,25 +56,15 @@ export function ResetPasswordForm({ token }: { token: string }) {
   }
 
   return <CustomerAuthPanel title="Defina nova senha" titleId="reset-title" description="Escolha uma senha forte. O link de recuperação confirma que é você." phase={phase} onConfirmed={() => window.location.replace('/portal/acesso')}>
-    <form onSubmit={event => { event.preventDefault(); void handleSubmit(new FormData(event.currentTarget)); }}>
-      <FieldGroup className={styles.formGroup}>
-        <Field>
-          <div className={styles.fieldLabelRow}><FieldLabel htmlFor="reset-password">Nova senha</FieldLabel></div>
-          <div className={styles.resetPasswordControl}>
-            <Input id="reset-password" name="password" type={showPassword ? 'text' : 'password'} autoComplete="new-password" required minLength={12} maxLength={256} value={password} onChange={event => setPassword(event.target.value)} aria-describedby="reset-password-help reset-password-strength" className="field-input" readOnly={busy} />
-            <button type="button" disabled={busy} onClick={() => setShowPassword(value => !value)} aria-controls="reset-password" aria-label={showPassword ? 'Ocultar senha' : 'Mostrar senha'} aria-pressed={showPassword} className={styles.resetPasswordToggle}>{showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}</button>
-          </div>
-          <p id="reset-password-help" className={styles.mfaDescription}>Mínimo de 12 caracteres, com maiúscula, minúscula, número e símbolo.</p>
-          <PasswordStrengthMeter password={password} id="reset-password-strength" />
-        </Field>
-        <Field>
-          <div className={styles.fieldLabelRow}><FieldLabel htmlFor="reset-confirm">Confirmar nova senha</FieldLabel></div>
-          <Input id="reset-confirm" name="confirmPassword" type="password" autoComplete="new-password" required minLength={12} maxLength={256} readOnly={busy} className="field-input" />
-        </Field>
-        <Button type="submit" disabled={busy || expired} loading={false} className={styles.primarySubmit}>Salvar nova senha<ArrowRight size={18} aria-hidden="true" /></Button>
-      </FieldGroup>
+    <form className={styles.form} onSubmit={event => { event.preventDefault(); void handleSubmit(new FormData(event.currentTarget)); }}>
+      <PasswordField id="reset-password" name="password" label="Nova senha" autoComplete="new-password" required minLength={12} maxLength={256}
+        value={password} onChange={event => setPassword(event.target.value)} readOnly={busy} invalid={!!error && !expired}
+        aria-describedby="reset-password-strength" hint="Mínimo de 12 caracteres, com maiúscula, minúscula, número e símbolo." />
+      <PasswordStrengthMeter password={password} id="reset-password-strength" />
+      <PasswordField id="reset-confirm" name="confirmPassword" label="Confirmar nova senha" autoComplete="new-password" required minLength={12} maxLength={256} readOnly={busy} />
+      <AuthSubmit disabled={busy || expired}>Salvar nova senha</AuthSubmit>
+      {error && <AuthError id="reset-feedback">{error}</AuthError>}
+      {expired && <Link href="/portal/acesso?mode=forgot" className={`${styles.secondary} ${styles.linkButton}`}>Pedir novo link<ArrowRight size={18} aria-hidden="true" /></Link>}
     </form>
-    {error && <Alert variant="destructive" className={styles.resetFeedback} aria-live="assertive"><AlertDescription>{error}</AlertDescription></Alert>}
-    {expired && <Button render={<Link href="/portal/acesso?mode=forgot" />} className={`${styles.primarySubmit} ${styles.resetFeedback}`}>Pedir novo link<ArrowRight size={18} aria-hidden="true" /></Button>}
   </CustomerAuthPanel>;
 }

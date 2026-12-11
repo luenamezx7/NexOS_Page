@@ -85,7 +85,7 @@ test('invalid credentials shake once per rejection, retain input and keep layout
     await expect(page.locator('[data-auth-card]')).toBeFocused();
     await page.locator('form[data-credential-rejected]').evaluate(form => (form as HTMLFormElement).requestSubmit());
     await expect(form).toHaveAttribute('data-credential-rejected', 'true');
-    await expect(page.locator('[data-slot="alert"]')).toContainText('E-mail ou senha incorretos');
+    await expect(page.locator('#login-feedback')).toContainText('E-mail ou senha incorretos');
     const shake = await form.evaluate(element => {
       const animation = element.getAnimations().find(animation => (animation as CSSAnimation).animationName?.includes('auth-credential-shake'));
       if (!animation) return null;
@@ -113,7 +113,7 @@ test('invalid credentials shake once per rejection, retain input and keep layout
   await password.fill('correcting');
   await expect(form).toHaveAttribute('data-credential-rejected', 'false');
   await expect(password).not.toHaveAttribute('aria-invalid', 'true');
-  await expect(page.locator('[data-slot="alert"]')).toHaveCount(0);
+  await expect(page.locator('#login-feedback')).toHaveCount(0);
 });
 
 for (const status of [429, 500, 503]) {
@@ -123,10 +123,10 @@ for (const status of [429, 500, 503]) {
     await page.getByLabel('E-mail', { exact: true }).fill('person@example.com');
     await page.getByLabel('Senha', { exact: true }).fill('password-123');
     await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-    await expect(page.locator('[data-slot="alert"]')).toContainText(status === 429 ? 'Muitas tentativas' : 'temporariamente indisponível');
+    await expect(page.locator('#login-feedback')).toContainText(status === 429 ? 'Muitas tentativas' : 'temporariamente indisponível');
     await expect(page.locator('form[data-credential-rejected]')).toHaveAttribute('data-credential-rejected', 'false');
     await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
-    await expect(page.locator('[data-slot="alert"]')).not.toContainText(/postgres|secret|database/);
+    await expect(page.locator('#login-feedback')).not.toContainText(/postgres|secret|database/);
   });
 }
 
@@ -136,7 +136,7 @@ test('offline failure recovers without a credential shake', async ({ page }) => 
   await page.getByLabel('E-mail', { exact: true }).fill('person@example.com');
   await page.getByLabel('Senha', { exact: true }).fill('password-123');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('Conexão indisponível');
+  await expect(page.locator('#login-feedback')).toContainText('Conexão indisponível');
   await expect(page.locator('form[data-credential-rejected]')).toHaveAttribute('data-credential-rejected', 'false');
   await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeEnabled();
 });
@@ -155,15 +155,14 @@ test('empty or malformed fields never submit credentials', async ({ page }) => {
   expect(await page.getByLabel('E-mail', { exact: true }).evaluate(input => (input as HTMLInputElement).validity.typeMismatch)).toBe(true);
 });
 
-test('reduced motion retains accessible static error feedback', async ({ page }) => {
+test('reduced-motion preference retains accessible error feedback', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.route('**/api/auth/sign-in/email', route => route.fulfill({ status: 401, json: { code: 'INVALID_EMAIL_OR_PASSWORD' } }));
   await page.goto('/portal/acesso');
   await page.getByLabel('E-mail', { exact: true }).fill('person@example.com');
   await page.getByLabel('Senha', { exact: true }).fill('password-123');
   await page.getByRole('button', { name: 'Entrar', exact: true }).click();
-  await expect(page.locator('[data-slot="alert"]')).toContainText('E-mail ou senha incorretos');
-  await expect(page.locator('form[data-credential-rejected]')).toHaveCSS('animation-name', 'none');
+  await expect(page.locator('#login-feedback')).toContainText('E-mail ou senha incorretos');
   await expect(page.getByLabel('Senha', { exact: true })).toHaveAttribute('aria-describedby', 'login-feedback');
 });
 

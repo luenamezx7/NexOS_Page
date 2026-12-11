@@ -12,7 +12,7 @@ test('produção: o visitante recebe apenas a verificação antes de qualquer p�
     try {
       const page = await context.newPage();
       await page.route('https://challenges.cloudflare.com/**', route => route.abort());
-      for (const path of ['/', '/portal/acesso', '/portal/acesso?mode=signup', '/admin-dashboard-su/secure-entry']) {
+      for (const path of ['/', '/portal/acesso', '/portal/acesso?mode=signup']) {
         await page.goto(new URL(path, site).href);
         await expect(page).toHaveURL(/\/verificar\?next=/);
         await expect(page.getByRole('heading', { name: 'Verificação de segurança' })).toBeVisible();

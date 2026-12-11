@@ -7,8 +7,6 @@ const disallowedPaths = [
   '/api/',
   '/conta',
   '/portal/',
-  '/admin-dashboard-su/',
-  '/dashboard',
   // F-08: rotas reais que faltavam.
   '/og',        // gera um PNG renderizado (200) — não deve ser rastreado
   '/verificar', // página do desafio Turnstile

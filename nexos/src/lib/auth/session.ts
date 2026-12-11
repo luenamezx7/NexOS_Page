@@ -16,12 +16,12 @@ import { getAuth } from '@/lib/auth/instance';
  *
  * O plugin twoFactor protege credenciais; b2wide-security estende o mesmo
  * desafio a OAuth, Magic Link e Passkeys. Nenhum deles mantém sessão enquanto
- * o segundo fator está pendente. Admin exige ainda um fator cadastrado.
+ * o segundo fator está pendente.
  */
 
 export type SessionState =
   | { ok: true; userId: string; email: string; name: string; role: string | null; twoFactorEnabled: boolean }
-  | { ok: false; status: 401 | 403 | 503; reason?: 'banned' | 'unverified' | 'unauthenticated' | 'unavailable' | 'mfa_setup' };
+  | { ok: false; status: 401 | 403 | 503; reason?: 'banned' | 'unverified' | 'unauthenticated' | 'unavailable' };
 
 type PersistedSession = Awaited<ReturnType<ReturnType<typeof getAuth>['api']['getSession']>>;
 
@@ -85,20 +85,6 @@ function evaluate(lookup: SessionLookup): SessionState {
 export async function getUserAccess(_requireTwoFactor = true): Promise<SessionState> {
   void _requireTwoFactor; // Compatibilidade: fator pendente não possui sessão.
   return evaluate(await lookupSession());
-}
-
-/**
- * Acesso administrativo.
- *
- * O papel vem do banco (plugin admin), não de variável de ambiente: a allowlist
- * anterior exigia editar e redeployar para conceder ou revogar acesso.
- */
-export async function getAdminAccess(_requireTwoFactor = true): Promise<SessionState> {
-  const access = evaluate(await lookupSession());
-  if (!access.ok) return access;
-  if (access.role !== 'admin') return { ok: false, status: 403 };
-  if (_requireTwoFactor && !access.twoFactorEnabled) return { ok: false, status: 403, reason: 'mfa_setup' };
-  return access;
 }
 
 export async function getSessionUserId(): Promise<string | null> {

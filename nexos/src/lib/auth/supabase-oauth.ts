@@ -6,7 +6,7 @@ import { setSessionCookie } from 'better-auth/cookies';
 import { handleOAuthUserInfo } from 'better-auth/oauth2';
 import { z } from 'zod';
 import { sanitizeCallbackPath } from './callback';
-import { loginPathFor } from './policy';
+import { LOGIN_PATH } from './policy';
 
 export interface SupabaseOAuthOptions { url: string; key: string }
 
@@ -39,8 +39,8 @@ export function supabaseOAuth(options: SupabaseOAuthOptions) {
         const origin = new URL(ctx.context.baseURL).origin;
         const destination = ctx.body.callbackURL === undefined ? '/conta' : sanitizeCallbackPath(ctx.body.callbackURL);
         if (!destination) throw new APIError('BAD_REQUEST', { message: 'Destino de autenticação inválido.' });
-        const errorURL = new URL(ctx.body.errorCallbackURL || loginPathFor(destination), origin);
-        if (errorURL.origin !== origin || !['/portal/acesso', '/admin-dashboard-su/secure-entry'].includes(errorURL.pathname)) {
+        const errorURL = new URL(ctx.body.errorCallbackURL || LOGIN_PATH, origin);
+        if (errorURL.origin !== origin || errorURL.pathname !== LOGIN_PATH) {
           throw new APIError('BAD_REQUEST', { message: 'Destino de autenticação inválido.' });
         }
         errorURL.searchParams.set('confirmation', 'error');

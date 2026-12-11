@@ -20,6 +20,6 @@ export function sanitizeCallbackPath(value: unknown): string | null {
   if (decoded.startsWith('//') || decoded.includes('\\') || /[\u0000-\u0020\u007f]/.test(decoded)) return null;
   const path = decoded.replace(/\/+$/, '').toLowerCase();
   if (/^\/(?:api|auth)(?:\/|$)/.test(path) ||
-      ['/portal/acesso', '/admin-dashboard-su/secure-entry', '/login', '/entrar'].includes(path)) return null;
+      ['/portal/acesso', '/login', '/entrar'].includes(path)) return null;
   return value;
 }

@@ -82,9 +82,8 @@ test('produção autenticada: RSC, senha, Passkey, TOTP e outbox com conta desca
       const response = await fetch('/api/account/profile'); return { status: response.status, data: await response.json() };
     });
     assert.equal(profile.status, 200);
-    // Usuário comum não ganha acesso ao painel administrativo nem após MFA.
-    await page.goto(`${SITE}/dashboard`);
-    assert.equal(new URL(page.url()).pathname, '/admin-dashboard-su/secure-entry');
+    // O painel administrativo não existe no site público.
+    assert.equal((await page.goto(`${SITE}/dashboard`)).status(), 404);
     await page.goto(`${SITE}/portal/seguranca`);
     await page.locator('#backup-password').fill(changed);
     await page.getByRole('button', { name: 'Gerar novos códigos de recuperação', exact: true }).click();

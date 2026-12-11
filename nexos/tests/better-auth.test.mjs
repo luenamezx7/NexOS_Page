@@ -89,7 +89,11 @@ test('cadastro, confirmação, senha forte e cookies HTTP-only', async () => {
   assert.match(response.headers.get('set-cookie'), /HttpOnly/i);
   assert.match(response.headers.get('set-cookie'), /SameSite=Lax/i);
   assert.equal((await (await request('/get-session', undefined, jar)).json()).user.email, 'customer@example.test');
-  assert.equal((await request('/sign-in/email', { email: 'customer@example.test', password: 'Wrong-Password-12345!' })).status, 401);
+  const rejectedJar = new Jar();
+  const rejected = await request('/sign-in/email', { email: 'customer@example.test', password: 'Wrong-Password-12345!' }, rejectedJar);
+  assert.equal(rejected.status, 401);
+  assert.doesNotMatch(rejected.headers.get('set-cookie') ?? '', /session_token/i, 'senha errada não pode emitir cookie de sessão');
+  assert.equal(await (await request('/get-session', undefined, rejectedJar)).json(), null);
   await request('/sign-out', {}, jar);
   assert.equal(await (await request('/get-session', undefined, jar)).json(), null);
 });

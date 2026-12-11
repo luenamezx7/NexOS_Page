@@ -7,7 +7,7 @@ test('www preserves callback path and query', async ({ request }) => {
 });
 
 test('public registration and social options stay absent, including the old signup URL', async ({ page }) => {
-  for (const url of ['/portal/acesso', '/portal/acesso?mode=signup', '/admin-dashboard-su/secure-entry']) {
+  for (const url of ['/portal/acesso', '/portal/acesso?mode=signup']) {
     await page.goto(url);
     await expect(page.getByRole('button', { name: 'Entrar', exact: true })).toBeVisible();
     await expect(page.getByRole('button', { name: /Criar.*conta|Google|GitHub/i })).toHaveCount(0);
@@ -16,9 +16,9 @@ test('public registration and social options stay absent, including the old sign
   }
 });
 
-test('repeated callback parameters do not crash either login page', async ({ page }) => {
+test('repeated callback parameters do not crash the login page', async ({ page }) => {
   await page.route('**/api/security/config', route => route.fulfill({ json: { required: false, configured: false, siteKey: '' } }));
-  for (const entry of ['/portal/acesso', '/admin-dashboard-su/secure-entry']) {
+  for (const entry of ['/portal/acesso']) {
     expect((await page.goto(`${entry}?callbackUrl=/conta&callbackUrl=/dashboard`))?.status()).toBe(200);
     await expect(page.locator('button[type="submit"]')).toBeVisible();
   }
@@ -27,7 +27,7 @@ test('repeated callback parameters do not crash either login page', async ({ pag
 test('unavailable CAPTCHA config blocks password login', async ({ page }) => {
   await page.route('**/api/security/config', route => route.fulfill({ status: 503, json: {} }));
   await page.goto('/portal/acesso');
-  await expect(page.locator('[data-slot="alert"]')).toContainText('Verificação indisponível');
+  await expect(page.locator('#login-feedback')).toContainText('Verificação indisponível');
   await expect(page.locator('button[type="submit"]')).toBeDisabled();
   await expect(page.getByRole('button', { name: 'GitHub', exact: true })).toHaveCount(0);
 });
@@ -39,7 +39,9 @@ test('reset validates token errors and does not require a session', async ({ pag
   await page.getByLabel('Confirmar nova senha', { exact: true }).fill('Test-Password-12345!');
   await page.getByRole('button', { name: 'Salvar nova senha' }).click();
   await expect(page.getByRole('alert').filter({ hasText: 'expirou ou já foi usado' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Salvar nova senha' })).toBeEnabled();
+  // An expired link cannot be retried: saving stays off and a new link is offered.
+  await expect(page.getByRole('button', { name: 'Salvar nova senha' })).toBeDisabled();
+  await expect(page.getByRole('link', { name: 'Pedir novo link' })).toBeVisible();
 });
 
 test('anonymous APIs and internal email worker fail closed', async ({ request }) => {
